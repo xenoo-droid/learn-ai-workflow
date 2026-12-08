@@ -114,7 +114,7 @@ Setelah selesai, file sementara `entri.yaml` dihapus.
 | Jenis | Kapan | Syarat utama | Hasil bila lulus |
 |---|---|---|---|
 | `validasi` | Selesai quest aktif, atau membuktikan modul legacy | Skor ≥ 80%, dua keputusan dijelaskan di `pemahaman`, bukti ada; untuk quest aktif juga `cakupan` lengkap dan rekaman `ujian` | **Validated**, quest berikutnya terbuka |
-| `retrieval` | Review setelah jeda (lihat `cek progres`) | Minimal **7 hari** setelah validasi, mode wajib `independent`, 2–3 soal di `ujian`, skor ≥ 80% | **Retained** |
+| `retrieval` | Review kapan saja pada modul yang sudah selesai (lihat `cek progres`) | Mode wajib `independent`, 2–3 soal di `ujian`, skor ≥ 80% | **Retained** |
 | `mastery` | Skill dipakai mandiri di ≥ 2 konteks berbeda | Status sudah Retained, mode `independent`, isi `konteks:` minimal dua | **Mastered** |
 
 Skor di bawah 80% tetap bisa disimpan dengan `keputusan: tetap`. Status tidak turun, dan kamu boleh mengulang kapan saja dengan `id` baru.
@@ -151,7 +151,7 @@ Script **tidak mengubah apa pun** bila entri ditolak. Baca pesannya, perbaiki, l
 | `id ... sudah pernah dipakai` | Entri yang sama pernah disimpan | Ganti `id`, misalnya tambah `-2` di belakang |
 | `tanggal ... berada di masa depan` | Tanggal entri salah | Pakai tanggal hari ini atau sebelumnya |
 | `validasi hanya untuk quest aktif/learned atau modul legacy` | Mencoba memvalidasi modul yang belum terbuka | Kerjakan quest aktif dulu (lihat `cek progres`) |
-| `jeda baru ... hari, minimal 7 hari` | Retrieval terlalu cepat | Tunggu sampai jadwal review |
+| `jeda baru ... hari, minimal 7 hari` | Aturan lama (sudah dihapus) | Perbarui `tools/progress.py` jika masih muncul |
 | `retrieval wajib mode independent` | Retrieval dikerjakan dengan bantuan AI | Ulangi review tanpa catatan dan tanpa AI |
 | `git pull ... gagal` | Tidak ada internet atau masalah GitHub | Pakai `python tools\simpan.py --berkas entri.yaml --tanpa-push`, lalu saat online: `git pull --rebase` dan `git push` |
 | `Progres SUDAH diterapkan ... belum tersimpan ke GitHub` | Push gagal setelah commit | Saat online jalankan `git push` dari folder repo |

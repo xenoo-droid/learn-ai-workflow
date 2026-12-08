@@ -36,11 +36,10 @@ Skill ini mengatur sesi `latihan` (ujian validasi) dan `review` (retrieval revie
 
 ## Alur Sesi `review` (Retrieval Review)
 
-1. Jalankan `python tools\progress.py due` untuk melihat modul yang jatuh tempo dan antrean legacy (maksimal 2 modul legacy per sesi).
-2. Baca `konsep_lemah` modul yang direview di `state/state.yaml` dan item *Wajib* di `system/09_kurikulum.md`.
-3. Ingatkan syarat wajib retrieval review:
-   - Mode wajib `independent` (tanpa catatan dan tanpa bantuan AI).
-   - Untuk modul `validated`, jeda minimal 7 hari sejak `tanggal_validasi`.
-4. Berikan **2 sampai 3 soal retrieval** (tanpa challenge, minimal satu L2/L3) pada **konteks baru**, memprioritaskan `konsep_lemah` yang tercatat.
-5. Hitung skor sebagai rata-rata soal. Catat konsep yang masih salah di `kesalahan:` dan konsep lemah lama yang sudah benar di `teratasi:`.
-6. Lanjutkan ke alur `mentor-progres` untuk membuat `entri.yaml`, menjalankan simulasi `--dry`, dan meminta persetujuan Seno sebelum menyimpan.
+1. Jalankan `python tools\progress.py due` untuk melihat seluruh modul yang sudah selesai (`validated_legacy`, `validated`, `retained`) beserta tanda `★` untuk modul yang jatuh tempo (`review_berikutnya`) atau memiliki `konsep_lemah`.
+2. Tampilkan daftar tersebut dan **tawarkan kepada Seno modul mana saja yang mau direview** (bebas memilih modul dan jumlahnya, tanpa batas 2 modul dan tanpa wajib menunggu jeda 7 hari).
+3. Setelah Seno memilih modul, baca `konsep_lemah` modul tersebut di `state/state.yaml` dan item *Wajib* di `system/09_kurikulum.md`.
+4. Ingatkan syarat retrieval review: mode wajib `independent` (tanpa catatan dan tanpa bantuan AI).
+5. Berikan **2 sampai 3 soal retrieval** (tanpa challenge, minimal satu L2/L3) pada **konteks baru**, memprioritaskan `konsep_lemah` yang tercatat.
+6. Hitung skor sebagai rata-rata soal. Catat konsep yang masih salah di `kesalahan:` dan konsep lemah lama yang sudah benar di `teratasi:`.
+7. Lanjutkan ke alur `mentor-progres` untuk membuat `entri.yaml`, menjalankan simulasi `--dry`, dan meminta persetujuan Seno sebelum menyimpan.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-08 (review fleksibel)
+
+Disetujui Seno pada 2026-12-08. Fitur retrieval review dibuat fleksibel tanpa kewajiban jadwal:
+
+- **`tools/progress.py` & `system/03_rubrik_validasi.md` (v1.2)**:
+  - Menghapus batasan jeda minimal 7 hari untuk retrieval review pada modul berstatus `validated` sehingga seluruh modul yang sudah selesai dapat direview kapan saja.
+  - Perintah `python tools/progress.py due` kini menampilkan seluruh modul yang sudah selesai (`validated_legacy`, `validated`, `retained`), dengan tanda `★` untuk modul yang jadwal H+7/H+30-nya sudah tiba atau memiliki `konsep_lemah`, tanpa batas maksimal 2 modul per sesi.
+  - Jadwal `review_berikutnya` (H+7 / H+30 / H+3) tetap disimpan sebagai penanda prioritas rekomendasi saja.
+- **`system/07_alur_kerja_command.md` (v3.1) & `.agents/`**:
+  - Memperbarui alur command `review` di `mentor-evaluasi` agar menawarkan daftar modul yang sudah selesai dan membebaskan Seno memilih modul mana yang ingin direview.
+  - Memperbarui `tests/test_progress.py` sesuai aturan fleksibel baru.
+
 ## 2026-12-08 (migrasi penuh ke Antigravity)
 
 Disetujui Seno pada 2026-12-08. Sistem belajar dimigrasikan penuh dari ChatGPT Project ke **Google Antigravity**.

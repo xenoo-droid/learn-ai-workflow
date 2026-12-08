@@ -1,7 +1,7 @@
 ---
 dokumen: rubrik_validasi
-versi: 1.1
-tanggal: 2026-10-30
+versi: 1.2
+tanggal: 2026-12-08
 peran: Menjawab "kapan sebuah modul boleh naik status?" Dibaca oleh mentor AI dan oleh tools/progress.py.
 otoritas: Di bawah constitution.md, di atas protokol_mentor.md
 ---
@@ -16,7 +16,7 @@ Rubrik ini menentukan kapan sebuah modul boleh naik status. Aturannya bersifat *
 |---|---|---|
 | **Learned** | Materi dan latihan terpandu selesai, belum diuji | Materi selesai dipelajari |
 | **Validated** | Lulus ujian validasi | Lihat bagian 3 |
-| **Retained** | Masih bisa setelah jeda, di konteks baru | Lihat bagian 5 |
+| **Retained** | Masih bisa di konteks baru tanpa catatan dan tanpa bantuan AI | Lihat bagian 5 |
 | **Mastered** | Terbukti dipakai mandiri di situasi baru | Lihat bagian 6 |
 | **Validated (legacy)** | Dinyatakan selesai sebelum rubrik ini ada; bukti belum terdokumentasi | Lihat bagian 7 |
 
@@ -62,11 +62,11 @@ Aturan:
 
 ## 5. Syarat Retained (retrieval review)
 
-- Dilakukan **minimal 7 hari** setelah tanggal Validated.
+- Bisa dilakukan **kapan saja** pada modul yang sudah selesai (`validated_legacy`, `validated`, atau `retained`), tanpa wajib menunggu jeda 7 hari.
 - 2–3 soal **retrieval** tanpa membuka catatan, pada **konteks baru** (bukan contoh yang sama dengan saat belajar). Soal diambil dari item *Wajib* modulnya (`cakupan` minimal satu item) dan diutamakan dari `konsep_lemah` modul itu di `state.yaml`. Rekaman `ujian` wajib; skornya rata-rata soal.
 - Akurasi **≥ 80%**, mode **Independent**.
-- Jadwal otomatis: review pertama H+7 setelah tanggal Validated. Setelah lulus, konfirmasi dijadwalkan pada H+30 dari tanggal Validated (paling cepat 7 hari setelah retrieval). Untuk modul legacy yang tidak punya tanggal Validated, konfirmasi jatuh 30 hari setelah retrieval pertama.
-- Setelah konfirmasi lulus, tidak ada review terjadwal lagi; jalur berikutnya adalah Mastered.
+- Penanda prioritas (`review_berikutnya`): H+7 setelah tanggal Validated dan H+30 untuk konfirmasi retensi tetap dicatat otomatis sebagai **penanda prioritas** di daftar review, bukan batas wajib atau kewajiban.
+- Setelah konfirmasi lulus, tidak ada penanda jadwal lagi; jalur berikutnya adalah Mastered.
 
 Jika retrieval gagal: status **tidak turun** dan pencapaian tidak dihapus. Modul diberi tanda `perlu_review`, lalu dijadwalkan ulang H+3.
 

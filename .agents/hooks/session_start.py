@@ -55,8 +55,7 @@ def bangun_pesan(root: Path, today: dt.date | None = None) -> str:
         baris.append("Review jatuh tempo: tidak ada")
 
     if legacy:
-        top_legacy = ", ".join(f"{it['nama']} [{it['id']}]" for it in legacy[:P.LEGACY_PER_SESI])
-        baris.append(f"Antrean legacy ({len(legacy)} total, prioritas sesi ini): {top_legacy}")
+        baris.append(f"Modul legacy siap review kapan saja: {len(legacy)} modul (jalankan `progress.py due` untuk daftar lengkap)")
 
     lemah = [
         f"{r['item']['nama']} [{r['item']['id']}]: {k}"

@@ -22,7 +22,7 @@ Skill ini mengatur pengecekan progres dan pencatatan perubahan status sesuai `sy
 
 ### 1. `cek progres`
 1. Baca `state/dashboard.md` secara langsung dan tampilkan isi blok teks dashboard **apa adanya** (jangan mengubah format, ikon, atau label).
-2. Jalankan `python tools\progress.py due` untuk menampilkan review yang jatuh tempo dan maksimal 2 antrean modul legacy.
+2. Jalankan `python tools\progress.py due` untuk menampilkan seluruh modul yang sudah selesai beserta tanda `★` untuk modul prioritas (jatuh tempo atau punya `konsep_lemah`).
 3. Jika ada `konsep_lemah` di `state/state.yaml`, sebutkan singkat sebagai bahan fokus review.
 4. Jika Seno menyebut progres baru yang belum ada di `state/state.yaml`, minta bukti terlebih dahulu dan siapkan Evidence Entry.
 

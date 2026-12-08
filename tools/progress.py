@@ -779,8 +779,6 @@ def apply_entry(repo: Repo, entry_path: Path, today: dt.date, dry=False):
         if e["mode_ai"] != "independent":
             raise StateError("Entri ditolak: retrieval wajib mode independent")
         tv = it.get("tanggal_validasi")
-        if st == "validated" and tv and (tgl - to_date(tv)).days < JEDA_RETRIEVAL:
-            raise StateError(f"Entri ditolak: jeda baru {(tgl - to_date(tv)).days} hari, minimal {JEDA_RETRIEVAL} hari sejak validasi")
         baru = "retained"
     else:  # mastery
         if st != "retained":
@@ -1065,15 +1063,22 @@ def main(argv=None) -> int:
                 print(render_dashboard(data))
         elif args.cmd == "due":
             jatuh, legacy = due(data, today)
-            print(f"📚 ANTREAN REVIEW (per {today})\n")
-            print("Jatuh tempo:" if jatuh else "Jatuh tempo: (tidak ada)")
-            for it, why in jatuh:
-                print(f"  - {it['nama']} [{it['id']}]: {why}")
-            print(f"\nAntrean legacy (maksimal {LEGACY_PER_SESI} per sesi, urutan roadmap):")
-            for it in legacy[:LEGACY_PER_SESI]:
-                print(f"  - {it['nama']} [{it['id']}]")
-            if len(legacy) > LEGACY_PER_SESI:
-                print(f"  ... dan {len(legacy) - LEGACY_PER_SESI} lainnya menunggu")
+            jatuh_map = {it["id"]: why for it, why in jatuh}
+            selesai = [r["item"] for r in leaves(data) if r["item"]["status"] in ("validated_legacy", "validated", "retained")]
+            print(f"📚 DAFTAR MODUL SIAP REVIEW (per {today})\n")
+            if not selesai:
+                print("Belum ada modul yang selesai.")
+            else:
+                print("Tanda ★ = prioritas (jadwal review tiba atau ada konsep lemah). Kamu bebas pilih modul mana saja:\n")
+                for it in selesai:
+                    alasan = []
+                    if it["id"] in jatuh_map:
+                        alasan.append(jatuh_map[it["id"]])
+                    if it.get("konsep_lemah"):
+                        alasan.append(f"{len(it['konsep_lemah'])} konsep lemah")
+                    bintang = "★ " if alasan else "  "
+                    ket = f" — {', '.join(alasan)}" if alasan else ""
+                    print(f"  {bintang}{it['nama']} [{it['id']}] ({it['status']}){ket}")
         elif args.cmd == "learned":
             print(mark_learned(repo, args.id, today))
         elif args.cmd == "apply":

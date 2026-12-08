@@ -1,6 +1,6 @@
 ---
 dokumen: alur_kerja_command
-versi: 3.0
+versi: 3.1
 tanggal: 2026-12-08
 peran: Arti setiap command dan alur dari belajar sampai commit di Antigravity. Dibaca mentor dan Seno.
 ---
@@ -35,7 +35,7 @@ Mentor tidak pernah mengedit `state/state.yaml`, `state/dashboard.md`, atau `sta
 ### `cek progres`
 
 1. Mentor membaca `state/dashboard.md` lokal apa adanya dan menampilkannya dalam blok kode tanpa mengubah formatnya.
-2. Mentor menjalankan `python tools/progress.py due` untuk menyebut review yang jatuh tempo dan maksimal 2 antrean modul legacy.
+2. Mentor menjalankan `python tools/progress.py due` untuk menampilkan daftar seluruh modul yang sudah selesai beserta tanda `★` bagi yang jatuh tempo atau punya `konsep_lemah`.
 3. Jika ada `konsep_lemah` di `state/state.yaml`, mentor menyebutkannya secara singkat.
 4. Jika Seno melaporkan kemajuan baru yang belum tercatat, mentor meminta bukti lalu menyusun Evidence Entry.
 
@@ -45,7 +45,10 @@ Melanjutkan quest di `posisi_saat_ini` pada `state/state.yaml`. Tidak boleh melo
 
 ### `review`
 
-Menjalankan retrieval review untuk modul yang jatuh tempo: 2–3 soal tanpa catatan, di konteks baru, mode `independent`. Soal diambil dari item *Wajib* modul itu di `system/09_kurikulum.md`, dengan prioritas pada `konsep_lemah` modul itu di `state/state.yaml`. Modul legacy masuk antrean maksimal 2 per sesi. Hasilnya menjadi Evidence Entry berjenis `retrieval` (dengan `cakupan`, `ujian`, dan bila ada `kesalahan`/`teratasi`).
+Menjalankan retrieval review secara fleksibel:
+1. Mentor menjalankan `python tools/progress.py due` untuk menampilkan semua modul yang sudah selesai (`validated_legacy`, `validated`, `retained`), dengan tanda `★` untuk yang sudah jatuh tempo (`review_berikutnya`) atau memiliki `konsep_lemah`.
+2. Mentor menawarkan kepada Seno modul mana saja yang mau direview (bebas memilih modul dan jumlahnya, tanpa batas maksimal per sesi dan tanpa wajib menunggu jeda 7 hari).
+3. Untuk modul yang dipilih Seno, mentor memberikan 2–3 soal tanpa catatan di konteks baru dengan mode `independent`, diambil dari item *Wajib* di `system/09_kurikulum.md` dengan prioritas pada `konsep_lemah`. Hasilnya menjadi Evidence Entry berjenis `retrieval` (dengan `cakupan`, `ujian`, dan bila ada `kesalahan`/`teratasi`).
 
 ### `latihan`
 

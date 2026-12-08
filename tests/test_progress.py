@@ -173,15 +173,11 @@ class TestRetensi(Base):
         self.assertTrue(it["perlu_review"])
         self.assertEqual(it["review_berikutnya"], D(2026, 10, 25))
 
-    def test_jeda_minimal_7_hari(self):
+    def test_retrieval_bisa_kapan_saja_tanpa_jeda_7_hari(self):
         self.apply()  # matplotlib_review validated 2026-10-22
-        with self.assertRaises(P.StateError):
-            self.apply(id="uji-r", modul="matplotlib_review", jenis="retrieval",
-                       mode_ai="independent", tanggal=D(2026, 10, 25), keputusan="retained",
-                       today=D(2026, 10, 25))
-        self.apply(id="uji-r2", modul="matplotlib_review", jenis="retrieval",
-                   mode_ai="independent", tanggal=D(2026, 10, 29), keputusan="retained",
-                   today=D(2026, 10, 29))
+        self.apply(id="uji-r", modul="matplotlib_review", jenis="retrieval",
+                   mode_ai="independent", tanggal=D(2026, 10, 22), keputusan="retained",
+                   today=D(2026, 10, 22))
         it = self.item("matplotlib_review")
         self.assertEqual(it["status"], "retained")
         self.assertEqual(it["review_berikutnya"], D(2026, 11, 21))
@@ -216,6 +212,20 @@ class TestDueDanDashboard(Base):
                   "LATEST WIN", "CURRENT POSITION", "SEABORN", "LOCKED"):
             self.assertIn(s, out)
         self.assertNotIn("COMPLETED", out)
+
+    def test_due_cli_menampilkan_semua_modul_selesai_dan_tanda_prioritas(self):
+        data, header = self.repo.load()
+        P.find(data, "numpy")[1]["item"]["konsep_lemah"] = ["axis: tertukar"]
+        self.repo.save(data, header)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = P.main(["--root", str(self.tmp), "--today", "2026-10-22", "due"])
+        self.assertEqual(rc, 0)
+        teks = out.getvalue()
+        self.assertIn("★ savefig() [savefig]", teks)
+        self.assertIn("★ NumPy [numpy]", teks)
+        self.assertIn("Python Fundamentals [python_fundamentals]", teks)
+        self.assertIn("Legend & Tick Formatting [legend_tick_formatting]", teks)
 
     def test_dashboard_dari_cli_tulis(self):
         with contextlib.redirect_stdout(io.StringIO()):

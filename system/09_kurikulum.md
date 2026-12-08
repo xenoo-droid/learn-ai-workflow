@@ -16,7 +16,7 @@ otoritas: Di bawah roadmap (system/02_roadmap.md). Roadmap menentukan modul dan 
 - **Fokus ujian** memberi arah soal dan challenge sesuai `system/03_rubrik_validasi.md`.
 - Modul yang sudah selesai (status legacy/validated) tidak diubah statusnya. Rinciannya di sini menjadi **cakupan retrieval review**: soal review diambil dari daftar wajibnya.
 - Modul **review** (misalnya Seaborn Review) menguji gabungan semua quest di modulnya pada dataset baru (challenge L3), termasuk item yang belum sempat diujikan.
-- Kurikulum hanya berubah dengan persetujuan Rafa, dicatat di `docs/changelog.md`. Celah yang ditemukan saat riset dilaporkan di bagian akhir dokumen, bukan langsung ditambahkan.
+- Kurikulum hanya berubah dengan persetujuan Seno, dicatat di `docs/changelog.md`. Celah yang ditemukan saat riset dilaporkan di bagian akhir dokumen, bukan langsung ditambahkan.
 
 ---
 
@@ -330,7 +330,7 @@ Rujukan: [scikit-learn — Model selection and evaluation](https://scikit-learn.
 
 # 🌍 WORLD 5 — DEEP LEARNING & NEURAL NETWORK
 
-Rujukan: [PyTorch — Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html) (dibaca 2026-10-29). Kurikulum memakai **PyTorch** sebagai framework utama; bila Rafa memilih TensorFlow/Keras, quest `fw_*` disesuaikan dengan persetujuannya.
+Rujukan: [PyTorch — Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html) (dibaca 2026-10-29). Kurikulum memakai **PyTorch** sebagai framework utama; bila Seno memilih TensorFlow/Keras, quest `fw_*` disesuaikan dengan persetujuannya.
 
 #### `nn_perceptron_mlp` — Perceptron & MLP
 - **Wajib:** perceptron, layer, neuron, bobot dan bias, MLP, fungsi aktivasi (sigmoid, ReLU, softmax)
@@ -415,7 +415,7 @@ Rujukan: [PyTorch — Learn the Basics](https://docs.pytorch.org/tutorials/begin
 
 ## Celah yang ditemukan saat riset (belum masuk kurikulum)
 
-Daftar ini **bukan** bagian kurikulum wajib. Masuk hanya bila Rafa menyetujui.
+Daftar ini **bukan** bagian kurikulum wajib. Masuk hanya bila Seno menyetujui.
 
 | Usulan | Posisi | Alasan |
 |---|---|---|

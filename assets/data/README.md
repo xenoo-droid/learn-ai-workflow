@@ -48,7 +48,7 @@ Membuat ulang semua file (hasilnya selalu sama): `python tools\buat_dataset.py`.
 - `detail_transaksi` (`id_transaksi`, `id_produk`, `jumlah`, `diskon_persen`)
 
 <details>
-<summary><b>Untuk mentor: masalah kualitas data dan pola yang sengaja ditanam</b> (jangan dibuka Rafa sebelum ujian)</summary>
+<summary><b>Untuk mentor: masalah kualitas data dan pola yang sengaja ditanam</b> (jangan dibuka Seno sebelum ujian)</summary>
 
 | File | Masalah kualitas data | Pola yang bisa ditemukan |
 |---|---|---|

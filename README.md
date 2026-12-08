@@ -12,20 +12,20 @@ Lihat dashboard yang dihasilkan otomatis dari state: [`state/dashboard.md`](stat
 
 ## 📖 Tentang
 
-Repositori ini adalah **sumber kebenaran** sebuah sistem belajar yang dijalankan bersama mentor AI (ChatGPT Project). Mentor mengajar dan menguji. Progres dicatat di file, bukan di ingatan AI, dan hanya berubah lewat bukti yang lolos pemeriksaan script.
+Repositori ini adalah **sumber kebenaran** sebuah sistem belajar yang dijalankan bersama mentor AI di **Google Antigravity**. Mentor mengajar, membaca notebook lokal, dan menguji sesuai aturan di [`AGENTS.md`](AGENTS.md) dan `.agents/`. Progres dicatat di file, bukan di ingatan AI, dan hanya berubah lewat bukti yang lolos pemeriksaan script.
 
 ## ⚙️ Cara kerja
 
 ```text
-Belajar & ujian bersama mentor AI
+Belajar & ujian bersama mentor AI di Antigravity (AGENTS.md + .agents/skills/)
         ↓
-Mentor mengusulkan Evidence Entry (bukti: cakupan, rekaman ujian, notebook)
+Mentor menyusun draft Evidence Entry ke entri.yaml
         ↓
-tools/progress.py memeriksa terhadap rubrik dan kurikulum; notebook dijalankan ulang
+Simulasi: tools/simpan.py --berkas entri.yaml --dry (rubrik, kurikulum, cek notebook)
         ↓
-state/state.yaml diperbarui + dashboard dibuat otomatis
+Persetujuan Seno → tools/simpan.py --berkas entri.yaml
         ↓
-Commit + push ke GitHub → mentor membaca state terbaru langsung dari GitHub
+state/state.yaml & state/dashboard.md diperbarui → commit + push ke GitHub
 ```
 
 Prinsipnya: **bukti → validasi → pembaruan progres → umpan balik → baru lanjut**.
@@ -50,16 +50,18 @@ Learned → Validated → Retained → Mastered, ditambah Validated (legacy) unt
 ```text
 learn-ai-workflow/
 ├── README.md
-├── system/        aturan sistem (dimuat ke ChatGPT Project)
+├── AGENTS.md      aturan mentor aktif untuk Antigravity
+├── .agents/       skills modular (mentor-progres, mentor-materi, mentor-evaluasi) & hook SessionStart
+├── system/        aturan sistem (konstitusi, roadmap, rubrik, protokol, kurikulum)
 ├── state/         state.yaml · dashboard.md · evidence/
 ├── tools/         progress.py (penjaga aturan progres) · simpan.py · cek_notebook.py · buat_dataset.py
-├── tests/         tes otomatis untuk tools/ dan konsistensi dokumen
+├── tests/         tes otomatis untuk tools/, hook Antigravity, dan konsistensi dokumen
 ├── notebooks/     notebook belajar
 ├── projects/      proyek portofolio
 ├── src/           kode pendukung proyek
 ├── assets/        bank dataset latihan (assets/data/), gambar, diagram
-├── docs/          changelog, portofolio, sumber belajar, panduan ChatGPT Project
-└── archive/       dokumen lama (hanya untuk riwayat)
+├── docs/          changelog, portofolio, sumber belajar, panduan save progres
+└── archive/       dokumen & utilitas lama termasuk sistem ChatGPT Project (hanya untuk riwayat)
 ```
 
 ## 🛠️ Cara memakai
@@ -68,17 +70,17 @@ Kebutuhan: Python 3.9+ dan PyYAML.
 
 ```powershell
 pip install -r requirements.txt
-python tools\simpan.py                # simpan progres (atau klik dua kali "Simpan Progres.bat")
-python tools\salin_dashboard.py       # salin dashboard untuk mentor bila GitHub cache (atau "Salin Dashboard.bat")
-python tools\progress.py check        # periksa konsistensi state
-python tools\progress.py dashboard    # tampilkan dashboard
-python tools\progress.py due          # review yang jatuh tempo
-python tools\progress.py statistik    # tren skor dan konsep lemah
-python tools\cek_notebook.py          # jalankan ulang notebook bukti (pip install -r requirements-notebook.txt)
-python -m unittest discover -s tests  # jalankan tes
+python tools\progress.py check                         # periksa konsistensi state
+python tools\progress.py dashboard                     # tampilkan dashboard
+python tools\progress.py due                           # review yang jatuh tempo
+python tools\progress.py statistik                     # tren skor dan konsep lemah
+python tools\simpan.py --berkas entri.yaml --dry       # simulasi simpan progres
+python tools\simpan.py --berkas entri.yaml             # terapkan, commit, dan push
+python tools\cek_notebook.py                           # jalankan ulang notebook bukti (pip install -r requirements-notebook.txt)
+python -m unittest discover -s tests                   # jalankan tes
 ```
 
-Alur lengkap dari ujian sampai commit ada di [`system/07_alur_kerja_command.md`](system/07_alur_kerja_command.md). Cara menyiapkan ChatGPT Project ada di [`docs/panduan_chatgpt_project.md`](docs/panduan_chatgpt_project.md).
+Alur lengkap command (`cek progres`, `lanjut`, `review`, `latihan`, `save`, `prepare commit`, `commit progres`) ada di [`system/07_alur_kerja_command.md`](system/07_alur_kerja_command.md). Panduan ringkas menyimpan progres ada di [`docs/panduan_save_progres.md`](docs/panduan_save_progres.md).
 
 ## 🏗️ Portofolio
 

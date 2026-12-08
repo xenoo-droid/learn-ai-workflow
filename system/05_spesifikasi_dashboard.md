@@ -1,6 +1,6 @@
 ---
 dokumen: spesifikasi_dashboard
-versi: 2.0
+versi: 2.1
 peran: Aturan tampilan dashboard. Isi dashboard sendiri ada di state/dashboard.md.
 ---
 
@@ -21,7 +21,7 @@ Dashboard tidak boleh mengarang, menyimpulkan, atau menimpa progres.
 ## Siapa yang membuat dashboard
 
 - **Hanya `tools/progress.py`** yang membuat `state/dashboard.md`. Perintahnya: `python tools/progress.py dashboard --tulis`. Perintah `apply` juga membuatnya ulang otomatis.
-- **Mentor AI menampilkan isi `state/dashboard.md` apa adanya** (dibuka langsung dari GitHub, lihat `system/04_protokol_mentor.md`) dalam blok kode saat Rafa mengetik `cek progres`. Mentor tidak membuat dashboard sendiri dan tidak merapikan atau mengubah isinya.
+- **Mentor AI menampilkan isi `state/dashboard.md` apa adanya** (dibaca langsung dari repo lokal di Antigravity, lihat `system/04_protokol_mentor.md`) dalam blok kode saat Seno mengetik `cek progres`. Mentor tidak membuat dashboard sendiri dan tidak merapikan atau mengubah isinya.
 - File itu ditandai "dihasilkan otomatis". Jangan diedit manual; `python tools/progress.py check` memberi peringatan bila isinya tidak sinkron dengan state.
 
 ## Pola tampilan (gaya skill tree / world map)
@@ -49,7 +49,7 @@ Istilah `COMPLETED` tidak dipakai lagi untuk status modul.
 
 ## Aturan konsistensi
 
-Setelah format disetujui, struktur dan istilahnya tidak boleh diubah tanpa persetujuan eksplisit Rafa. Jika format lain terlihat berguna, usulkan dulu, jangan menggantinya diam-diam. Perubahan format dilakukan dengan mengubah `tools/progress.py`, spesifikasi ini, dan tes di `tests/` secara bersamaan.
+Setelah format disetujui, struktur dan istilahnya tidak boleh diubah tanpa persetujuan eksplisit Seno. Jika format lain terlihat berguna, usulkan dulu, jangan menggantinya diam-diam. Perubahan format dilakukan dengan mengubah `tools/progress.py`, spesifikasi ini, dan tes di `tests/` secara bersamaan.
 
 ## Belum termasuk
 

@@ -8,7 +8,7 @@ otoritas: Di bawah constitution.md, di atas protokol_mentor.md
 
 # Rubrik Validasi
 
-Rubrik ini menentukan kapan sebuah modul boleh naik status. Aturannya bersifat **constraint**, bukan saran. Perubahan rubrik hanya sah dengan persetujuan eksplisit Rafa.
+Rubrik ini menentukan kapan sebuah modul boleh naik status. Aturannya bersifat **constraint**, bukan saran. Perubahan rubrik hanya sah dengan persetujuan eksplisit Seno.
 
 ## 1. Lima status
 
@@ -39,20 +39,20 @@ Jumlah soal yang diperiksa script: quest materi **3–5 soal + 1 challenge**; re
 Semua syarat harus terpenuhi:
 
 1. **Akurasi ≥ 80%** pada skor gabungan (soal 50%, challenge 50%). Challenge tidak punya gerbang terpisah: bila challenge kurang berhasil, dampaknya cukup tercermin di skor gabungan.
-2. **Pemahaman:** Rafa menjelaskan alasan dari **dua keputusan** yang ia ambil (bukan hanya sintaks).
+2. **Pemahaman:** Seno menjelaskan alasan dari **dua keputusan** yang ia ambil (bukan hanya sintaks).
 3. **Bukti tersimpan:** notebook atau file yang bisa dibuka kembali, dirujuk di Evidence Entry. Notebook bukti harus **bisa dijalankan ulang dari awal sampai akhir** (*Restart & Run All*) tanpa error, dengan file datanya tersimpan di samping notebook. Sel yang memang sengaja menampilkan error diberi tag `raises-exception`. `tools/simpan.py` dan workflow GitHub `notebook` menjalankannya ulang untuk memastikan.
 4. **Cakupan lengkap:** kolom `cakupan` memuat **semua** item *Wajib* quest itu di `system/09_kurikulum.md`. Untuk modul review, `cakupan` berisi id quest yang dipakai di challenge (minimal sesuai angka "≥N" di kurikulumnya; bila tidak disebut, minimal 2).
 5. **Rekaman ujian:** kolom `ujian` mencatat setiap soal (level, pertanyaan, skor) dan challenge (level, deskripsi, skor). Script menghitung ulang skor gabungan dari rekaman ini; `skor_persen` yang berbeda lebih dari 1 poin ditolak.
 
 Syarat 4 dan 5 berlaku untuk validasi quest aktif (materi dan review). Modul legacy yang naik karena bukti lama ditemukan (bagian 7) tidak wajib mengisinya, dan Portfolio dinilai dengan rubrik portfolio.
 
-Jika tidak lulus: status tetap Learned. Mentor memberi umpan balik, dan Rafa boleh mengulang kapan saja dengan soal berbeda, tanpa batas jumlah percobaan. Rubrik ini dibuat untuk belajar otodidak: tujuannya mendiagnosis, bukan menghukum.
+Jika tidak lulus: status tetap Learned. Mentor memberi umpan balik, dan Seno boleh mengulang kapan saja dengan soal berbeda, tanpa batas jumlah percobaan. Rubrik ini dibuat untuk belajar otodidak: tujuannya mendiagnosis, bukan menghukum.
 
 ## 4. Mode bantuan AI
 
 Tiga mode, selalu **dicatat** di Evidence Entry:
 
-- **Independent**: Rafa mencoba sendiri sepenuhnya.
+- **Independent**: Seno mencoba sendiri sepenuhnya.
 - **Assisted**: AI memberi hint, debugging, atau umpan balik terarah.
 - **Review**: AI mengkritik solusi yang sudah selesai.
 
@@ -110,13 +110,13 @@ Setiap perubahan status harus disertai satu entri dengan kolom berikut:
 
 ## 8a. Konsep lemah
 
-`konsep_lemah` di `state.yaml` adalah daftar konsep per modul yang pernah salah di ujian (dari kolom `kesalahan`). Daftar ini tidak memengaruhi status dan tidak menurunkan apa pun; gunanya mengarahkan retrieval review ke bagian yang paling perlu diulang. Konsep keluar dari daftar lewat kolom `teratasi` setelah Rafa menjawabnya dengan benar di ujian berikutnya. Ringkasannya: `python tools/progress.py statistik`.
+`konsep_lemah` di `state.yaml` adalah daftar konsep per modul yang pernah salah di ujian (dari kolom `kesalahan`). Daftar ini tidak memengaruhi status dan tidak menurunkan apa pun; gunanya mengarahkan retrieval review ke bagian yang paling perlu diulang. Konsep keluar dari daftar lewat kolom `teratasi` setelah Seno menjawabnya dengan benar di ujian berikutnya. Ringkasannya: `python tools/progress.py statistik`.
 
 ## 9. Siapa yang boleh mengubah state?
 
 - **Mentor AI** hanya **mengusulkan** Evidence Entry. Mentor tidak pernah mengubah `state.yaml` dan tidak boleh mengklaim progres dari ingatannya sendiri.
 - **tools/progress.py** memeriksa aturan di atas lalu menulis `state.yaml`.
-- **Rafa** menyetujui dan melakukan commit.
+- **Seno** menyetujui dan melakukan commit.
 - Jika ingatan mentor bertentangan dengan `state.yaml`, yang berlaku adalah `state.yaml`.
 
 ## 10. Yang dilarang

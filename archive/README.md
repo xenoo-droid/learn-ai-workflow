@@ -1,9 +1,10 @@
 # Arsip
 
-Folder ini hanya untuk **riwayat**. Isinya bukan aturan aktif dan **tidak diunggah ke ChatGPT Project**. Jika isinya bertentangan dengan `system/` atau `state/`, yang berlaku adalah `system/` dan `state/`.
+Folder ini hanya untuk **riwayat**. Isinya bukan aturan aktif. Jika isinya bertentangan dengan `system/` atau `state/`, yang berlaku adalah `system/` dan `state/`.
 
 | Lokasi | Isi |
 |---|---|
+| `sistem-chatgpt/` | Utilitas dan panduan lama khusus ChatGPT Project (`bangun_paket.py`, `salin_dashboard.py`, `Salin Dashboard.bat`, `panduan_chatgpt_project.md`, `test_salin_dashboard.py`), diarsipkan saat migrasi penuh ke Antigravity (2026-12-08) |
 | `progres-lama/` | Catatan progres tulisan tangan sebelum `state.yaml` (save lama, checkpoint 2026-08-17, achievements, catatan rilis kosong). Termasuk Level dan XP lama, yang belum punya aturan hitung dan akan dirancang ulang |
 | `roadmap-v1.md` | Roadmap versi pertama, digantikan Roadmap v2 |
 | `evaluasi/` | Evaluasi dan audit sistem belajar sebelum reboot |

@@ -1,11 +1,12 @@
-"""Tes konsistensi antar dokumen: kurikulum, paket ChatGPT Project, tautan, portofolio, dan bank dataset.
+"""Tes konsistensi antar dokumen: kurikulum, kustomisasi Antigravity, tautan, portofolio, dan bank dataset.
 Jalankan dari akar repo:
     python -m unittest discover -s tests -v
 """
 import importlib.util
+import json
 import re
-import shutil
-import tempfile
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -20,21 +21,21 @@ def muat(nama):
 
 
 P = muat("progress")
-BP = muat("bangun_paket")
 
-# Dokumen yang dijaga (arsip dan paket turunan tidak ikut)
+# Dokumen yang dijaga (arsip tidak ikut)
 DOKUMEN = sorted(
-    [ROOT / "README.md"]
+    [ROOT / "README.md", ROOT / "AGENTS.md"]
     + list((ROOT / "system").glob("*.md"))
     + list((ROOT / "docs").glob("*.md"))
-    + [p for p in ROOT.glob("*/README.md") if p.parent.name not in ("archive", "paket_project")]
-    + [p for p in ROOT.glob("*/*/README.md") if p.parts[-3] not in ("archive", "paket_project")]
+    + list((ROOT / ".agents" / "skills").glob("*/SKILL.md"))
+    + [p for p in ROOT.glob("*/README.md") if p.parent.name not in ("archive",)]
+    + [p for p in ROOT.glob("*/*/README.md") if p.parts[-3] not in ("archive",)]
 )
 PAGAR = re.compile(r"^```.*?^```", re.S | re.M)
 TAUTAN = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
-PATH_INLINE = re.compile(r"`((?:system|docs|state|tools|tests|notebooks|assets|projects|src|\.github)/[^`<>*\s]+)`")
+PATH_INLINE = re.compile(r"`((?:system|docs|state|tools|tests|notebooks|assets|projects|src|\.github|\.agents)/[^`<>*\s]+)`")
 # path yang baru muncul saat sistem berjalan, jadi wajar belum ada di repo
-DIBUAT_SAAT_JALAN = {"state/inbox/ditolak", "paket_project"}
+DIBUAT_SAAT_JALAN = {"state/inbox/ditolak"}
 
 
 def tanpa_blok_kode(teks: str) -> str:
@@ -61,37 +62,40 @@ class TestKurikulumLengkap(unittest.TestCase):
                 self.assertRegex(" ".join(kur[r["item"]["id"]]["wajib"]), r"≥\s*\d+", r["item"]["id"])
 
 
-class TestPaketProject(unittest.TestCase):
-    def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp())
+class TestKustomisasiAntigravity(unittest.TestCase):
+    def test_agents_md_ada_dan_dalam_batas_ukuran(self):
+        p = ROOT / "AGENTS.md"
+        self.assertTrue(p.is_file(), "AGENTS.md wajib ada di akar repo")
+        self.assertLessEqual(p.stat().st_size, 24000, "AGENTS.md melebihi batas 24 KB Antigravity")
 
-    def tearDown(self):
-        shutil.rmtree(self.tmp, ignore_errors=True)
+    def test_skill_wajib_ada_dan_punya_frontmatter(self):
+        for nama in ("mentor-progres", "mentor-materi", "mentor-evaluasi"):
+            p = ROOT / ".agents" / "skills" / nama / "SKILL.md"
+            self.assertTrue(p.is_file(), f"skill hilang: {p}")
+            teks = p.read_text(encoding="utf-8")
+            self.assertRegex(teks, rf"(?sm)\A---\s*\n.*^name:\s*{re.escape(nama)}\s*$.*^description:", f"{nama}: frontmatter tidak valid")
 
-    def bangun(self):
-        keluar = self.tmp / "paket"
-        self.assertEqual(BP.main(["--root", str(ROOT), "--keluar", str(keluar)]), 0)
-        return keluar
-
-    def test_paket_memuat_semua_sumber(self):
-        keluar = self.bangun()
-        for asal, nama in BP.SALIN:
-            self.assertEqual((keluar / nama).read_bytes(), (ROOT / asal).read_bytes(), nama)
-        gabung = (keluar / "aturan_mentor.md").read_text(encoding="utf-8")
-        for _, asal in BP.GABUNG:
-            isi = BP.FRONT.sub("", BP.baca(ROOT / asal), count=1).strip()
-            self.assertIn(isi, gabung, asal)
-        self.assertLessEqual(len(list(keluar.iterdir())), 5, "ChatGPT Project Free dibatasi 5 file")
-
-    def test_paket_lokal_tidak_basi(self):
-        lokal = ROOT / "paket_project"
-        if not lokal.is_dir():
-            self.skipTest("paket_project/ belum dibangun (folder ini diabaikan git)")
-        baru = self.bangun()
-        for f in baru.iterdir():
-            self.assertTrue((lokal / f.name).is_file(), f"{f.name} belum ada di paket_project/")
-            self.assertEqual((lokal / f.name).read_bytes(), f.read_bytes(),
-                             f"paket_project/{f.name} basi; jalankan: python tools/bangun_paket.py")
+    def test_hooks_json_dan_session_start_valid(self):
+        hooks_path = ROOT / ".agents" / "hooks.json"
+        self.assertTrue(hooks_path.is_file(), ".agents/hooks.json belum ada")
+        cfg = json.loads(hooks_path.read_text(encoding="utf-8"))
+        self.assertIn("learn-ai-session-start", cfg)
+        self.assertIn("SessionStart", cfg["learn-ai-session-start"])
+        script = ROOT / ".agents" / "hooks" / "session_start.py"
+        self.assertTrue(script.is_file(), ".agents/hooks/session_start.py belum ada")
+        r = subprocess.run(
+            [sys.executable, str(script)],
+            input=json.dumps({"cwd": str(ROOT)}),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        out = json.loads(r.stdout)
+        self.assertIn("injectSteps", out)
+        msg = out["injectSteps"][0]["systemMessage"]["systemMessage"]
+        self.assertIn("Quest aktif:", msg)
+        self.assertIn("Review jatuh tempo", msg)
 
 
 class TestTautan(unittest.TestCase):

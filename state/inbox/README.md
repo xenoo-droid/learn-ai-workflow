@@ -1,6 +1,6 @@
 # state/inbox/
 
-Kotak masuk Evidence Entry. Di sinilah mentor AI (atau Rafa) menaruh entri; **bukan** mengubah `state.yaml`.
+Kotak masuk Evidence Entry cadangan. Entri bisa ditaruh di sini jika sedang tidak memakai `tools/simpan.py` lokal; **bukan** mengubah `state/state.yaml`.
 
 ## Cara kerja
 

@@ -1,27 +1,18 @@
 # 💾 Panduan Save Progres
 
-Panduan singkat menyimpan progres belajar setelah lulus ujian. Semua langkah teknis dikerjakan oleh **Simpan Progres** (`Simpan Progres.bat`), dan mentor membaca hasilnya langsung dari GitHub.
+Panduan singkat menyimpan progres belajar setelah lulus ujian atau retrieval review di **Google Antigravity**. Semua pemeriksaan rubrik, pembaruan state, commit, dan push dikerjakan oleh `tools/simpan.py`.
 
 ---
 
-## ⚡ Ringkasan (2 langkah)
+## ⚡ Ringkasan (3 langkah di Antigravity)
 
 ```text
-1. Salin        → blok YAML Evidence Entry dari mentor
-2. Klik dua kali → Simpan Progres.bat
+1. Ketik "save"           → mentor merangkum sesi & menulis draft entri.yaml
+2. Ketik "prepare commit" → mentor menjalankan simulasi (--dry) & cek notebook
+3. Setujui & "commit progres" → mentor menjalankan simpan.py --berkas entri.yaml
 ```
 
-Selesai. Progresmu tersimpan di GitHub, dan mentor membaca versi terbaru dari sana. Tidak ada file yang perlu diunggah ke ChatGPT Project.
-
----
-
-## 🔧 Persiapan sekali saja: shortcut di Desktop
-
-1. Buka folder repo: `C:\Workspace\02_Projects_&_Coding\Porto Github\learn-ai-workflow`
-2. Klik kanan `Simpan Progres.bat` → **Show more options** → **Send to** → **Desktop (create shortcut)**.
-3. Opsional: klik kanan shortcut → **Pin to taskbar** atau ganti namanya, misalnya "💾 Simpan Progres".
-
-Shortcut tetap menjalankan script dari folder repo, jadi aman dipindah ke mana saja.
+Selesai. Progres lokal (`state/state.yaml`, `state/dashboard.md`, `state/evidence/`) dan GitHub langsung sinkron dalam satu commit.
 
 ---
 
@@ -37,9 +28,9 @@ Shortcut tetap menjalankan script dari folder repo, jadi aman dipindah ke mana s
 
 ## 🪜 Langkah lengkap
 
-### Langkah 1: Minta Evidence Entry dari mentor
+### Langkah 1: Minta mentor menyusun draft (`save`)
 
-Setelah ujian, ketik `save` di ChatGPT Project. Mentor akan memberi satu blok YAML seperti ini:
+Setelah ujian atau retrieval review, ketik `save`. Mentor akan membuat file sementara `entri.yaml` di akar repo (file `/entri*.yaml` diabaikan git) seperti contoh berikut:
 
 ```yaml
 id: 2026-11-02-seaborn-categorical
@@ -72,14 +63,28 @@ Periksa sebentar:
 - `bukti:` menunjuk file yang benar-benar ada di folder repo (huruf besar-kecil dan spasi harus sama).
 - `mode_ai:` sesuai kenyataan: `independent` (sendiri), `assisted` (dibantu hint/debug), atau `review` (AI hanya mengkritik hasil akhir).
 - `keputusan:` berisi `tetap` bila skor di bawah 80.
-- `cakupan:` memuat semua item *Wajib* quest itu. Daftarnya bisa kamu lihat sendiri: `python tools\progress.py cakupan seaborn_categorical`.
-- `ujian:` berisi soal yang benar-benar kamu kerjakan. `skor_persen` = 50% rata-rata soal + 50% challenge; script menghitung ulang.
+- `cakupan:` memuat semua item *Wajib* quest itu. Daftarnya bisa dilihat dengan `python tools\progress.py cakupan seaborn_categorical`.
+- `ujian:` berisi soal yang benar-benar dikerjakan. `skor_persen` = 50% rata-rata soal + 50% challenge (atau rata-rata soal untuk retrieval); script menghitung ulang.
 
-Lalu **salin seluruh blok** (klik tombol *Copy* di blok kode). Teks penjelasan di luar blok tidak masalah ikut tersalin; script membuangnya otomatis.
+### Langkah 2: Simulasi (`prepare commit`)
 
-### Langkah 2: Klik dua kali Simpan Progres
+Mentor menjalankan simulasi tanpa mengubah file progres apa pun:
 
-Klik dua kali shortcut **Simpan Progres** di Desktop (atau `Simpan Progres.bat` di folder repo). Jendela hitam terbuka dan menampilkan prosesnya:
+```powershell
+python tools\simpan.py --berkas entri.yaml --dry
+```
+
+Mentor melaporkan hasil pemeriksaan rubrik, cakupan, hitungan ulang skor, hasil `tools/cek_notebook.py`, dan pesan commit yang diusulkan.
+
+### Langkah 3: Setujui dan simpan (`commit progres`)
+
+Setelah hasil simulasi **SIAP** dan kamu memberi persetujuan, mentor menjalankan:
+
+```powershell
+python tools\simpan.py --berkas entri.yaml
+```
+
+Contoh keluaran:
 
 ```text
 1/6 Entri: 2026-11-02-seaborn-categorical  modul=seaborn_categorical  jenis=validasi  skor=86
@@ -95,20 +100,12 @@ Klik dua kali shortcut **Simpan Progres** di Desktop (atau `Simpan Progres.bat` 
     Push berhasil
 
 ✅ Progres tersimpan.
-Mentor membaca progres terbaru langsung dari GitHub; tidak ada file yang perlu diunggah.
-Press any key to continue . . .
+State lokal dan GitHub sudah sinkron.
 ```
 
-Tekan tombol apa saja untuk menutup jendela.
+Setelah selesai, file sementara `entri.yaml` dihapus.
 
-> Lebih suka terminal? Dari folder repo jalankan `python tools\simpan.py`. Hasilnya sama.
-> Ingin mencoba tanpa mengubah apa pun? `python tools\simpan.py --dry`.
-
-### Langkah 3 (opsional): Cek di mentor
-
-Tunggu ±5 menit (GitHub menyimpan cache sebentar), lalu ketik `cek progres` di ChatGPT Project. Tanggal "Diperbarui" dan quest aktif di dashboard seharusnya sudah berubah.
-
-**Mentor tidak bisa membuka state, atau masih menampilkan yang lama?** Klik dua kali **Salin Dashboard** (`Salin Dashboard.bat` di folder repo). Dashboard terbaru dari komputermu (dan konsep lemah, bila ada) langsung tersalin ke clipboard. Tempel (Ctrl+V) di chat mentor, lalu ketik `cek progres`. Script ini hanya membaca; tidak ada file yang berubah. Bisa juga dibuatkan shortcut di Desktop seperti Simpan Progres.
+> Ingin menjalankan sendiri lewat clipboard? Salin blok YAML lalu klik dua kali `Simpan Progres.bat` (atau jalankan `python tools\simpan.py`).
 
 ---
 
@@ -128,12 +125,11 @@ Skor di bawah 80% tetap bisa disimpan dengan `keputusan: tetap`. Status tidak tu
 
 | Perintah | Kegunaan |
 |---|---|
-| `python tools\simpan.py` | Sama dengan klik dua kali Simpan Progres |
-| `python tools\simpan.py --dry` | Hanya memeriksa dan simulasi, tidak ada yang berubah |
-| `python tools\simpan.py --berkas entri.yaml` | Baca entri dari file, bukan clipboard |
+| `python tools\simpan.py --berkas entri.yaml --dry` | Hanya memeriksa dan simulasi, tidak ada yang berubah |
+| `python tools\simpan.py --berkas entri.yaml` | Terapkan, commit, dan push dari berkas YAML |
+| `python tools\simpan.py` | Sama seperti `Simpan Progres.bat` (baca dari clipboard) |
 | `python tools\simpan.py --tanpa-push` | Saat tanpa internet: simpan dan commit di komputer saja |
-| `python tools\simpan.py --buka` | Buka folder `paket_project/` setelah selesai (bila aturan di `system/` berubah) |
-| `python tools\simpan.py --tanpa-cek-notebook` | Lewati cek notebook (GitHub tetap mengeceknya setelah push) |
+| `python tools\simpan.py --tanpa-cek-notebook` | Lewati cek notebook lokal (GitHub tetap mengeceknya setelah push) |
 | `python tools\progress.py statistik` | Lihat tren skor, percobaan per modul, dan konsep lemah |
 
 ---
@@ -144,12 +140,12 @@ Script **tidak mengubah apa pun** bila entri ditolak. Baca pesannya, perbaiki, l
 
 | Pesan | Artinya | Solusi |
 |---|---|---|
-| `Clipboard kosong` | Entri belum tersalin | Salin ulang blok YAML dari mentor |
-| `bukan YAML yang valid` / `tidak dikenali sebagai Evidence Entry` | Blok tersalin sebagian atau rusak | Salin ulang seluruh blok dengan tombol *Copy* |
+| `Clipboard kosong` | Entri belum tersalin | Salin ulang blok YAML, atau pakai `--berkas entri.yaml` |
+| `bukan YAML yang valid` / `tidak dikenali sebagai Evidence Entry` | Blok tersalin sebagian atau rusak | Perbaiki sintaks YAML di `entri.yaml` |
 | `bukti tidak ditemukan di repo` | Path di `bukti:` salah atau file belum disimpan | Cek nama file dan foldernya, samakan dengan `bukti:` |
 | `keputusan usulan ... hasil perhitungan ...` | `keputusan:` tidak cocok dengan skor | Skor ≥ 80 → `validated`/`retained`/`mastered`; di bawah 80 → `tetap` |
-| `ujian validasi belum mencakup semua item Wajib` | Ada item kurikulum yang belum diuji | Minta mentor menguji item yang disebut, atau tunda validasi |
-| `skor_persen ... tidak sama dengan hitungan dari ujian` | Skor ringkas tidak cocok dengan skor per soal | Hitung ulang bersama mentor: 50% rata-rata soal + 50% challenge |
+| `ujian validasi belum mencakup semua item Wajib` | Ada item kurikulum yang belum diuji | Uji item yang disebut, atau tunda validasi |
+| `skor_persen ... tidak sama dengan hitungan dari ujian` | Skor ringkas tidak cocok dengan skor per soal | Hitung ulang: 50% rata-rata soal + 50% challenge |
 | `jumlah soal ...` / `challenge wajib diisi` | Bentuk ujian tidak sesuai rubrik | Materi 3–5 soal + challenge; review 3 soal + challenge L3; retrieval 2–3 soal |
 | `Notebook bukti tidak bisa dijalankan ulang` | Notebook error saat dijalankan dari awal, biasanya file data tidak ada | Salin file data ke samping notebook, *Restart & Run All*, lalu simpan lagi |
 | `id ... sudah pernah dipakai` | Entri yang sama pernah disimpan | Ganti `id`, misalnya tambah `-2` di belakang |
@@ -157,13 +153,8 @@ Script **tidak mengubah apa pun** bila entri ditolak. Baca pesannya, perbaiki, l
 | `validasi hanya untuk quest aktif/learned atau modul legacy` | Mencoba memvalidasi modul yang belum terbuka | Kerjakan quest aktif dulu (lihat `cek progres`) |
 | `jeda baru ... hari, minimal 7 hari` | Retrieval terlalu cepat | Tunggu sampai jadwal review |
 | `retrieval wajib mode independent` | Retrieval dikerjakan dengan bantuan AI | Ulangi review tanpa catatan dan tanpa AI |
-| `git pull ... gagal` | Tidak ada internet atau masalah GitHub | Pakai `python tools\simpan.py --tanpa-push`, lalu saat online: `git pull --rebase` dan `git push` |
+| `git pull ... gagal` | Tidak ada internet atau masalah GitHub | Pakai `python tools\simpan.py --berkas entri.yaml --tanpa-push`, lalu saat online: `git pull --rebase` dan `git push` |
 | `Progres SUDAH diterapkan ... belum tersimpan ke GitHub` | Push gagal setelah commit | Saat online jalankan `git push` dari folder repo |
-| `'python' is not recognized` / `'py' is not recognized` | Python tidak ada di PATH | Pasang Python dari python.org dengan opsi *Add to PATH*, atau jalankan lewat terminal yang biasa kamu pakai |
-| Mentor masih menampilkan progres lama, atau tidak bisa membuka state | Cache GitHub atau alamat gagal dibuka | Klik dua kali **Salin Dashboard**, tempel hasilnya ke mentor, lalu `cek progres`. Atau tunggu beberapa menit lalu coba lagi |
-| `Ada ... commit yang belum di-push` (saat Salin Dashboard) | Progres baru tersimpan di komputer | Jalankan `git push` dari folder repo supaya mentor bisa membacanya sendiri |
-
-Masih buntu? Salin seluruh pesan error ke mentor atau ke Claude.
 
 ---
 
@@ -172,20 +163,7 @@ Masih buntu? Salin seluruh pesan error ke mentor atau ke Claude.
 - Mengedit `state/state.yaml` atau `state/dashboard.md` secara manual. Workflow GitHub akan menandainya merah.
 - Menaikkan status tanpa ujian, atau karena topik "pernah dibahas".
 - Menulis `mode_ai` yang tidak sesuai kenyataan.
-- Mengunggah `state.yaml` atau `dashboard.md` ke ChatGPT Project. Salinan itu akan basi dan bisa terbaca sebagai progres lama.
 
 ---
 
-## ✅ Checklist cepat
-
-```text
-[ ] Ujian selesai, skor sudah diketahui
-[ ] File bukti tersimpan di folder repo (notebook lolos Restart & Run All)
-[ ] Blok YAML dari mentor sudah disalin
-[ ] Klik dua kali Simpan Progres → muncul "✅ Progres tersimpan."
-[ ] (Opsional) ±5 menit kemudian: cek progres di Project
-```
-
----
-
-Rujukan lengkap: `system/07_alur_kerja_command.md` (alur dan command), `system/03_rubrik_validasi.md` (syarat naik status), `docs/panduan_chatgpt_project.md` (pengaturan Project), `tools/README.md` (detail perintah).
+Rujukan lengkap: `system/07_alur_kerja_command.md` (alur dan command), `system/03_rubrik_validasi.md` (syarat naik status), `tools/README.md` (detail perintah).

@@ -97,7 +97,6 @@ class Base(unittest.TestCase):
         return f"Berikut entrinya:\n```yaml\n{isi}```\n"
 
     def jalankan(self, teks=None, **kw):
-        kw.setdefault("bangun", False)
         kw.setdefault("cek_nb", False)  # notebook uji berisi "{}"; cek notebook diuji terpisah di bawah
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -261,7 +260,7 @@ class TestCli(Base):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             kode = S.main(["--root", str(self.work), "--berkas", str(berkas), "--today", "2026-10-22",
-                           "--tanpa-paket", "--tidak-buka", "--tanpa-cek-notebook"])
+                           "--tanpa-cek-notebook"])
         self.assertEqual(kode, 0, out.getvalue())
         self.assertEqual(self.status_item("matplotlib_review"), "validated")
 

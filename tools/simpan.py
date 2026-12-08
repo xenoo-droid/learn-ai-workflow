@@ -1,29 +1,25 @@
 #!/usr/bin/env python3
 """simpan.py - satu perintah untuk menyimpan progres belajar.
 
-Alur lama: push bukti, buat file entri, push lagi, tunggu bot, git pull,
-ganti file di Project. Alur baru: salin entri dari mentor, jalankan satu perintah.
+Dipakai oleh mentor AI di Antigravity (lewat --berkas entri.yaml setelah simulasi --dry
+dan persetujuan Seno), atau langsung oleh Seno lewat Simpan Progres.bat / terminal.
 
-    Simpan Progres.bat                      klik dua kali (sama dengan perintah di bawah)
-    python tools\\simpan.py                  baca entri dari clipboard
-    python tools\\simpan.py --berkas e.yaml  baca entri dari berkas
-    python tools\\simpan.py --dry            hanya periksa dan simulasi, tidak mengubah apa pun
+    python tools\\simpan.py --berkas entri.yaml --dry   periksa dan simulasi saja
+    python tools\\simpan.py --berkas entri.yaml         terapkan, commit, dan push
+    python tools\\simpan.py                             baca entri dari clipboard
+    Simpan Progres.bat                                  klik dua kali (dari clipboard)
 
 Yang dikerjakan, berurutan:
-    1. Mengambil entri (clipboard atau berkas), membuang pagar ```yaml bila ada
+    1. Mengambil entri (berkas atau clipboard), membuang pagar ```yaml bila ada
     2. git pull --rebase --autostash, supaya state lokal terbaru (dilewati bila --tanpa-push)
     3. Simulasi aturan rubrik (progress.py apply --dry); ditolak berarti berhenti, tidak ada yang berubah.
        Notebook di bukti: juga dijalankan ulang (tools/cek_notebook.py) bila nbclient terpasang
-    4. Menerapkan entri ke state/state.yaml, dashboard, dan state/evidence/
+    4. Menerapkan entri ke state/state.yaml, state/dashboard.md, dan state/evidence/
     5. Memeriksa konsistensi; bila gagal, semua perubahan dikembalikan
-    6. Satu commit berisi file bukti + state, lalu push
-    7. Membangun ulang paket_project/ (aturan untuk ChatGPT Project; hanya perlu diunggah bila system/ berubah)
+    6. Satu commit berisi file bukti + state, lalu push ke GitHub
 
-Tidak ada langkah manual sesudahnya: mentor di ChatGPT Project membaca state.yaml
-dan dashboard.md langsung dari GitHub (lihat docs/panduan_chatgpt_project.md).
-
-Workflow GitHub tetap berjalan sebagai pengaman (tes + check), tetapi bot tidak
-perlu meng-commit apa pun, jadi tidak perlu git pull setelahnya.
+Workflow GitHub tetap berjalan sebagai pengaman (tes + check + cek notebook), tetapi bot
+tidak perlu meng-commit apa pun, jadi tidak perlu git pull setelahnya.
 
 Kebutuhan: Python 3.9+, PyYAML, dan git.
 """
@@ -31,8 +27,6 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
-import importlib.util
-import os
 import re
 import subprocess
 import sys
@@ -158,7 +152,7 @@ def pulihkan(snap: dict, evidence: Path) -> None:
 
 
 def proses(root: Path, teks: str, today: dt.date, *, dry=False, pakai_git=True, push=True,
-           bangun=True, buka=False, cek_nb=True, pemeriksa_nb=None, runner=subprocess.run) -> int:
+           cek_nb=True, pemeriksa_nb=None, runner=subprocess.run) -> int:
     root = Path(root)
     repo = P.Repo(root)
 
@@ -239,37 +233,12 @@ def proses(root: Path, teks: str, today: dt.date, *, dry=False, pakai_git=True, 
     else:
         print("6/6 Commit dilewati (--tanpa-git)")
 
-    # paket Project (kegagalan di sini tidak membatalkan penyimpanan)
-    folder = root / "paket_project"
-    if bangun:
-        try:
-            spec = importlib.util.spec_from_file_location("bangun_paket", Path(__file__).resolve().parent / "bangun_paket.py")
-            bp = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(bp)
-            bp.main(["--root", str(root)])
-        except Exception as x:  # noqa: BLE001
-            print(f"⚠️  Paket Project gagal dibuat ({type(x).__name__}: {x}). Jalankan manual: python tools\\bangun_paket.py")
     print("\n✅ Progres tersimpan.")
     if pakai_git and push:
-        print("Mentor membaca progres terbaru langsung dari GitHub; tidak ada file yang perlu diunggah.")
-        print("Beri jeda ±5 menit sebelum 'cek progres' (cache GitHub).")
+        print("State lokal dan GitHub sudah sinkron.")
     else:
-        print("Progres belum di-push, jadi mentor belum bisa melihatnya. Jalankan git push saat siap.")
-    if buka:
-        buka_folder(folder)
+        print("Progres tersimpan lokal (belum di-push ke GitHub). Jalankan git push saat siap.")
     return 0
-
-
-def buka_folder(folder: Path) -> None:
-    try:
-        if sys.platform.startswith("win"):
-            os.startfile(str(folder))  # type: ignore[attr-defined]
-        elif sys.platform == "darwin":
-            subprocess.run(["open", str(folder)], check=False)
-        else:
-            subprocess.run(["xdg-open", str(folder)], check=False)
-    except OSError:
-        pass
 
 
 def main(argv=None) -> int:
@@ -281,9 +250,6 @@ def main(argv=None) -> int:
     ap.add_argument("--dry", action="store_true", help="hanya periksa dan simulasi")
     ap.add_argument("--tanpa-push", action="store_true", help="commit saja, jangan push")
     ap.add_argument("--tanpa-git", action="store_true", help="terapkan ke file saja, tanpa pull/commit/push")
-    ap.add_argument("--buka", action="store_true", help="buka folder paket_project/ setelah selesai")
-    ap.add_argument("--tidak-buka", action="store_true", help=argparse.SUPPRESS)  # kompatibilitas lama
-    ap.add_argument("--tanpa-paket", action="store_true", help="jangan membangun ulang paket_project/")
     ap.add_argument("--tanpa-cek-notebook", action="store_true", help="jangan menjalankan ulang notebook bukti")
     a = ap.parse_args(argv)
 
@@ -291,8 +257,7 @@ def main(argv=None) -> int:
     try:
         teks = baca_berkas(a.berkas) if a.berkas else baca_clipboard()
         return proses(Path(a.root), teks, today, dry=a.dry, pakai_git=not a.tanpa_git,
-                      push=not a.tanpa_push, bangun=not a.tanpa_paket,
-                      buka=a.buka and not a.tidak_buka, cek_nb=not a.tanpa_cek_notebook)
+                      push=not a.tanpa_push, cek_nb=not a.tanpa_cek_notebook)
     except P.StateError as x:
         print(f"❌ {x}")
         return 1

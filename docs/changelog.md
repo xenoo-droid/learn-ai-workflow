@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-08 (migrasi penuh ke Antigravity)
+
+Disetujui Seno pada 2026-12-08. Sistem belajar dimigrasikan penuh dari ChatGPT Project ke **Google Antigravity**.
+
+- **Kustomisasi Antigravity**:
+  - Menambahkan `AGENTS.md` di akar repo berisi peran mentor, hierarki otoritas, larangan edit manual state, peta command, aturan konfirmasi sebelum simpan, dan aturan kode tanpa komentar `#` maupun docstring `"""..."""`.
+  - Menambahkan tiga skill modular di `.agents/skills/`: `mentor-progres`, `mentor-materi`, dan `mentor-evaluasi`.
+  - Menambahkan hook `SessionStart` di `.agents/hooks.json` dan `.agents/hooks/session_start.py` untuk otomatis menyuntikkan posisi quest aktif, antrean review, dan konsep lemah saat sesi dimulai.
+- **Pembaruan aturan sistem & identitas**:
+  - Memperbarui `system/01_constitution.md` (v2.1), `system/04_protokol_mentor.md` (v3.0), `system/05_spesifikasi_dashboard.md` (v2.1), `system/07_alur_kerja_command.md` (v3.0), `system/08_penyajian_materi.md` (v1.2), `README.md`, `docs/panduan_save_progres.md`, dan `tools/README.md` ke alur Antigravity (`save` → `entri.yaml` → `prepare commit` (`--dry`) → persetujuan Seno → `commit progres`).
+  - Memperbarui aturan kode di `system/08_penyajian_materi.md`: tanpa komentar `#` dan tanpa docstring `"""..."""` di contoh kode maupun cell kode notebook.
+  - Mengganti nama pemain/pengguna dari `Rafa` menjadi `Seno` di `system/`, `state/state.yaml`, `tools/`, `assets/data/README.md`, `state/inbox/README.md`, dan `docs/usulan_advanced_data_analyst.md`.
+- **Pembersihan peninggalan ChatGPT Project**:
+  - Memindahkan `tools/bangun_paket.py`, `tools/salin_dashboard.py`, `Salin Dashboard.bat`, `docs/panduan_chatgpt_project.md`, dan `tests/test_salin_dashboard.py` ke `archive/sistem-chatgpt/`, serta menghapus folder turunan lokal `paket_project/`.
+  - Menyederhanakan `tools/simpan.py` agar tidak lagi membangun ulang `paket_project/`.
+- **Perbaikan bukti Seaborn**:
+  - Menyalin `data_mahasiswa.csv` dari folder belajar lama ke `notebooks/2_data_science/seaborn/data_mahasiswa.csv` sehingga `notebooks/2_data_science/seaborn/latihan.ipynb` lolos `tools/cek_notebook.py`.
+- **Tes**: mengganti tes paket Project di `tests/test_konsistensi.py` menjadi tes validasi kustomisasi Antigravity (`AGENTS.md`, skill, dan hook `SessionStart`), serta memperbarui `tests/test_simpan.py`.
+
 ## 2026-10-30 (Salin Dashboard)
 
 - Menambahkan `Salin Dashboard.bat` dan `tools/salin_dashboard.py`. Bila mentor tidak bisa membuka state dari GitHub (gagal, terpotong, atau cache lama), satu klik menyalin isi `state/dashboard.md` dan konsep lemah (bila ada) dari repo lokal ke clipboard untuk ditempel ke mentor. Script hanya membaca dan memberi peringatan bila ada commit yang belum di-push

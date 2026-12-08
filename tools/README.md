@@ -1,6 +1,6 @@
 # tools/
 
-`progress.py` adalah penjaga aturan progres. Ia satu-satunya yang mengubah `state/state.yaml` (selain Rafa secara sadar).
+`progress.py` adalah penjaga aturan progres. Ia satu-satunya yang mengubah `state/state.yaml` (selain Seno secara sadar).
 
 | Perintah | Fungsi |
 |---|---|
@@ -21,44 +21,31 @@ Untuk validasi quest aktif dan retrieval, entri juga wajib membawa:
 
 - `cakupan`: dicocokkan dengan item *Wajib* di kurikulum. Validasi quest materi harus mencakup semuanya; modul review menyebut id quest yang dipakai (minimal angka "≥N" di kurikulum); retrieval cukup sebagian. Item boleh disalin apa adanya dari kurikulum: backtick dan isi kurung diabaikan saat dicocokkan.
 - `ujian`: rekaman soal (`level`, `pertanyaan`, `skor`) dan challenge. Jumlah soal dan level diperiksa, lalu skor gabungan dihitung ulang (50% rata-rata soal + 50% challenge; retrieval: rata-rata soal) dan harus sama dengan `skor_persen` (toleransi 1 poin).
-- `kesalahan` / `teratasi` (opsional): memperbarui daftar `konsep_lemah` modul itu di `state.yaml`, juga saat ujian tidak lulus.
+- `kesalahan` / `teratasi` (opsional): memperbarui daftar `konsep_lemah` modul itu di `state/state.yaml`, juga saat ujian tidak lulus.
 
-Tes: `python -m unittest discover -s tests -v`. Tes memakai state dan potongan kurikulum yang dibekukan di `tests/fixtures/`, jadi tidak berubah saat `state.yaml` asli maju; tes lain memeriksa bahwa `state.yaml` asli tetap konsisten dan bahwa dokumen saling sinkron (`tests/test_konsistensi.py`).
+Tes: `python -m unittest discover -s tests -v`. Tes memakai state dan potongan kurikulum yang dibekukan di `tests/fixtures/`, jadi tidak berubah saat `state/state.yaml` asli maju; tes lain memeriksa bahwa `state/state.yaml` asli tetap konsisten, konfigurasi Antigravity valid, dan dokumen saling sinkron (`tests/test_konsistensi.py`).
 
 Di GitHub, `.github/workflows/progres.yml` menjalankan tes, `inbox`, dan `check` pada setiap push ke `main`. Bila entri sudah diterapkan lewat `simpan.py`, inbox kosong dan bot tidak perlu meng-commit apa pun. Workflow kedua, `.github/workflows/notebook.yml`, menjalankan ulang notebook bukti (lihat `cek_notebook.py` di bawah).
 
 ## simpan.py
 
-Satu perintah untuk menyimpan progres belajar. Salin Evidence Entry dari mentor, lalu **klik dua kali `Simpan Progres.bat`** di akar repo, atau jalankan:
+Satu perintah untuk menyimpan progres belajar. Di Antigravity, mentor menyusun `entri.yaml`, menjalankan simulasi `--dry`, lalu menjalankan `simpan.py --berkas entri.yaml` setelah Seno menyetujui. Seno juga tetap bisa menjalankannya sendiri lewat terminal atau klik dua kali `Simpan Progres.bat` (membaca blok YAML dari clipboard).
 
 ```powershell
-python tools\simpan.py
+python tools\simpan.py --berkas entri.yaml --dry
+python tools\simpan.py --berkas entri.yaml
 ```
-
-Setelah push, mentor membaca state terbaru langsung dari GitHub, jadi tidak ada file yang perlu diunggah ke ChatGPT Project.
 
 | Perintah | Fungsi |
 |---|---|
-| `python tools\simpan.py` | Baca entri dari clipboard (pagar ```yaml dibuang otomatis), `git pull --rebase --autostash`, simulasi rubrik, jalankan ulang notebook bukti, terapkan, `check`, satu commit (bukti + state), push, bangun ulang `paket_project/` |
+| `python tools\simpan.py --berkas <file.yaml>` | Baca entri dari berkas, `git pull --rebase --autostash`, simulasi rubrik, jalankan ulang notebook bukti, terapkan, `check`, satu commit (bukti + state), push |
 | `... --dry` | Hanya periksa dan simulasi; tidak ada yang berubah |
-| `... --berkas <file.yaml>` | Baca entri dari berkas, bukan clipboard |
+| `python tools\simpan.py` | Sama seperti di atas, membaca blok YAML dari clipboard (pagar ` ```yaml ` dibuang otomatis) |
 | `... --tanpa-push` | Commit lokal saja (tanpa pull dan push); untuk saat tanpa internet |
 | `... --tanpa-git` | Terapkan ke file saja (tanpa pull, commit, push) |
-| `... --buka` | Buka folder `paket_project/` setelah selesai (berguna bila `system/` berubah) |
-| `... --tanpa-paket` | Jangan membangun ulang `paket_project/` |
 | `... --tanpa-cek-notebook` | Jangan menjalankan ulang notebook bukti |
 
-Aturan keselamatan: entri ditolak atau notebook bukti gagal dijalankan ulang berarti tidak ada file yang berubah; bila `check` gagal setelah diterapkan, `state.yaml`, `dashboard.md`, dan salinan evidence dikembalikan; hanya file state dan file di `bukti:` yang masuk ke commit. Tes: `tests/test_simpan.py` (memakai repo git sementara dengan remote bare).
-
-## salin_dashboard.py
-
-Dipakai saat mentor tidak bisa membuka state dari GitHub (alamat gagal, terpotong, atau masih cache). Klik dua kali **`Salin Dashboard.bat`** di akar repo, atau jalankan:
-
-```powershell
-python tools\salin_dashboard.py
-```
-
-Isi `state/dashboard.md` apa adanya dan konsep lemah (bila ada) tersalin ke clipboard dengan kalimat pembuka untuk mentor; tinggal tempel di chat. Ditolak bila `dashboard.md` tidak sinkron dengan `state.yaml`. Memberi peringatan bila ada commit yang belum di-push. Hanya membaca; tidak ada file yang berubah. Opsi `--tanpa-clipboard` hanya menampilkan teksnya.
+Aturan keselamatan: entri ditolak atau notebook bukti gagal dijalankan ulang berarti tidak ada file yang berubah; bila `check` gagal setelah diterapkan, `state/state.yaml`, `state/dashboard.md`, dan salinan evidence dikembalikan; hanya file state dan file di `bukti:` yang masuk ke commit. Tes: `tests/test_simpan.py` (memakai repo git sementara dengan remote bare).
 
 ## cek_notebook.py
 
@@ -81,12 +68,4 @@ Membuat ulang bank dataset sintetis di `assets/data/` (seed tetap, jadi hasilnya
 |---|---|
 | `python tools\buat_dataset.py` | Tulis ulang semua dataset (butuh NumPy dan pandas) |
 
-## bangun_paket.py
-
-Untuk ChatGPT Project paket Free (batas 5 file). Paketnya hanya berisi aturan; progres dibaca mentor dari GitHub.
-
-| Perintah | Fungsi |
-|---|---|
-| `python tools\bangun_paket.py` | Buat folder `paket_project/` berisi 4 file aturan siap unggah (`aturan_mentor.md`, `02_roadmap.md`, `03_rubrik_validasi.md`, `09_kurikulum.md`) |
-
-`aturan_mentor.md` di dalamnya adalah gabungan otomatis dari lima dokumen `system/`. Folder `paket_project/` diabaikan git karena hanya turunan; sumbernya tetap `system/` dan `state/`. Detail: `docs/panduan_chatgpt_project.md`.
+> Catatan: utilitas lama khusus ChatGPT Project (`bangun_paket.py` dan `salin_dashboard.py`) sudah diarsipkan di `archive/sistem-chatgpt/`.

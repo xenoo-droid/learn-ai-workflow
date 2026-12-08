@@ -2,7 +2,7 @@
 # state.yaml : SUMBER KEBENARAN PROGRES (Learn A.I Workflow for Data Science)
 # ============================================================================
 # Aturan:
-#  - File ini hanya diubah lewat tools/progress.py (atau oleh Rafa secara sadar).
+#  - File ini hanya diubah lewat tools/progress.py (atau oleh Seno secara sadar).
 #  - Mentor AI TIDAK PERNAH mengubah file ini. Mentor hanya mengusulkan
 #    Evidence Entry (lihat system/03_rubrik_validasi.md bagian 8).
 #  - Jika ingatan mentor berbeda dengan file ini, yang berlaku adalah file ini.
@@ -30,7 +30,7 @@
 
 versi_skema: 1
 diperbarui: 2026-10-30
-pemain: Rafa
+pemain: Seno
 target: AI-Enhanced Data Professional (Data Scientist / Data Analyst yang AI-native)
 posisi_saat_ini: {world: 2, modul: seaborn, quest: seaborn_categorical}
 quest_berikutnya: seaborn_relational
@@ -45,8 +45,8 @@ worlds:
   - {id: error_handling, nama: Error Handling, status: validated_legacy, catatan: Lolos Review Queue lama; bukti tidak terdokumentasi}
   - {id: file_io, nama: File I/O, status: validated_legacy, catatan: Lolos Review Queue lama; bukti tidak terdokumentasi}
   - {id: venv_pip, nama: Virtual Environment & pip, status: validated_legacy, catatan: Lolos Review Queue lama; bukti tidak terdokumentasi}
-  - {id: oop_dasar, nama: OOP Dasar, status: validated_legacy, catatan: Dikonfirmasi selesai oleh Rafa pada 2026-10-22; tidak tercantum di state lama}
-  - {id: python_mini_project, nama: Python Mini Project, status: validated_legacy, catatan: Dikonfirmasi selesai oleh Rafa pada 2026-10-22; tidak tercantum di state lama}
+  - {id: oop_dasar, nama: OOP Dasar, status: validated_legacy, catatan: Dikonfirmasi selesai oleh Seno pada 2026-10-22; tidak tercantum di state lama}
+  - {id: python_mini_project, nama: Python Mini Project, status: validated_legacy, catatan: Dikonfirmasi selesai oleh Seno pada 2026-10-22; tidak tercantum di state lama}
 - id: 2
   nama: DATA SCIENCE & DATA ANALYTICS
   modul:

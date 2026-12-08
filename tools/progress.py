@@ -2,7 +2,7 @@
 """progress.py - penjaga aturan progres Learn A.I Workflow for Data Science.
 
 Sumber kebenaran progres adalah state/state.yaml. Script ini satu-satunya
-yang boleh mengubahnya (selain Rafa secara sadar). Mentor AI hanya
+yang boleh mengubahnya (selain Seno secara sadar). Mentor AI hanya
 mengusulkan Evidence Entry; script memeriksanya terhadap
 system/03_rubrik_validasi.md lalu memperbarui state.
 

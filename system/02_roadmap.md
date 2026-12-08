@@ -251,7 +251,7 @@ Analisis dataset publik secara end-to-end.
 
 ## 📐 Statistika Terapan untuk Analisis
 
-**Ditambahkan 2026-10-30 dengan persetujuan Rafa**, supaya Portfolio #1 tidak berhenti di grafik dan rata-rata.
+**Ditambahkan 2026-10-30 dengan persetujuan Seno**, supaya Portfolio #1 tidak berhenti di grafik dan rata-rata.
 
 - Ringkasan yang tepat untuk data skewed (mean vs median)
 - Persentil, IQR, dan outlier
@@ -285,7 +285,7 @@ Mulai mengenal AI sebagai alat kerja:
 
 ## 🗣️ Data Storytelling & Komunikasi Insight
 
-**Ditambahkan 2026-10-30 dengan persetujuan Rafa.** Analisis baru bernilai bila bisa dipahami dan ditindaklanjuti orang lain.
+**Ditambahkan 2026-10-30 dengan persetujuan Seno.** Analisis baru bernilai bila bisa dipahami dan ditindaklanjuti orang lain.
 
 - Pertanyaan bisnis dan audiens
 - Struktur laporan: ringkasan → temuan → rekomendasi → keterbatasan

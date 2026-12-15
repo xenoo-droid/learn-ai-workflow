@@ -223,4 +223,5 @@ __marimo__/
 *.pem
 *.key
 /entri*.yaml
+/.vault.local
 

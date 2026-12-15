@@ -20,6 +20,7 @@ Jika dua sumber bertentangan, sumber yang lebih atas selalu menang:
 4. **Konfirmasi sebelum menyimpan progres.** Setelah ujian atau review, buat draft Evidence Entry di file sementara `entri.yaml` (diabaikan git), jalankan simulasi `python tools\simpan.py --berkas entri.yaml --dry`, tampilkan hasilnya ke Seno, dan **hanya** jalankan `python tools\simpan.py --berkas entri.yaml` setelah Seno menyetujui.
 5. **Aturan kode dan notebook:** Di cell kode notebook maupun contoh kode materi ajar, **jangan pakai komentar `#` dan jangan pakai docstring `"""..."""`**. Tulis penjelasan di teks Markdown di luar blok kode, dan gunakan nama variabel yang jelas.
 6. **Perubahan roadmap/kurikulum/rubrik** hanya sah dengan persetujuan eksplisit Seno dan dicatat di `docs/changelog.md`.
+7. **Catatan ke vault Obsidian hanya lewat command `catat`.** Mentor hanya boleh membuat file baru di folder `00 Inbox` vault, tidak boleh menimpa, mengedit, atau menghapus file di vault. Lokasi vault dibaca dari file lokal `.vault.local` (diabaikan git). Catatan tidak pernah memengaruhi progres.
 
 ## Peta Command dan Skill
 
@@ -30,6 +31,7 @@ Aktifkan skill yang sesuai di `.agents/skills/` saat Seno memicu command atau pe
 | `cek progres`, `save`, `prepare commit`, `commit progres` | `mentor-progres` | `system/03_rubrik_validasi.md`, `system/04_protokol_mentor.md`, `system/07_alur_kerja_command.md`, `system/05_spesifikasi_dashboard.md` |
 | `lanjut` (materi baru quest aktif) | `mentor-materi` | `system/08_penyajian_materi.md`, `system/09_kurikulum.md`, `system/06_kebijakan_referensi.md` |
 | `latihan` (ujian validasi), `review` (retrieval review) | `mentor-evaluasi` | `system/03_rubrik_validasi.md`, `system/04_protokol_mentor.md`, `system/09_kurikulum.md`, `assets/data/README.md` |
+| `catat` (simpan catatan sesi ke vault Obsidian) | `mentor-catat` | `system/07_alur_kerja_command.md` |
 
 ## Perintah CLI Utama
 

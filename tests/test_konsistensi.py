@@ -69,7 +69,7 @@ class TestKustomisasiAntigravity(unittest.TestCase):
         self.assertLessEqual(p.stat().st_size, 24000, "AGENTS.md melebihi batas 24 KB Antigravity")
 
     def test_skill_wajib_ada_dan_punya_frontmatter(self):
-        for nama in ("mentor-progres", "mentor-materi", "mentor-evaluasi"):
+        for nama in ("mentor-progres", "mentor-materi", "mentor-evaluasi", "mentor-catat"):
             p = ROOT / ".agents" / "skills" / nama / "SKILL.md"
             self.assertTrue(p.is_file(), f"skill hilang: {p}")
             teks = p.read_text(encoding="utf-8")

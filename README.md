@@ -51,7 +51,7 @@ Learned → Validated → Retained → Mastered, ditambah Validated (legacy) unt
 learn-ai-workflow/
 ├── README.md
 ├── AGENTS.md      aturan mentor aktif untuk Antigravity
-├── .agents/       skills modular (mentor-progres, mentor-materi, mentor-evaluasi) & hook SessionStart
+├── .agents/       skills modular (mentor-progres, mentor-materi, mentor-evaluasi, mentor-catat) & hook SessionStart
 ├── system/        aturan sistem (konstitusi, roadmap, rubrik, protokol, kurikulum)
 ├── state/         state.yaml · dashboard.md · evidence/
 ├── tools/         progress.py (penjaga aturan progres) · simpan.py · cek_notebook.py · buat_dataset.py
@@ -60,7 +60,7 @@ learn-ai-workflow/
 ├── projects/      proyek portofolio
 ├── src/           kode pendukung proyek
 ├── assets/        bank dataset latihan (assets/data/), gambar, diagram
-├── docs/          changelog, portofolio, sumber belajar, panduan save progres
+├── docs/          guide harian, changelog, portofolio, sumber belajar, panduan save progres
 └── archive/       dokumen & utilitas lama termasuk sistem ChatGPT Project (hanya untuk riwayat)
 ```
 
@@ -80,7 +80,7 @@ python tools\cek_notebook.py                           # jalankan ulang notebook
 python -m unittest discover -s tests                   # jalankan tes
 ```
 
-Alur lengkap command (`cek progres`, `lanjut`, `review`, `latihan`, `save`, `prepare commit`, `commit progres`) ada di [`system/07_alur_kerja_command.md`](system/07_alur_kerja_command.md). Panduan ringkas menyimpan progres ada di [`docs/panduan_save_progres.md`](docs/panduan_save_progres.md).
+Panduan harian lengkap (termasuk sambungan catatan ke Obsidian lewat `catat`) ada di [`docs/guide_learn_ai_workflow.md`](docs/guide_learn_ai_workflow.md). Alur teknis command (`cek progres`, `lanjut`, `catat`, `review`, `latihan`, `save`, `prepare commit`, `commit progres`) ada di [`system/07_alur_kerja_command.md`](system/07_alur_kerja_command.md), dan panduan simpan progres ada di [`docs/panduan_save_progres.md`](docs/panduan_save_progres.md).
 
 ## 🏗️ Portofolio
 

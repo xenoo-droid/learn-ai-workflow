@@ -1,7 +1,7 @@
 ---
 dokumen: alur_kerja_command
-versi: 3.1
-tanggal: 2026-12-08
+versi: 3.2
+tanggal: 2026-12-15
 peran: Arti setiap command dan alur dari belajar sampai commit di Antigravity. Dibaca mentor dan Seno.
 ---
 
@@ -26,6 +26,7 @@ Mentor tidak pernah mengedit `state/state.yaml`, `state/dashboard.md`, atau `sta
 |---|---|---|
 | `cek progres` | `mentor-progres` | Tampilkan dashboard lokal dan review yang jatuh tempo |
 | `lanjut` | `mentor-materi` | Lanjutkan materi quest aktif |
+| `catat` | `mentor-catat` | Simpan materi sesi `lanjut` terakhir ke `00 Inbox` vault Obsidian |
 | `review` | `mentor-evaluasi` | Jalankan retrieval review |
 | `latihan` | `mentor-evaluasi` | Sesi latihan: 3–5 soal + 1 challenge |
 | `save` | `mentor-progres` | Rangkum sesi dan susun draft Evidence Entry (`entri.yaml`) tanpa commit |
@@ -42,6 +43,10 @@ Mentor tidak pernah mengedit `state/state.yaml`, `state/dashboard.md`, atau `sta
 ### `lanjut`
 
 Melanjutkan quest di `posisi_saat_ini` pada `state/state.yaml`. Tidak boleh melompat ke materi mendatang atau mengubah dependensi roadmap. Materi baru mengikuti `system/08_penyajian_materi.md` (2–3 subtopik terkait per sesi, struktur 7 bagian, contoh kode tanpa `#` dan tanpa docstring beserta output nyata).
+
+### `catat`
+
+Menyimpan materi sesi `lanjut` terakhir sebagai satu file catatan mentah di vault Obsidian Seno (folder `00 Inbox`), memakai path dari `.vault.local`. Hanya membuat file baru, tidak menimpa atau mengubah file lain di vault. Tidak memengaruhi progres dan tidak mengubah state. Notebook latihan tetap disimpan di `notebooks/`.
 
 ### `review`
 
@@ -105,7 +110,7 @@ Jalur `state/inbox/` tetap dipertahankan sebagai cadangan bila suatu saat entri 
 ## Alur singkat
 
 ```text
-Belajar (lanjut) → ujian (latihan / review) → save (buat entri.yaml)
+Belajar (lanjut) → catat (opsional, ke vault) → ujian (latihan / review) → save (buat entri.yaml)
   → prepare commit (simpan.py --berkas entri.yaml --dry)
   → persetujuan Seno → commit progres (simpan.py --berkas entri.yaml)
   → state lokal & GitHub sinkron → lanjut

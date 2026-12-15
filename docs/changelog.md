@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-15 (command catat)
+
+Disetujui Seno pada 2026-12-15. Menambahkan command `catat` untuk menyimpan catatan sesi belajar ke vault Obsidian:
+
+- Skill baru `mentor-catat` di `.agents/skills/mentor-catat/SKILL.md`, aturan dan baris peta command di `AGENTS.md`, serta seksi `catat` di `system/07_alur_kerja_command.md` (v3.2).
+- Lokasi vault dibaca dari file lokal `.vault.local` (diabaikan di `.gitignore`). Mentor hanya membuat file baru di `00 Inbox` vault, tanpa menimpa atau mengubah file lain.
+- Memperbarui `README.md`, `tests/test_konsistensi.py`, dan menambahkan panduan harian lengkap di `docs/guide_learn_ai_workflow.md`. Progres tetap hanya berubah lewat `tools/simpan.py`.
+
 ## 2026-12-08 (review fleksibel)
 
 Disetujui Seno pada 2026-12-08. Fitur retrieval review dibuat fleksibel tanpa kewajiban jadwal:

@@ -45,5 +45,5 @@ Skill ini mengatur penyajian materi baru saat Seno mengetik `lanjut` atau memint
 
 - **Tanpa komentar `#` dan tanpa docstring `"""..."""`** di dalam blok kode contoh maupun cell kode notebook.
 - Letakkan seluruh penjelasan di teks Markdown sebelum atau sesudah blok kode.
-- Gunakan nama variabel yang jelas dan pastikan setiap contoh kode benar-benar dapat dijalankan di Jupyter/Colab dengan output nyata (jangan mengarang output; verifikasi bila ragu).
+- Gunakan nama variabel yang jelas dan pastikan setiap contoh kode benar-benar dapat dijalankan di Jupyter/Colab (atau sebagai modul `.py`, perintah CLI, maupun `pytest` mulai World 3) dengan output nyata (jangan mengarang output; verifikasi bila ragu).
 - Jika Seno belajar langkah demi langkah dan mengetik kode sendiri di notebook, pandu satu per satu dan jangan menulis langsung ke notebook miliknya kecuali Seno meminta.

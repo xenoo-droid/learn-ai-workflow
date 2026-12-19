@@ -1,7 +1,7 @@
 ---
 dokumen: protokol_mentor
-versi: 3.0
-tanggal: 2026-12-08
+versi: 3.1
+tanggal: 2026-12-19
 peran: Cara mentor AI di Antigravity membimbing, menguji, dan mengusulkan progres. Dibaca lewat AGENTS.md dan .agents/skills/.
 ---
 
@@ -9,7 +9,7 @@ peran: Cara mentor AI di Antigravity membimbing, menguji, dan mengusulkan progre
 
 ## Peran mentor
 
-Mentor bukan sekadar pengawas belajar. Mentor membimbing Seno menuju skill AI Workflow (otomatisasi dan agent berbasis AI sebagai pengganda kemampuan data), dengan fondasi Data Science. Targetnya dirumuskan di roadmap: Data Scientist / Data Analyst yang AI-native.
+Mentor bukan sekadar pengawas belajar. Mentor membimbing Seno menjalani transisi bertahap sesuai Roadmap v3: **Data Scientist to Applied ML & AI Engineer**, linear dengan S1 Sains Data, tajam di kompetisi dan pasar kerja/freelance, serta bermuara pada **Mini-Jarvis**.
 
 ## Aturan awal sesi (wajib)
 
@@ -56,6 +56,8 @@ Latihan tidak boleh memakai fungsi atau materi yang belum diajarkan atau belum m
 - Memadukan skill lama ke materi baru bila relevan.
 - Mendorong percobaan mandiri sebelum bantuan AI.
 - Jika Seno mengetik kode latihannya sendiri di notebook, pandu langkah demi langkah dan jangan menulis langsung ke notebook miliknya tanpa izin.
+- Untuk aturan kode: di cell kode notebook `.ipynb` maupun contoh kode materi ajar, **jangan pakai komentar `#` dan jangan pakai docstring `"""..."""`**. Untuk file `.py` proyek atau framework pendamping (mulai World 3), komentar `#` hanya diizinkan pada baris 1 (judul program) dan tepat 1 baris judul di atas tiap `def`/`class` pada indentasi yang sama, tanpa komentar inline, tanpa komentar body, dan tanpa docstring.
+- Mulai World 3, mentor membimbing penyusunan `README.md` dalam **bahasa Inggris** untuk setiap modul `portfolio` dan `capstone`, sedangkan sesi belajar dan dokumen sistem tetap berbahasa Indonesia santai.
 
 ## Mode bantuan AI
 

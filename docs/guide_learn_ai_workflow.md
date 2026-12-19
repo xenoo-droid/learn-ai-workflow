@@ -1,6 +1,6 @@
 # Guide Learn AI Workflow
 
-Panduan harian memakai sistem belajar **Learn A.I Workflow for Data Science** di **Google Antigravity** dengan catatan yang tersambung longgar ke vault Obsidian.
+Panduan harian memakai sistem belajar **Learn A.I Workflow** (target: **Data Scientist to Applied ML & AI Engineer**) di **Google Antigravity** dengan catatan yang tersambung longgar ke vault Obsidian.
 
 **Aturan induknya:** progres hidup di repo (`state/state.yaml`), catatan hidup di vault Obsidian. Keduanya terpisah, disambungkan satu arah lewat command `catat`.
 
@@ -16,7 +16,7 @@ Panduan harian memakai sistem belajar **Learn A.I Workflow for Data Science** di
 **Yang tidak boleh tercampur:**
 - Catatan di Obsidian (status `draft` / `selesai`) tidak pernah mengubah progres di `state/state.yaml`.
 - Mentor tidak pernah mengedit `state/state.yaml` atau `state/dashboard.md` secara manual. Semua perubahan progres wajib lewat `tools/simpan.py`.
-- Notebook latihan tetap di `notebooks/` di dalam repo agar bisa diverifikasi otomatis oleh `tools/cek_notebook.py`.
+- Notebook latihan tetap di `notebooks/` agar bisa diverifikasi otomatis oleh `tools/cek_notebook.py`, dan bukti proyek Python mulai World 3 disimpan di `src/` atau `projects/` beserta tes `pytest`.
 
 ---
 
@@ -32,7 +32,7 @@ Saat membuka repo ini di Antigravity, hook `SessionStart` (`.agents/hooks.json`)
 | `latihan` | `mentor-evaluasi` | Ujian validasi quest aktif: 3–5 soal + 1 challenge (atau 3 soal + 1 challenge L3 untuk modul review) |
 | `review` | `mentor-evaluasi` | Retrieval review fleksibel kapan saja (2–3 soal tanpa catatan, mode `independent`) pada modul yang sudah selesai |
 | `save` | `mentor-progres` | Merangkum sesi ujian/review dan membuat draft Evidence Entry ke file sementara `entri.yaml` |
-| `prepare commit` | `mentor-progres` | Menjalankan simulasi `simpan.py --berkas entri.yaml --dry` (cek rubrik, cakupan, skor, dan notebook) |
+| `prepare commit` | `mentor-progres` | Menjalankan simulasi `simpan.py --berkas entri.yaml --dry` (cek rubrik, cakupan, skor, serta notebook atau `pytest` mulai World 3) |
 | `commit progres` | `mentor-progres` | Menjalankan `simpan.py --berkas entri.yaml` setelah disetujui Seno: update state, satu commit, dan push |
 
 ---
@@ -41,11 +41,11 @@ Saat membuka repo ini di Antigravity, hook `SessionStart` (`.agents/hooks.json`)
 
 ```text
 1. cek progres     → lihat quest aktif dan antrean review
-2. lanjut          → pelajari 2–3 subtopik, praktikkan di notebooks/
+2. lanjut          → pelajari 2–3 subtopik, praktikkan di notebooks/ (atau src/ dan projects/ mulai World 3)
 3. catat           → (opsional) simpan materi sesi ke 00 Inbox vault Obsidian
-4. latihan         → kerjakan 3–5 soal + 1 challenge di notebook repo
+4. latihan         → kerjakan 3–5 soal + 1 challenge di notebook repo (atau modul .py + pytest mulai World 3)
 5. save            → mentor menyusun draft entri.yaml
-6. prepare commit  → simulasi --dry, cek rubrik & Restart-Run-All notebook
+6. prepare commit  → simulasi --dry, cek rubrik & Restart-Run-All notebook (atau pytest mulai World 3)
 7. commit progres  → setelah disetujui Seno, state lokal & GitHub sinkron
 ```
 
@@ -77,18 +77,20 @@ Aturan lengkapnya ada di [`system/03_rubrik_validasi.md`](../system/03_rubrik_va
 | Status | Arti | Syarat utama |
 |---|---|---|
 | **Learned** | Materi dipelajari, belum lulus ujian | Sesi materi selesai |
-| **Validated** | Lulus ujian validasi | Skor gabungan ≥ 80% (50% soal + 50% challenge), jelaskan alasan 2 keputusan, cakupan item Wajib lengkap, notebook bukti lolos `Restart & Run All`, mode AI dicatat (`independent` / `assisted` / `review`) |
+| **Validated** | Lulus ujian validasi | Skor gabungan ≥ 80% (50% soal + 50% challenge), jelaskan alasan 2 keputusan, cakupan item Wajib lengkap, bukti lolos `Restart & Run All` (`.ipynb`) atau `pytest` (`.py` mulai World 3), mode AI dicatat (`independent` / `assisted` / `review`) |
 | **Retained** | Masih ingat di konteks baru tanpa catatan | Retrieval review kapan saja, 2–3 soal konteks baru, skor ≥ 80%, mode wajib `independent` |
 | **Mastered** | Terbukti dipakai mandiri di dunia nyata | Dari status Retained, terbukti mandiri (`independent`) di ≥ 2 konteks berbeda |
 | **Validated (legacy)** | Selesai sebelum rubrik ada | Bukti lama ditemukan atau lulus retrieval review |
 
-Jika ujian belum lulus (< 80%), status tidak turun dan boleh mengulang kapan saja dengan soal berbeda.
+Jika ujian belum lulus (< 80%), status tidak turun dan boleh mengulang kapan saja dengan soal berbeda. Modul bertanda `opsional` (`sql_analitik_magang` di World 2 dan `voice_jarvis` di World 5) tidak memblokir quest wajib dan boleh divalidasi kapan saja setelah posisinya dilewati quest aktif atau setelah seluruh modul wajib selesai.
 
 ---
 
 ## Aturan kode dan notebook
 
-- Di semua contoh kode materi dan cell kode notebook, **jangan pakai komentar `#`** dan **jangan pakai docstring `"""..."""`**. Taruh penjelasan di cell Markdown bernomor sebelum cell kode.
+- Di semua contoh kode materi dan cell kode notebook `.ipynb`, **jangan pakai komentar `#`** dan **jangan pakai docstring `"""..."""`**. Taruh penjelasan di cell Markdown bernomor sebelum cell kode.
+- Pada file `.py` proyek/framework pendamping (mulai World 3), komentar `#` hanya diizinkan pada baris 1 (judul program) dan tepat 1 baris judul di atas tiap `def`/`class` pada indentasi sama, tanpa komentar inline, tanpa komentar body, dan tanpa docstring.
+- Mulai World 3, `README.md` proyek `portfolio`/`capstone` ditulis dalam bahasa Inggris.
 - Notebook bukti disimpan di subfolder `notebooks/` beserta file data pendukungnya (atau mengambil dari `assets/data/`).
 - Sebelum `prepare commit`, pastikan notebook bersih saat dijalankan lewat *Kernel → Restart & Run All* tanpa error. Cell yang memang sengaja memicu error diberi tag `raises-exception`.
 
@@ -134,7 +136,7 @@ C:\Users\Codext\OneDrive\Dokumen\Obsidian
 
 - [`AGENTS.md`](../AGENTS.md) — aturan ketat mentor dan peta skill Antigravity
 - [`system/01_constitution.md`](../system/01_constitution.md) — konstitusi tertinggi sistem
-- [`system/02_roadmap.md`](../system/02_roadmap.md) — Roadmap v2 (6 World)
+- [`system/02_roadmap.md`](../system/02_roadmap.md) — Roadmap v3 (5 World)
 - [`system/03_rubrik_validasi.md`](../system/03_rubrik_validasi.md) — syarat naik status dan aturan skor
 - [`system/07_alur_kerja_command.md`](../system/07_alur_kerja_command.md) — detail teknis setiap command
 - [`system/08_penyajian_materi.md`](../system/08_penyajian_materi.md) — standar 7 bagian per subtopik sesi `lanjut`

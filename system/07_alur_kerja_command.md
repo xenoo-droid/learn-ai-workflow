@@ -76,7 +76,7 @@ Pemeriksaan mencakup:
 2. `cakupan` memuat semua item *Wajib* quest (validasi) dan cocok dengan soal yang diberikan.
 3. `ujian` mencatat setiap soal dan challenge; `skor_persen` cocok dengan hitungannya (50% rata-rata soal + 50% challenge; retrieval: rata-rata soal).
 4. `keputusan` konsisten dengan skor.
-5. Notebook di `bukti:` tersimpan di folder repo beserta file datanya dan lolos `tools/cek_notebook.py`.
+5. Notebook di `bukti:` tersimpan di folder repo beserta file datanya dan lolos `tools/cek_notebook.py`. Untuk bukti proyek atau skrip `.py` (mulai World 3), jalankan juga `python -m pytest <path>` dan pastikan lulus.
 
 Mentor menampilkan hasil simulasi, pesan commit, dan menyatakan **SIAP** atau **BELUM SIAP**.
 

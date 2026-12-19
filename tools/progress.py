@@ -72,13 +72,26 @@ IKON = {
     "seaborn_aesthetics": "🎨", "seaborn_review": "🏆",
     "jupyter_colab": "📓", "ai_untuk_data": "🤖",
     "statistika_terapan": "📐", "data_storytelling": "🗣️",
+    "jupyter_reproducibility": "📓", "polars_dasar": "⚡",
+    "sqlite_dasar": "🗄️", "sql_query_dasar": "🗄️", "sqlite_python_fts": "🔎",
+    "sql_analitik_magang": "📊",
+    "ml_pipeline_cv": "🤖", "ml_leakage_cv": "🛡️", "ml_sklearn_pipeline": "⚙️",
+    "ml_boosting_eval": "🚀", "ml_gbdt_stacking": "🚀", "ml_eval_calibration": "🎯",
+    "swe_level_1": "🛠️", "swe_modular_uv_pydantic": "🛠️", "swe_git_pytest": "✅",
+    "dl_pytorch_applied": "🧠", "dl_nn_autograd": "🧠", "dl_transfer_tracking": "📈",
+    "swe_level_2": "🛠️", "python_async_httpx": "⚡", "fastapi_serving": "🌐", "docker_dasar": "🐳",
+    "llm_workflows_context": "🚀", "llm_api_structured": "💬", "workflows_context_caching": "🧩",
+    "doc_rag_memory": "📚", "doc_extraction_structured": "📄", "hybrid_rag_sqlite": "🔎", "agent_memory_tiers": "🧠",
+    "tools_mcp_automation": "🔌", "tool_ergonomics_mcp": "🔌", "workflow_automation_freelance": "⚙️",
+    "evals_obs_security": "🧪", "evals_error_analysis": "🧪", "observability_security_agent": "🛡️",
+    "voice_jarvis": "🎙️",
 }
 IKON_TIPE = {"review": "🏆", "portfolio": "📊", "capstone": "👑"}
 IKON_DEFAULT = "🔹"
 RINGKASAN_WORLD = {
-    3: "🧮 Math • Statistics • Probability • Optimization",
-    4: "🤖 ML Models • Evaluation • Scikit-learn",
-    5: "🧠 Neural Network • CNN • Transformer",
+    3: "🤖 Leakage-proof CV • GBDT & Stacking • Kalibrasi • SWE Level 1",
+    4: "🧠 PyTorch • Transfer Learning • Async FastAPI • Docker",
+    5: "🚀 LLM Workflows • Hybrid RAG • Memori • MCP • Evals • Mini-Jarvis",
     6: "🚀 LLM • RAG • Agents • Automation • Capstone",
 }
 LABEL = {
@@ -356,7 +369,7 @@ def module_state(m):
 
 def render_dashboard(data) -> str:
     L = []
-    L += ["🌳 LEARN A.I WORKFLOW FOR DATA SCIENCE", "🎯 TARGET: AI-ENHANCED DATA PROFESSIONAL", "", SEP, ""]
+    L += ["🌳 LEARN A.I WORKFLOW", "🎯 TARGET: DATA SCIENTIST TO APPLIED ML & AI ENGINEER", "", SEP, ""]
     for w in data["worlds"]:
         ws = world_status(w)
         head = f"🌍 WORLD {w['id']} — {w['nama']}"
@@ -367,8 +380,13 @@ def render_dashboard(data) -> str:
             L.append("└── " + RINGKASAN_WORLD.get(w["id"], ", ".join(m["nama"] for m in w["modul"])))
         elif ws == "cleared":
             for m in w["modul"]:
-                lab = LABEL[m["status"]] if "quest" not in m else "✅ SELESAI"
-                L.append(pad(f"├── {ikon(m)} {m['nama']}", KOL_ITEM) + lab)
+                if "quest" not in m:
+                    lab = LABEL[m["status"]]
+                else:
+                    mst = module_state(m)
+                    lab = "✅ SELESAI" if mst == "selesai" else LABEL[mst]
+                extra = " (opsional)" if m.get("opsional") else ""
+                L.append(pad(f"├── {ikon(m)} {m['nama']}{extra}", KOL_ITEM) + lab)
             L.append(pad(f"└── 🏆 {w['nama']}", KOL_ITEM) + "✅ CLEARED")
         else:
             mods = w["modul"]
@@ -397,7 +415,7 @@ def render_dashboard(data) -> str:
                 st = module_state(m)
                 tail = LABEL["belum"] if st == "belum" else ("✅ SELESAI" if st == "selesai" else LABEL[st])
                 extra = " (opsional)" if m.get("opsional") else ""
-                nama = m["nama"].upper() if tipe_of(m) in ("portfolio", "capstone") or m["id"] in ("seaborn", "sql_database") else m["nama"]
+                nama = m["nama"].upper() if tipe_of(m) in ("portfolio", "capstone") or m["id"] in ("seaborn", "sql_database", "sqlite_dasar") else m["nama"]
                 L.append(pad(f"    {ikon(m)} {nama}{extra}", KOL_ITEM) + tail)
         L += ["", SEP, ""]
 
@@ -767,8 +785,12 @@ def apply_entry(repo: Repo, entry_path: Path, today: dt.date, dry=False):
     msgs = []
     baru = None  # status baru bila lulus
 
+    cur = current(data)
+    idx_aktif = find(data, cur["item"]["id"])[0] if cur else None
+    opsional_boleh = bool(it.get("opsional")) and st == "belum" and (idx_aktif is None or pos < idx_aktif)
+
     if e["jenis"] == "validasi":
-        if st not in SEDANG and st != "validated_legacy":
+        if st not in SEDANG and st != "validated_legacy" and not opsional_boleh:
             raise StateError(f"Entri ditolak: validasi hanya untuk quest aktif/learned atau modul legacy (status sekarang: {st})")
         if st == "validated_legacy" and not e["bukti"]:
             raise StateError("Entri ditolak: naik dari legacy butuh bukti")
@@ -789,7 +811,7 @@ def apply_entry(repo: Repo, entry_path: Path, today: dt.date, dry=False):
 
     # rekaman ujian: cakupan (terhadap kurikulum) dan soal/challenge (skor dihitung ulang)
     tipe = tipe_of(it)
-    wajib_rekam = e["jenis"] == "retrieval" or (e["jenis"] == "validasi" and st in SEDANG
+    wajib_rekam = e["jenis"] == "retrieval" or (e["jenis"] == "validasi" and (st in SEDANG or opsional_boleh)
                                                 and tipe in ("materi", "review"))
     errs = []
     if wajib_rekam:

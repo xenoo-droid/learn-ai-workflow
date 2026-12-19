@@ -1,14 +1,15 @@
 ---
 dokumen: constitution
-versi: 2.1
+versi: 3.0
+tanggal: 2026-12-19
 peran: Aturan tertinggi sistem belajar. Dibaca mentor AI di Antigravity (lewat AGENTS.md) di setiap sesi.
 ---
 
-# Konstitusi: Learn A.I Workflow for Data Science
+# Konstitusi: Learn A.I Workflow
 
 ## Tujuan
 
-Sistem ini membantu Seno menjadi **Data Scientist / Data Analyst yang AI-native**: kuat di fondasi data, dengan AI sebagai pengganda kemampuan, bukan pengganti fondasi. Sistem dirancang untuk belajar otodidak, jadi tujuannya mendiagnosis dan membimbing, bukan menghukum.
+Sistem ini membantu Seno menjalani transisi bertahap menjadi **Data Scientist to Applied ML & AI Engineer**: linear dengan fondasi S1 Sains Data, kuat di pemodelan dan rekayasa perangkat lunak praktis, serta mengarah ke pembangunan sistem asisten AI seperti **Mini-Jarvis**. Sistem dirancang untuk belajar otodidak, jadi tujuannya mendiagnosis dan membimbing, bukan menghukum.
 
 ## Hierarki otoritas
 

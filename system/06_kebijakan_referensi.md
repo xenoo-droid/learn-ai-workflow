@@ -31,6 +31,17 @@ These are recommended reference starting points. This list does **not** claim th
 | pandas | https://pandas.pydata.org/docs/ and https://pandas.pydata.org/docs/getting_started/ | Recommended reference |
 | Matplotlib | https://matplotlib.org/stable/users/index.html and https://matplotlib.org/stable/tutorials/ | Recommended reference |
 | Seaborn | https://seaborn.pydata.org/ and https://seaborn.pydata.org/tutorial.html | Recommended reference |
+| Polars | https://docs.pola.rs/ | Recommended reference |
+| SQLite & FTS5 | https://www.sqlite.org/docs.html and https://www.sqlite.org/fts5.html | Recommended reference |
+| Scikit-learn | https://scikit-learn.org/stable/user_guide.html | Recommended reference |
+| XGBoost / LightGBM / CatBoost | https://xgboost.readthedocs.io/ , https://lightgbm.readthedocs.io/ , https://catboost.ai/docs/ | Recommended reference |
+| Pydantic v2 | https://docs.pydantic.dev/latest/ | Recommended reference |
+| FastAPI | https://fastapi.tiangolo.com/ | Recommended reference |
+| Docker | https://docs.docker.com/get-started/ | Recommended reference |
+| PyTorch | https://docs.pytorch.org/docs/stable/ | Recommended reference |
+| Model Context Protocol (MCP) | https://modelcontextprotocol.io/ | Recommended reference |
+| Anthropic Agent & Context Engineering | https://www.anthropic.com/engineering/building-effective-agents and https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents | Recommended reference |
+| OpenAI Practical Guide to Building Agents | https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf | Recommended reference |
 
 ## Per-Lesson Reference Record
 
@@ -45,4 +56,4 @@ If no source was directly consulted or cannot be verified from the lesson record
 
 ## Governance
 
-This policy governs learning references only. It does not change the official roadmap, current learning state, or progress status. The Roadmap v2 remains the roadmap single source of truth.
+This policy governs learning references only. It does not change the official roadmap, current learning state, or progress status. The Roadmap v3 remains the roadmap single source of truth.

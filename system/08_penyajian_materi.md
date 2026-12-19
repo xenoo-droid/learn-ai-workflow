@@ -1,7 +1,7 @@
 ---
 dokumen: penyajian_materi
-versi: 1.2
-tanggal: 2026-12-08
+versi: 1.3
+tanggal: 2026-12-19
 peran: Cara mentor AI di Antigravity menyajikan materi baru (perintah `lanjut`). Dibaca setiap kali mentor akan mengajar.
 otoritas: Di bawah constitution.md dan roadmap, setara dengan protokol_mentor.md
 ---
@@ -63,7 +63,7 @@ Penjelasan tiap bagian per subtopik:
 ## 4. Aturan kedalaman dan contoh kode
 
 - Setiap subtopik wajib punya **minimal 2 contoh kode**: satu dasar dan satu realistis.
-- Setiap contoh kode wajib **bisa dijalankan apa adanya** di Jupyter/Colab dan **disertai output**. Jangan menulis "outputnya kira-kira seperti ini" tanpa isi.
+- Setiap contoh kode wajib **bisa dijalankan apa adanya** di Jupyter/Colab (atau sebagai modul `.py`, perintah CLI, maupun `pytest` mulai World 3) dan **disertai output**. Jangan menulis "outputnya kira-kira seperti ini" tanpa isi.
 - Jangan berhenti di "ini sintaksnya". Jelaskan **kenapa** hasilnya seperti itu dan **apa yang berubah** bila parameter diganti.
 - Pakai ulang skill lama secara sengaja: Pandas untuk menyiapkan data, Matplotlib (`fig`, `ax`, `savefig`) untuk mengatur grafik, NumPy bila relevan.
 - Istilah teknis ditulis dalam bahasa aslinya, dijelaskan dalam bahasa Indonesia saat pertama muncul.

@@ -1,9 +1,9 @@
 <!-- DIHASILKAN OTOMATIS oleh tools/progress.py dari state/state.yaml. JANGAN DIEDIT MANUAL. -->
-Diperbarui: 2026-10-30
+Diperbarui: 2026-12-19
 
 ```text
-🌳 LEARN A.I WORKFLOW FOR DATA SCIENCE
-🎯 TARGET: AI-ENHANCED DATA PROFESSIONAL
+🌳 LEARN A.I WORKFLOW
+🎯 TARGET: DATA SCIENTIST TO APPLIED ML & AI ENGINEER
 
 ═══════════════════════════════════════════════════
 
@@ -21,7 +21,7 @@ Diperbarui: 2026-10-30
 
 ═══════════════════════════════════════════════════
 
-🌍 WORLD 2 — DATA SCIENCE & DATA ANALYTICS             ⚔️ IN PROGRESS
+🌍 WORLD 2 — DATA & EVALUATION TOOLKIT                 ⚔️ IN PROGRESS
 │
 ├── 📦 NUMPY                                      🏆 LEGACY
 │
@@ -34,57 +34,39 @@ Diperbarui: 2026-10-30
     ├── 📊 Pengenalan & Distribution Plots        ✅ VALIDATED
     ├── 📦 Categorical Plots                      ⚔️ CURRENT QUEST ◀
     ├── 🔵 Relational Plots                       🔒 LOCKED
-    ├── 📈 Regression Plots                       🔒 LOCKED
-    ├── 🟥 Matrix Plots (Heatmap & Clustermap)    🔒 LOCKED
-    ├── 🔗 Multi-plot Grids                       🔒 LOCKED
-    ├── 🎨 Figure Aesthetics & Color Palettes     🔒 LOCKED
+    ├── 🟥 Matrix Plots (Heatmap Korelasi & Confusion Matrix) 🔒 LOCKED
     │
     └── 🏆 SEABORN REVIEW                         🔒 LOCKED
          │
          ▼
-    📓 Jupyter / Google Colab                     🔒 LOCKED
+    📓 Jupyter Reproducibility                    🔒 LOCKED
          │
          ▼
-    🔹 Web Scraping (opsional)                    🔒 LOCKED
+    ⚡ Polars Dasar                               🔒 LOCKED
          │
          ▼
-    🗄️ SQL & DATABASE FUNDAMENTALS                🔒 LOCKED
+    🗄️ SQLITE DASAR                               🔒 LOCKED
          │
          ▼
-    📐 Statistika Terapan untuk Analisis          🔒 LOCKED
-         │
-         ▼
-    🤖 AI untuk Pekerjaan Data                    🔒 LOCKED
-         │
-         ▼
-    🗣️ Data Storytelling & Komunikasi Insight     🔒 LOCKED
-         │
-         ▼
-    📊 PORTFOLIO #1: DATA ANALYSIS REPORT         🔒 LOCKED
+    📊 SQL Analitik Magang DA/DS (opsional)       🔒 LOCKED
 
 ═══════════════════════════════════════════════════
 
-🌍 WORLD 3 — MATHEMATICS & STATISTICS FOR DATA/AI      🔒 LOCKED
+🌍 WORLD 3 — APPLIED DATA SCIENCE & MACHINE LEARNING   🔒 LOCKED
 │
-└── 🧮 Math • Statistics • Probability • Optimization
+└── 🤖 Leakage-proof CV • GBDT & Stacking • Kalibrasi • SWE Level 1
 
 ═══════════════════════════════════════════════════
 
-🌍 WORLD 4 — MACHINE LEARNING FUNDAMENTAL              🔒 LOCKED
+🌍 WORLD 4 — DEEP LEARNING & ASYNC MODEL SERVING       🔒 LOCKED
 │
-└── 🤖 ML Models • Evaluation • Scikit-learn
+└── 🧠 PyTorch • Transfer Learning • Async FastAPI • Docker
 
 ═══════════════════════════════════════════════════
 
-🌍 WORLD 5 — DEEP LEARNING & NEURAL NETWORK            🔒 LOCKED
+🌍 WORLD 5 — AI ENGINEERING, AGENTIC SYSTEMS & MINI-JARVIS 🔒 LOCKED
 │
-└── 🧠 Neural Network • CNN • Transformer
-
-═══════════════════════════════════════════════════
-
-🌍 WORLD 6 — GENERATIVE AI & AI-ENHANCED DATA WORKFLOW 🔒 LOCKED
-│
-└── 🚀 LLM • RAG • Agents • Automation • Capstone
+└── 🚀 LLM Workflows • Hybrid RAG • Memori • MCP • Evals • Mini-Jarvis
 
 ═══════════════════════════════════════════════════
 

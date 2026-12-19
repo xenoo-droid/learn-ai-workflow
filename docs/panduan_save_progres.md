@@ -21,7 +21,7 @@ Selesai. Progres lokal (`state/state.yaml`, `state/dashboard.md`, `state/evidenc
 | Cek | Keterangan |
 |---|---|
 | ✅ Ujian sudah selesai | Skor gabungan minimal **80%** untuk naik status |
-| ✅ File bukti tersimpan di folder repo | Misalnya `notebooks/2_data_science/seaborn/latihan.ipynb`. **Tidak perlu** di-commit atau di-push dulu |
+| ✅ File bukti tersimpan di folder repo | Misalnya `notebooks/2_data_science/seaborn/latihan.ipynb` (atau file `.py` + test `pytest` mulai World 3). **Tidak perlu** di-commit atau di-push dulu |
 | ✅ Notebook bisa dijalankan ulang | Di Jupyter: *Kernel → Restart & Run All* tanpa error. File data (CSV dan sebagainya) disimpan **di samping notebook** |
 
 ---

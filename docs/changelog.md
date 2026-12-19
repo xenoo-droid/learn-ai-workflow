@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-19 (migrasi ke Roadmap v3: Data Scientist to Applied ML & AI Engineer)
+
+Disetujui Seno pada 2026-12-19 setelah sesi riset mendalam (`/deep-research`), audit kurikulum S1 Sains Data Telkom University Surabaya, dan sesi keputusan `/grill-me`.
+
+- **Pengarsipan penuh v2**: menyimpan snapshot lengkap ke `archive/roadmap-v2/` (`01_constitution_v2.1.md`, `02_roadmap_v2.md`, `09_kurikulum_v1.1.md`, `portfolio_v2.md`, `state_v2_2026-10-30.yaml`, `dashboard_v2_2026-10-30.md`, beserta `archive/roadmap-v2/README.md`) dan memperbarui `archive/README.md`.
+- **Target dan arsitektur v3** (`system/01_constitution.md` v3.0, `system/02_roadmap.md` v3, `system/09_kurikulum.md` v2.0, `state/state.yaml`, `state/dashboard.md`):
+  - Judul menjadi **Learn A.I Workflow**, target menjadi **Data Scientist to Applied ML & AI Engineer** (5 World berurutan ketat, dosis SWE bertahap, bermuara ke **Mini-Jarvis v1**).
+  - Seluruh progres tervalidasi (World 1 legacy, NumPy, Pandas, 13 quest Matplotlib, `seaborn_distribusi`) dipertahankan utuh; quest aktif tetap `seaborn_categorical`.
+  - World 2 dirampingkan: Seaborn menjadi 4 quest (`seaborn_categorical`, `seaborn_relational`, `seaborn_matrix` dengan confusion matrix, `seaborn_review`), ditambah `jupyter_reproducibility`, `polars_dasar`, `sqlite_dasar` (dengan FTS5), serta modul opsional `sql_analitik_magang` untuk jaring pengaman interview magang DA/DS.
+  - World 3 (Applied DS & ML + SWE Level 1), World 4 (Deep Learning & Async Model Serving + SWE Level 2), dan World 5 (LLM Workflows, Context Engineering, Ekstraksi Dokumen, Hybrid RAG SQLite, Memori Bertingkat, Tool Ergonomics & MCP, Integrasi Workflow Freelance wajib, Evals berbasis error analysis, Observability & Security, Capstone Mini-Jarvis v1, serta opsional `voice_jarvis`).
+  - Matematika dan Statistika dipindahkan menjadi referensi *on-demand* karena sudah ditanggung mata kuliah S1 Sains Data Semester 1–4.
+- **Aturan bukti non-notebook & bahasa README** (`system/03_rubrik_validasi.md` v1.3, `system/04_protokol_mentor.md` v3.1, `system/08_penyajian_materi.md` v1.3, `system/07_alur_kerja_command.md`, `AGENTS.md`, `.agents/skills/`):
+  - Mulai World 3 mendukung bukti `.py` + kelulusan `pytest` selain `.ipynb`, aturan komentar minimal untuk `.py` proyek (notebook & contoh materi tetap nol `#` dan nol docstring), serta `README.md` berbahasa Inggris untuk proyek `portfolio`/`capstone`.
+- **Mesin progres & tes** (`tools/progress.py`, `tests/test_progress.py`):
+  - Header dashboard v3 (`LEARN A.I WORKFLOW` / `DATA SCIENTIST TO APPLIED ML & AI ENGINEER`), pembaruan `RINGKASAN_WORLD` dan `IKON`, perbaikan tampilan modul opsional pada World yang `cleared`, serta dukungan validasi modul `opsional: true` yang sudah dilewati quest aktif (atau setelah seluruh modul wajib selesai) tanpa menggeser quest aktif.
+  - Menambahkan 4 unit test baru di `tests/test_progress.py`.
+- **Dokumen pendukung**: memperbarui `README.md`, `docs/portfolio.md`, `docs/sumber-belajar.md`, `docs/guide_learn_ai_workflow.md`, `docs/panduan_save_progres.md`, `notebooks/README.md`, `projects/README.md`, `system/05_spesifikasi_dashboard.md` (v3.0), dan `system/06_kebijakan_referensi.md`.
+
 ## 2026-12-15 (command catat)
 
 Disetujui Seno pada 2026-12-15. Menambahkan command `catat` untuk menyimpan catatan sesi belajar ke vault Obsidian:

@@ -1,78 +1,66 @@
 # Sumber Belajar
 
-Bacaan pendukung, disusun per World mengikuti Roadmap v2 (`system/02_roadmap.md`).
+Bacaan pendukung, disusun per World mengikuti Roadmap v3 (`system/02_roadmap.md`).
 
 Aturan pakainya mengikuti `system/06_kebijakan_referensi.md`:
 
-- **Dokumentasi resmi adalah sumber utama** materi. Tabelnya ada di `system/06_kebijakan_referensi.md`; yang di bawah hanya melengkapi.
+- **Dokumentasi resmi adalah sumber utama** materi. Tabelnya ada di `system/06_kebijakan_referensi.md`; daftar di bawah hanya melengkapi.
 - Daftar ini berisi sumber yang **direkomendasikan**, bukan sumber yang pasti dipakai di sesi tertentu. Sumber yang benar-benar dipakai dicatat mentor di bagian "Sumber yang dipakai" pada setiap sesi.
 - Label: **[Resmi]** dokumentasi resmi, **[Gratis]**, **[Berbayar]**, **[ID]** berbahasa Indonesia.
-
-Tautan yang ditambahkan pada 2026-10-30 sudah dicek keberadaannya pada tanggal itu. Tautan lain dibawa dari versi sebelumnya dan belum dicek ulang.
 
 ---
 
 ## 🌍 World 1 — Python Foundation
 
-- **[Resmi]** The Python Tutorial (docs.python.org/3/tutorial/)
-- **[Gratis]** Kaggle Learn (kaggle.com/learn): kursus Python singkat, langsung praktik di browser
-- **[Gratis]** freeCodeCamp (freecodecamp.org): kursus Python lengkap dan banyak proyek
+- **[Resmi]** [The Python Tutorial](https://docs.python.org/3/tutorial/)
+- **[Gratis]** Kaggle Learn (kaggle.com/learn): kursus Python singkat
 - **[Gratis][ID]** Kelas Terbuka (YouTube): pemrograman dalam Bahasa Indonesia
 
-## 🌍 World 2 — Data Science & Data Analytics
+## 🌍 World 2 — Data & Evaluation Toolkit
 
-### NumPy, Pandas, Matplotlib, Seaborn
-- **[Resmi]** Dokumentasi NumPy, pandas, Matplotlib, dan seaborn: lihat tabel di `system/06_kebijakan_referensi.md`
-- **[Resmi]** [pandas User Guide](https://pandas.pydata.org/docs/user_guide/index.html) (dicek 2026-10-30)
-- **[Gratis]** Kaggle Learn: Pandas, Data Cleaning, Data Visualization
-- **[Gratis]** Corey Schafer (YouTube): tutorial Pandas
-
-### Jupyter / Google Colab
-- **[Resmi]** [Project Jupyter Documentation](https://docs.jupyter.org/en/latest/) (dicek 2026-10-30)
-
-### SQL & Database
-- **[Resmi]** [PostgreSQL Tutorial (Part I)](https://www.postgresql.org/docs/current/tutorial.html) (dicek 2026-10-30)
-- **[Gratis]** [SQLBolt](https://sqlbolt.com/): latihan SQL interaktif dari SELECT sampai JOIN (dicek 2026-10-30)
-
-### Statistika Terapan
-- **[Resmi]** [SciPy — Statistical functions (`scipy.stats`)](https://docs.scipy.org/doc/scipy/reference/stats.html): `ttest_ind`, `chi2_contingency`, dan lainnya (dicek 2026-10-30)
-- **[Gratis]** StatQuest with Josh Starmer (YouTube): statistik dijelaskan pelan dan jelas
-- **[Gratis]** Khan Academy (khanacademy.org): dasar statistik dan peluang
-
-### Data Storytelling
-- **[Resmi]** [Matplotlib — Annotations](https://matplotlib.org/stable/users/explain/text/annotations.html): `annotate`, teks, dan panah pada grafik (dicek 2026-10-30)
-- **[Gratis/Berbayar]** [storytelling with data](https://www.storytellingwithdata.com/) (Cole Nussbaumer Knaflic): blog gratis; bukunya berbayar (dicek 2026-10-30)
-
-### Kursus berbahasa Indonesia
-- **[Gratis/Berbayar][ID]** DQLab (dqlab.id): modul pengantar gratis; kursus lanjutan dan sertifikat berbayar
-
-## 🌍 World 3 — Mathematics & Statistics for Data/AI
-
-- **[Gratis]** 3Blue1Brown (YouTube): seri "Essence of Linear Algebra", "Essence of Calculus", dan Neural Networks, dengan penjelasan visual
+- **[Resmi]** Dokumentasi NumPy, pandas, Matplotlib, dan seaborn (lihat `system/06_kebijakan_referensi.md`)
+- **[Resmi]** [Project Jupyter Documentation](https://docs.jupyter.org/en/latest/)
+- **[Resmi]** [Polars Documentation](https://docs.pola.rs/)
+- **[Resmi]** [SQLite Documentation](https://www.sqlite.org/docs.html) dan [SQLite FTS5 Extension](https://www.sqlite.org/fts5.html)
+- **[Gratis]** [SQLBolt](https://sqlbolt.com/): latihan SQL interaktif untuk pemanasan query dan `sql_analitik_magang`
 - **[Gratis]** StatQuest with Josh Starmer (YouTube)
-- **[Gratis]** Khan Academy (khanacademy.org)
 
-## 🌍 World 4 — Machine Learning Fundamental
+## 🌍 World 3 — Applied Data Science & Machine Learning
 
-- **[Resmi]** scikit-learn: Model selection and evaluation (scikit-learn.org/stable/model_selection.html), rujukan `system/09_kurikulum.md`
-- **[Gratis]** Kaggle Learn: Intro to Machine Learning dan Intermediate Machine Learning
-- **[Gratis]** Google Machine Learning Crash Course (developers.google.com/machine-learning)
-- **[Gratis/Berbayar]** Coursera, Machine Learning Specialization (Andrew Ng): materi bisa diaudit gratis; sertifikat berbayar
-- **[Gratis]** YouTube: Krish Naik, codebasics, sentdex
+- **[Resmi]** [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html)
+- **[Resmi]** [XGBoost Docs](https://xgboost.readthedocs.io/), [LightGBM Docs](https://lightgbm.readthedocs.io/), [CatBoost Docs](https://catboost.ai/docs/)
+- **[Resmi]** [uv Documentation](https://docs.astral.sh/uv/)
+- **[Resmi]** [Pydantic v2 Documentation](https://docs.pydantic.dev/latest/)
+- **[Resmi]** [pytest Documentation](https://docs.pytest.org/)
+- **[Gratis]** Kaggle Learn: Intro & Intermediate Machine Learning
 
-## 🌍 World 5 — Deep Learning & Neural Network
+## 🌍 World 4 — Deep Learning & Async Model Serving
 
-- **[Resmi]** PyTorch, Learn the Basics (docs.pytorch.org/tutorials/beginner/basics/intro.html), rujukan `system/09_kurikulum.md`
+- **[Resmi]** [PyTorch Documentation](https://docs.pytorch.org/docs/stable/) dan [Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html)
+- **[Resmi]** [FastAPI Documentation](https://fastapi.tiangolo.com/)
+- **[Resmi]** [HTTPX Async Support](https://www.python-httpx.org/async/)
+- **[Resmi]** [Docker Get Started](https://docs.docker.com/get-started/)
 - **[Gratis]** Andrej Karpathy, "Neural Networks: Zero to Hero" (karpathy.ai/zero-to-hero.html)
-- **[Gratis]** fast.ai, "Practical Deep Learning for Coders"
 
-## 🌍 World 6 — Generative AI & AI-Enhanced Data Workflow
+## 🌍 World 5 — AI Engineering, Agentic Systems & Mini-Jarvis
 
-- **[Gratis]** Hugging Face Learn (huggingface.co/learn): LLM Course dan Agents Course
-- **[Gratis]** DeepLearning.AI Short Courses (deeplearning.ai): RAG, agents, dan evaluasi
-- **[Gratis]** Microsoft "Generative AI for Beginners" dan "AI Agents for Beginners" (open source di GitHub)
-- **[Resmi]** Dokumentasi resmi framework yang dipilih untuk RAG/agent dan dokumentasi resmi MCP; rujukan MCP yang sudah dibaca ada di `system/09_kurikulum.md`
+- **[Berbayar]** Chip Huyen, *AI Engineering* (O'Reilly, 2025)
+- **[Resmi]** [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)
+- **[Resmi]** [Anthropic — Effective Context Engineering for AI Agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- **[Resmi]** [Anthropic — Writing Effective Tools for Agents](https://www.anthropic.com/engineering/writing-tools-for-agents)
+- **[Resmi]** [Anthropic — Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval)
+- **[Resmi]** [OpenAI — A Practical Guide to Building Agents (PDF)](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf)
+- **[Gratis]** [Hamel Husain & Shreya Shankar — AI Evals FAQ](https://hamel.dev/blog/posts/evals-faq)
+- **[Gratis]** [Applied LLMs](https://applied-llms.org)
+- **[Gratis]** [Simon Willison — The Lethal Trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
+- **[Resmi]** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/)
+- **[Resmi]** [n8n Documentation](https://docs.n8n.io/)
+- **[Resmi]** [Langfuse Documentation](https://langfuse.com/docs)
 
-## 🧭 Peta navigasi
+---
 
-- **[Gratis]** roadmap.sh/ai-data-scientist: roadmap komunitas untuk membandingkan dengan roadmap sendiri. Perubahan roadmap tetap mengikuti "Aturan Audit Roadmap" di `system/02_roadmap.md`.
+## 🧭 Catatan referensi Matematika & Statistika (On-Demand)
+
+Untuk referensi ulang saat konsep muncul di World 3–4 (selain materi kuliah Semester 1–4):
+- **[Gratis]** 3Blue1Brown (YouTube): "Essence of Linear Algebra" dan "Essence of Calculus"
+- **[Gratis]** StatQuest with Josh Starmer dan Khan Academy

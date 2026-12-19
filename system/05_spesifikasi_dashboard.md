@@ -1,6 +1,7 @@
 ---
 dokumen: spesifikasi_dashboard
-versi: 2.1
+versi: 3.0
+tanggal: 2026-12-19
 peran: Aturan tampilan dashboard. Isi dashboard sendiri ada di state/dashboard.md.
 ---
 
@@ -26,8 +27,8 @@ Dashboard tidak boleh mengarang, menyimpulkan, atau menimpa progres.
 
 ## Pola tampilan (gaya skill tree / world map)
 
-- **World** mewakili fase besar roadmap.
-- World yang **selesai** menampilkan semua modulnya dan penutup `CLEARED`.
+- **World** mewakili fase besar roadmap (5 World pada Roadmap v3). Header resmi dashboard adalah `🌳 LEARN A.I WORKFLOW` dan `🎯 TARGET: DATA SCIENTIST TO APPLIED ML & AI ENGINEER`.
+- World yang **selesai** menampilkan semua modulnya dan penutup `CLEARED`. Modul opsional yang belum dikerjakan tetap ditampilkan sebagai `LOCKED` dengan penanda `(opsional)`, dan berubah menjadi `VALIDATED` / `RETAINED` / `MASTERED` setelah divalidasi.
 - World yang **sedang berjalan** meringkas modul yang selesai, memperluas modul aktif, lalu menampilkan modul berikutnya sebagai rantai terkunci.
 - World yang **terkunci** hanya satu baris ringkasan.
 - **Quest aktif** ditandai jelas. **Quest berikutnya** dan **kemenangan terbaru** ditampilkan terpisah di bagian bawah.

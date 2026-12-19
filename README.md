@@ -1,9 +1,9 @@
 # 🚀 Learn AI Workflow
 
-> Sistem belajar mandiri untuk menjadi **Data Scientist / Data Analyst yang AI-native**: kuat di fondasi data, dengan AI sebagai pengganda kemampuan.
+> Sistem belajar mandiri untuk transisi bertahap **Data Scientist to Applied ML & AI Engineer**: linear dengan fondasi S1 Sains Data, tajam di kompetisi dan pasar kerja/freelance, serta bermuara ke **Mini-Jarvis**.
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
-[![Roadmap](https://img.shields.io/badge/Roadmap-v2-purple.svg)](system/02_roadmap.md)
+[![Roadmap](https://img.shields.io/badge/Roadmap-v3-purple.svg)](system/02_roadmap.md)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ## 📍 Status saat ini
@@ -32,14 +32,13 @@ Prinsipnya: **bukti → validasi → pembaruan progres → umpan balik → baru 
 
 ## 🌳 Roadmap
 
-Enam World, mengikuti Roadmap v2 di [`system/02_roadmap.md`](system/02_roadmap.md):
+Lima World berurutan ketat, mengikuti Roadmap v3 di [`system/02_roadmap.md`](system/02_roadmap.md) (arsip v2 ada di `archive/roadmap-v2/`):
 
 1. Python Foundation
-2. Data Science & Data Analytics
-3. Mathematics & Statistics for Data/AI
-4. Machine Learning Fundamental
-5. Deep Learning & Neural Network
-6. Generative AI & AI-Enhanced Data Workflow
+2. Data & Evaluation Toolkit *(opsional: SQL Analitik Magang DA/DS)*
+3. Applied Data Science & Machine Learning *(SWE Level 1)*
+4. Deep Learning & Async Model Serving *(SWE Level 2)*
+5. AI Engineering, Agentic Systems & Mini-Jarvis *(opsional: Voice Jarvis)*
 
 ## 🏅 Lima status progres
 

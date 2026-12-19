@@ -1,21 +1,22 @@
 ---
 dokumen: kurikulum
-versi: 1.1
-tanggal: 2026-10-30
-peran: Rincian setiap modul roadmap menjadi quest beserta fungsi/konsep wajib. Dipakai mentor untuk menyajikan materi, menyusun ujian, dan retrieval review.
+versi: 2.0
+tanggal: 2026-12-19
+peran: Rincian setiap modul Roadmap v3 menjadi quest beserta fungsi/konsep wajib. Dipakai mentor untuk menyajikan materi, menyusun ujian, dan retrieval review.
 otoritas: Di bawah roadmap (system/02_roadmap.md). Roadmap menentukan modul dan urutannya; kurikulum ini merinci isi setiap modul.
 ---
 
-# Kurikulum Learn A.I Workflow for Data Science
+# Kurikulum Learn A.I Workflow
 
 ## Cara memakai
 
 - Setiap quest punya **id** yang sama persis dengan id di `state/state.yaml`. Kolom `modul` di Evidence Entry diisi id ini.
 - **Wajib** adalah daftar fungsi/konsep yang harus diajarkan (`lanjut`) dan **semuanya** diujikan saat validasi quest itu. Ujian yang hanya mencakup sebagian daftar tidak boleh memvalidasi quest; mentor menunda validasi sampai sisanya diajarkan dan diuji.
-- Satu item = satu bagian yang dipisah koma (koma di dalam kurung tidak memisah). Pada daftar bertingkat, satu sub-butir = satu item dengan kunci label sebelum titik dua. Kolom `cakupan` di Evidence Entry diisi item-item ini dan diperiksa `tools/progress.py`; daftar siap salin: `python tools/progress.py cakupan <id>`. Karena itu, ubah pemisahan item dengan hati-hati dan catat di changelog.
+- Satu item = satu bagian yang dipisah koma (koma di dalam kurung tidak memisah). Pada daftar bertingkat, satu sub-butir = satu item dengan kunci label sebelum titik dua. Kolom `cakupan` di Evidence Entry diisi item-item ini dan diperiksa `tools/progress.py`; daftar siap salin: `python tools/progress.py cakupan <id>`.
 - **Fokus ujian** memberi arah soal dan challenge sesuai `system/03_rubrik_validasi.md`.
 - Modul yang sudah selesai (status legacy/validated) tidak diubah statusnya. Rinciannya di sini menjadi **cakupan retrieval review**: soal review diambil dari daftar wajibnya.
-- Modul **review** (misalnya Seaborn Review) menguji gabungan semua quest di modulnya pada dataset baru (challenge L3), termasuk item yang belum sempat diujikan.
+- Modul **review** (misalnya Seaborn Review) menguji gabungan quest di modulnya pada dataset baru (challenge L3), termasuk item yang belum sempat diujikan.
+- Modul **opsional** (`sql_analitik_magang`, `voice_jarvis`) tidak memblokir quest wajib dan dapat divalidasi kapan saja setelah posisinya dilewati quest aktif atau seluruh modul wajib selesai.
 - Kurikulum hanya berubah dengan persetujuan Seno, dicatat di `docs/changelog.md`. Celah yang ditemukan saat riset dilaporkan di bagian akhir dokumen, bukan langsung ditambahkan.
 
 ---
@@ -56,7 +57,7 @@ otoritas: Di bawah roadmap (system/02_roadmap.md). Roadmap menentukan modul dan 
 
 ---
 
-# 🌍 WORLD 2 — DATA SCIENCE & DATA ANALYTICS
+# 🌍 WORLD 2 — DATA & EVALUATION TOOLKIT
 
 ## 📦 NumPy *(selesai — cakupan retrieval)*
 
@@ -138,298 +139,191 @@ Rujukan: [seaborn API reference](https://seaborn.pydata.org/api) (dibaca 2026-10
 - **Wajib:** `scatterplot` (`hue`, `size`, `style`), `lineplot` (`estimator`, `errorbar`, data time series), `relplot` (`kind`, `col`/`row`)
 - **Fokus ujian:** menampilkan hubungan dua variabel numerik dengan dimensi tambahan
 
-#### `seaborn_regression` — Regression Plots
-- **Wajib:** `regplot`, `lmplot` (`hue`, `col`), `residplot`, parameter `order` dan `ci`
-- **Fokus ujian:** membaca garis tren dan residual; tidak menyamakan tren dengan kausalitas
-
-#### `seaborn_matrix` — Matrix Plots
-- **Wajib:** `heatmap` (`annot`, `fmt`, `cmap`, `center`, `vmin`/`vmax`) untuk `df.corr()` dan tabel pivot, `clustermap`
-- **Fokus ujian:** heatmap korelasi yang bisa dibaca dan insight dari pola
-
-#### `seaborn_grids` — Multi-plot Grids
-- **Wajib:** `FacetGrid` (`map`, `map_dataframe`), `pairplot` (`hue`, `diag_kind`, `corner`), `PairGrid`, `jointplot` (`kind`), `JointGrid`
-- **Fokus ujian:** eksplorasi banyak variabel sekaligus
-
-#### `seaborn_aesthetics` — Figure Aesthetics & Color Palettes
-- **Wajib:** `set_theme` (`style`, `context`, `palette`), `set_style`, `axes_style`, `set_context`, `color_palette`, palet kualitatif/sekuensial/divergen (`diverging_palette`), `despine`, `move_legend`, menggabungkan dengan Matplotlib (`ax=`, `fig`, `savefig`)
-- **Fokus ujian:** membuat grafik siap laporan dan memilih palet sesuai jenis data
+#### `seaborn_matrix` — Matrix Plots (Heatmap Korelasi & Confusion Matrix)
+- **Wajib:** `heatmap` (`annot`, `fmt`, `cmap`, `center`, `vmin`/`vmax`) untuk `df.corr()` dan tabel pivot, confusion matrix dari `pd.crosstab` (aktual vs prediksi, `normalize="index"`) ditampilkan dengan `heatmap`, `clustermap`
+- **Fokus ujian:** membaca korelasi dan confusion matrix ternormalisasi secara akurat untuk diagnosis error model
 
 #### `seaborn_review` — Seaborn Review
-- **Wajib:** challenge transfer L3 pada dataset baru yang memakai ≥3 keluarga plot di atas + Pandas untuk menyiapkan data, termasuk `ecdfplot`; 3 soal retrieval
-- **Fokus ujian:** memilih visualisasi sendiri dan menulis insight
+- **Wajib:** challenge transfer L3 pada dataset baru yang memakai ≥3 keluarga plot (distribusi, kategorikal, relasional, matriks) + Pandas untuk menyiapkan data, termasuk `ecdfplot` dan satu confusion matrix; 3 soal retrieval
+- **Fokus ujian:** memilih visualisasi EDA dan evaluasi model sendiri serta menulis insight yang jujur
 
-## 📓 Jupyter / Google Colab
-
-#### `jupyter_notebook_markdown` — Notebook Workflow & Markdown
-- **Wajib:** jenis sel (code/markdown), mode command vs edit, shortcut (`Shift+Enter`, `A`/`B`, `M`/`Y`, `DD`), Markdown (heading, list, tabel, blok kode, tautan, gambar, rumus `$...$`), Colab: upload file, mount Google Drive, berbagi notebook
-- **Fokus ujian:** notebook yang terdokumentasi rapi seperti laporan
+## 📓 Jupyter Reproducibility
 
 #### `jupyter_reproducibility` — Reproducibility & Kernel/Runtime
 - **Wajib:** urutan eksekusi dan state tersembunyi, *Restart & Run All*, `%pip install` di notebook, `requirements.txt`, random seed, path relatif, runtime Colab (CPU/GPU, sesi yang hilang), magic command (`%timeit`, `%matplotlib inline`), export (`.ipynb`, `.py`, HTML/PDF)
 - **Fokus ujian:** notebook yang berjalan dari awal sampai akhir di mesin lain tanpa error
 
-## 🌐 Web Scraping *(opsional)*
+## ⚡ Polars Dasar
 
-#### `web_scraping` — Web Scraping
-- **Wajib:** `requests.get` (`params`, `headers`, `timeout`), `status_code`, `response.text`/`.json()`, `BeautifulSoup(html, "html.parser")`, `find`/`find_all`/`select`, `get_text`, mengambil atribut, hasil ke `DataFrame`, etika (`robots.txt`, syarat layanan, jeda antar request)
-- **Fokus ujian:** mengumpulkan dataset kecil dari halaman statis secara etis
+Rujukan: dokumentasi resmi Polars. Dipelajari sebagai engine DataFrame modern berkecepatan tinggi dengan lazy evaluation untuk dataset besar dan kompetisi (tetap relevan sekarang maupun setelah upgrade RAM ke 24 GB).
 
-## 🗄️ SQL & Database Fundamentals
+#### `polars_dasar` — Polars Dasar
+- **Wajib:** `pl.read_csv`/`pl.scan_csv`, `select`, `filter`, `with_columns`, ekspresi `pl.col`, `group_by` + `agg`, `join`, lazy API (`collect`, `explain`), konversi `to_pandas`/`from_pandas`, perbandingan performa dengan Pandas
+- **Fokus ujian:** menerjemahkan alur transformasi Pandas ke ekspresi Polars lazy dan menjelaskan alasan perbedaan performanya
 
-#### `sql_select_where` — SELECT, WHERE, ORDER BY
-- **Wajib:** `SELECT` kolom dan `*`, alias `AS`, `DISTINCT`, `WHERE` (`=`, `<>`, `<`, `>`, `AND`/`OR`/`NOT`, `IN`, `BETWEEN`, `LIKE`, `IS NULL`), `ORDER BY ASC/DESC`, `LIMIT`
-- **Fokus ujian:** menerjemahkan pertanyaan bisnis menjadi query filter
+## 🗄️ SQLite Dasar
 
-#### `sql_groupby_agg` — GROUP BY & Aggregation
-- **Wajib:** `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`, hitung unik (`COUNT(DISTINCT kolom)`), `GROUP BY`, `HAVING` vs `WHERE`
-- **Fokus ujian:** ringkasan per kelompok, setara dengan `groupby` + `agg` di Pandas
+#### `sql_query_dasar` — SELECT, WHERE, GROUP BY & JOIN
+- **Wajib:** `SELECT`/`DISTINCT`/alias `AS`, `WHERE` (`IN`, `BETWEEN`, `LIKE`, `IS NULL`), `ORDER BY`/`LIMIT`, agregasi (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`), `GROUP BY`/`HAVING`, `INNER JOIN`/`LEFT JOIN`, subquery dasar
+- **Fokus ujian:** menerjemahkan pertanyaan data ke query SQL yang benar dan mendeteksi duplikat atau baris hilang saat join
 
-#### `sql_join_subquery` — JOIN & Subquery Dasar
-- **Wajib:** `INNER JOIN`, `LEFT JOIN`, konsep `RIGHT`/`FULL JOIN`, alias tabel, kunci join, subquery di `WHERE` dan `FROM`
-- **Fokus ujian:** menggabungkan tabel dengan benar dan mendeteksi baris yang hilang/duplikat
+#### `sqlite_python_fts` — SQLite dari Python & FTS5
+- **Wajib:** `sqlite3` (`connect`, `execute`, parameter `?`, `commit`), `CREATE TABLE` dengan primary key dan foreign key, `INSERT`/`UPDATE`/`DELETE`, `pd.read_sql_query`, `DataFrame.to_sql`, tabel virtual FTS5 (`CREATE VIRTUAL TABLE ... USING fts5`), query `MATCH` dan ranking `bm25()`
+- **Fokus ujian:** merancang skema kecil dari Python yang aman dari SQL injection dan menjalankan pencarian teks penuh FTS5
 
-#### `sql_relational_sqlite` — Relational Database & SQLite
-- **Wajib:** tabel, baris, kolom, primary key, foreign key, relasi one-to-many, intuisi normalisasi, `CREATE TABLE`, `INSERT`, `UPDATE`, `DELETE`, `sqlite3` di Python (`connect`, `execute`, parameter `?`), `pd.read_sql_query`, `DataFrame.to_sql`
-- **Fokus ujian:** merancang skema kecil dan mengisinya dari Python
+## 📊 SQL Analitik Magang DA/DS *(opsional)*
 
-#### `sql_postgresql` — PostgreSQL Fundamentals
-- **Wajib:** instalasi dan klien (`psql` atau pgAdmin), tipe data umum, perbedaan utama dengan SQLite, koneksi dari Python (psycopg atau SQLAlchemy), memuat CSV ke tabel
-- **Fokus ujian:** menjalankan analisis yang sama di PostgreSQL
+Paket jaring pengaman interview magang Data Analyst dan Data Scientist. Dapat divalidasi kapan saja menjelang melamar magang setelah quest aktif melewati World 2. Bank dataset latihan termasuk `assets/data/toko.db`.
 
-## 📐 Statistika Terapan untuk Analisis
+#### `sql_analitik_magang` — SQL Analitik Magang DA/DS
+- **Wajib:** CTE (`WITH`), window functions (`ROW_NUMBER`, `RANK`, `DENSE_RANK`), `LAG`/`LEAD`, agregasi bergulir (`SUM() OVER`), `CASE WHEN`, analisis kohort retensi, funnel drop-off, edge case (`NULL`, duplikat, transaksi batal), studi kasus metrik bisnis (GMV, AOV, churn, NPL)
+- **Fokus ujian:** menyelesaikan soal SQL analitik gaya interview e-commerce/fintech dan menjelaskan keputusan penanganan edge case
 
-Rujukan: [SciPy — Statistical functions (`scipy.stats`)](https://docs.scipy.org/doc/scipy/reference/stats.html) dan [pandas User Guide](https://pandas.pydata.org/docs/user_guide/index.html). Ditambahkan 2026-10-30. Teori dan rumus diperdalam di World 3 (Statistics, Probability); di sini fokusnya memakai statistik untuk menjawab pertanyaan data.
+---
 
-#### `stat_terapan_deskriptif` — Ringkasan & Perbandingan Kelompok
-- **Wajib:** mean vs median pada data skewed, persentil dan IQR (`quantile`), deteksi outlier dengan aturan 1.5×IQR, proporsi dan persentase (`value_counts(normalize=True)`), rasio dan pertumbuhan (`pct_change`, MoM/YoY), segmentasi dengan `groupby` + `describe`, tabulasi silang (`pd.crosstab` dengan `normalize`), memilih ringkasan berdasarkan bentuk distribusi
-- **Fokus ujian:** memilih ringkasan yang jujur untuk data nyata dan menjelaskan perbedaan antar kelompok
+# 🌍 WORLD 3 — APPLIED DATA SCIENCE & MACHINE LEARNING
 
-#### `stat_terapan_inferensi` — Sampel, Confidence Interval & Uji Hipotesis Dasar
-- **Wajib:** populasi vs sampel dan sampling error, confidence interval untuk mean (rumus dan bootstrap dengan NumPy), hipotesis nol dan alternatif, p-value dan tingkat signifikansi (termasuk salah kaprah umumnya), uji t dua kelompok (`scipy.stats.ttest_ind` dengan `equal_var=False`), uji chi-square untuk tabel kontingensi (`scipy.stats.chi2_contingency`), A/B test sederhana (metrik, pembagian grup, membaca hasil), signifikan secara statistik vs penting secara praktis
-- **Fokus ujian:** menyimpulkan perbedaan dua kelompok dengan benar dan jujur tentang ketidakpastian
+Bukti validasi mulai World 3 boleh berupa file `.py` modular beserta kelulusan `pytest` selain notebook `.ipynb`.
 
-## 🤖 AI untuk Pekerjaan Data
+## 🤖 ML Pipeline & Cross-validation
 
-#### `ai_python_sql` — AI-assisted Python & SQL
-- **Wajib:** memberi konteks yang cukup (skema tabel, contoh data, output yang diharapkan), meminta kode Python/SQL, membaca dan menjelaskan ulang kode hasil AI, menguji pada data kecil, membandingkan dengan solusi sendiri
-- **Fokus ujian:** menemukan kesalahan pada kode hasil AI
+#### `ml_leakage_cv` — Leakage-proof Split & Cross-validation
+- **Wajib:** train/validation/test split, data leakage (target leakage, preprocessing di luar fold), `StratifiedKFold`, `GroupKFold`, `TimeSeriesSplit`, `cross_val_score`/`cross_validate`, baseline model (`DummyClassifier`, `DummyRegressor`)
+- **Fokus ujian:** memilih skema validasi yang sesuai struktur data dan mendeteksi kebocoran data pada pipeline
 
-#### `ai_debugging` — Debugging dengan AI
-- **Wajib:** menyertakan traceback lengkap, membuat contoh minimal yang bisa diulang, meminta penjelasan penyebab (bukan hanya perbaikan), memverifikasi perbaikan
-- **Fokus ujian:** memperbaiki bug sambil menjelaskan akar masalahnya
+#### `ml_sklearn_pipeline` — Scikit-learn Pipeline & Preprocessing
+- **Wajib:** `Pipeline`, `ColumnTransformer`, `SimpleImputer`, `StandardScaler`, `OneHotEncoder`, target encoding di dalam fold (`TargetEncoder`), `GridSearchCV`/`RandomizedSearchCV`, penanganan imbalance (`class_weight`, resampling di dalam fold)
+- **Fokus ujian:** membangun pipeline bebas leakage yang dapat direproduksi penuh dan dibandingkan lintas eksperimen
 
-#### `ai_eda_cleaning` — AI untuk EDA & Data Cleaning
-- **Wajib:** meminta rencana EDA dan checklist kualitas data, memvalidasi setiap klaim AI dengan Pandas sendiri, mengenali angka/kolom yang dikarang AI, mencatat keputusan cleaning
-- **Fokus ujian:** EDA dibantu AI dengan semua klaim terverifikasi
+## 🚀 Gradient Boosting & Evaluasi
 
-#### `ai_viz_docs_insight` — AI untuk Visualisasi, Dokumentasi & Insight
-- **Wajib:** meminta usulan jenis grafik lalu menilainya, membuat README/dokumentasi, draft insight dengan kerangka *Observation → Interpretation → Implication → Next Question*, human validation sebelum dipakai
-- **Fokus ujian:** insight yang bisa dipertanggungjawabkan dari data
+#### `ml_gbdt_stacking` — XGBoost, LightGBM, CatBoost & OOF Stacking
+- **Wajib:** XGBoost (`XGBClassifier`, early stopping), LightGBM (`LGBMClassifier`), CatBoost (fitur kategorikal native), feature importance (gain, permutation importance), out-of-fold prediction, stacking/blending dengan OOF, seed averaging
+- **Fokus ujian:** membandingkan ketiga GBDT dengan OOF bebas leakage dan menjelaskan kapan ensembling layak dipakai
 
-## 🗣️ Data Storytelling & Komunikasi Insight
+#### `ml_eval_calibration` — Metrik, Kalibrasi, Threshold & Error Analysis
+- **Wajib:** metrik klasifikasi (precision, recall, F1, ROC-AUC, PR-AUC), metrik regresi (MAE, RMSE, R²), confusion matrix dan classification report, kalibrasi probabilitas (`CalibratedClassifierCV`, reliability curve), optimasi threshold untuk metrik bisnis, error analysis per segmen
+- **Fokus ujian:** memilih metrik serta threshold sesuai biaya kesalahan bisnis dan mendiagnosis pola error per segmen
 
-Ditambahkan 2026-10-30. Rujukan utama: dokumentasi Matplotlib untuk anotasi ([Annotations](https://matplotlib.org/stable/users/explain/text/annotations.html)); bacaan pendukung yang disarankan ada di `docs/sumber-belajar.md`.
+## 🛠️ Software Engineering Level 1
 
-#### `story_struktur_insight` — Struktur Insight & Laporan
-- **Wajib:** merumuskan pertanyaan bisnis dan audiens, struktur laporan (ringkasan eksekutif → temuan → rekomendasi → keterbatasan), judul berbentuk insight (bukan sekadar nama variabel), angka yang bermakna (pembanding, konteks, satuan), rekomendasi yang bisa ditindaklanjuti, menyebut keterbatasan data dan analisis
-- **Fokus ujian:** mengubah hasil analisis menjadi ringkasan satu halaman yang bisa dipahami non-teknis
+#### `swe_modular_uv_pydantic` — Struktur Proyek, uv & Pydantic
+- **Wajib:** struktur proyek `src/` + `pyproject.toml`, `uv` (`uv init`, `uv add`, `uv run`, `uv.lock`), konfigurasi dan environment variables (`.env`), `logging`, type hints, Pydantic v2 (`BaseModel`, `Field`, `model_validate`), CLI sederhana (`argparse`)
+- **Fokus ujian:** memindahkan logika dari notebook ke paket Python modular yang rapi, tervalidasi skema, dan terkonfigurasi lewat `.env`
 
-#### `story_visual_penjelas` — Grafik yang Menjelaskan
-- **Wajib:** memilih grafik sesuai pesan (perbandingan, tren, komposisi, distribusi, hubungan), decluttering (grid, spines, legend seperlunya), warna untuk penekanan (satu warna aksen), anotasi (`ax.annotate`, `ax.axhline`, `ax.text`), urutan kategori yang bermakna, mengenali grafik menyesatkan (sumbu terpotong, dual axis, pie berlebihan), menyusun 3–5 grafik menjadi satu alur cerita
-- **Fokus ujian:** merombak grafik eksplorasi menjadi grafik laporan yang langsung menyampaikan pesan
+#### `swe_git_pytest` — Git Workflow & pytest
+- **Wajib:** Git branch dan merge, commit message yang jelas, `.gitignore` untuk data dan rahasia, pull request dan code review sederhana, `pytest` (fungsi test, `assert`, fixture, `parametrize`), test untuk transformasi data dan pipeline, pre-commit dasar (`ruff`)
+- **Fokus ujian:** menjaga kualitas kode dengan pengujian otomatis yang benar-benar menangkap bug transformasi data
 
 ## 📊 Portfolio #1
 
-#### `portfolio_1` — Portfolio #1: Data Analysis Report
-- **Wajib:** dataset publik, cleaning, EDA, visualisasi (Matplotlib/Seaborn), insight, notebook rapi, README (masalah, keputusan, keterbatasan), publikasi di GitHub
+#### `portfolio_ml_modular` — Portfolio #1: Modular ML Repository
+- **Wajib:** masalah dan dataset nyata, pipeline anti-leakage, model GBDT dengan evaluasi dan kalibrasi, kode modular di `src/`, test `pytest`, satu perintah untuk menjalankan ulang, README bahasa Inggris (problem, decisions, results, limitations), publikasi di GitHub
 - **Fokus penilaian:** rubrik portfolio di `system/03_rubrik_validasi.md`
 
 ---
 
-# 🌍 WORLD 3 — MATHEMATICS & STATISTICS FOR DATA/AI
+# 🌍 WORLD 4 — DEEP LEARNING & ASYNC MODEL SERVING
 
-#### `la_vektor_matriks` — Vektor, Matriks & Operasinya
-- **Wajib:** vektor dan matriks sebagai array NumPy, penjumlahan dan perkalian skalar, perkalian matriks, transpose, matriks identitas dan invers (intuisi)
-#### `la_dot_product` — Dot Product
-- **Wajib:** dot product, panjang vektor (norm), intuisi sudut dan kemiripan, perkalian matriks–vektor sebagai transformasi
-#### `la_eigen` — Intuisi Eigenvalue & Eigenvector
-- **Wajib:** arti eigenvector dan eigenvalue secara visual, `np.linalg.eig`, kaitannya dengan PCA
+## 🧠 PyTorch Terapan
 
-#### `calc_derivative` — Derivative
-- **Wajib:** turunan sebagai kemiringan, aturan dasar (pangkat, konstanta, jumlah), turunan numerik dengan NumPy
-#### `calc_gradient` — Gradient & Intuisi Optimization
-- **Wajib:** turunan parsial, vektor gradien, arah penurunan tercepat, visualisasi permukaan fungsi
+#### `dl_nn_autograd` — Tensor, Autograd & Training Loop
+- **Wajib:** tensor dan device (CPU/GPU), autograd (`requires_grad`, `backward`), `nn.Module`, loss function dan optimizer, `Dataset`/`DataLoader`, training loop dan validation loop, debugging training (overfit satu batch, cek gradien, learning rate), mixed precision (`torch.autocast`, `GradScaler`)
+- **Fokus ujian:** menulis dan mendiagnosis training loop PyTorch dari nol tanpa bug diam-diam
 
-#### `stat_deskriptif` — Statistik Deskriptif
-- **Wajib:** mean, median, modus, variance, standard deviation, kuartil/IQR, outlier
-#### `stat_distribusi_sampling` — Distribusi & Sampling
-- **Wajib:** distribusi normal, uniform, binomial, populasi vs sampel, sampling acak dengan NumPy, intuisi Central Limit Theorem lewat simulasi
-#### `stat_korelasi_kovarians` — Korelasi & Kovarians
-- **Wajib:** kovarians, korelasi Pearson, `df.corr()`, korelasi ≠ kausalitas, visualisasi dengan scatter/heatmap
+#### `dl_transfer_tracking` — Transfer Learning, Experiment Tracking & Profil Inferensi
+- **Wajib:** transfer learning model pretrained (vision atau teks), fine-tuning vs freeze, augmentasi data, checkpoint dan resume (`state_dict`), experiment tracking ringan (MLflow atau W&B), training di Kaggle GPU dengan batas waktu, profil latensi dan biaya inferensi, ekspor model untuk serving
+- **Fokus ujian:** mengatur eksperimen Kaggle yang aman timeout, mencatat metrik terstruktur, dan mengukur latensi inferensi
 
-#### `prob_dasar` — Probability Basics
-- **Wajib:** ruang sampel, kejadian, aturan penjumlahan dan perkalian, kejadian saling lepas dan independen, simulasi peluang
-#### `prob_bersyarat_bayes` — Conditional Probability & Bayes
-- **Wajib:** peluang bersyarat, tabel kontingensi, teorema Bayes, contoh tes diagnostik/klasifikasi spam
+## 🛠️ Software Engineering Level 2
 
-#### `optimization` — Optimization (Gradient Descent)
-- **Wajib:** fungsi loss, minimisasi loss, gradient descent dari nol dengan NumPy, learning rate dan konvergensi
+#### `python_async_httpx` — Async Python & httpx
+- **Wajib:** `async`/`await`, `asyncio.run`, `asyncio.gather`, `httpx.AsyncClient`, timeout, retry dengan exponential backoff, rate limit dan `asyncio.Semaphore`, sync vs async (kapan dipakai)
+- **Fokus ujian:** menangani panggilan HTTP konkuren dengan aman terhadap timeout dan rate limit
 
-#### `ai_literacy` — AI Literacy
-- **Wajib:** bagaimana model belajar dari data, alur data → model → prediction, training vs inference, kenapa evaluasi penting
+#### `fastapi_serving` — FastAPI Model Serving
+- **Wajib:** routing (`@app.get`, `@app.post`), request dan response model Pydantic v2, validasi dan error handling (`HTTPException`), dependency injection (`Depends`), memuat model saat startup (lifespan), endpoint async, streaming response (SSE), test endpoint dengan `TestClient`
+- **Fokus ujian:** membangun API inferensi async yang tervalidasi skema, tahan error, dan teruji otomatis
 
-#### `portfolio_math` — Portfolio: Notebook Eksplorasi Matematika/Statistika
-- **Wajib:** satu notebook (misalnya gradient descent sederhana, simulasi distribusi, atau Bayes) dengan penjelasan dan visualisasi
+#### `docker_dasar` — Docker Dasar
+- **Wajib:** image vs container, `Dockerfile` (`FROM`, `COPY`, `RUN`, `CMD`), `.dockerignore`, multi-stage build ramping, environment variables saat runtime, `docker build`/`docker run`, port mapping, batas memori Docker Desktop (WSL2) di laptop 8 GB
+- **Fokus ujian:** mengemas satu layanan FastAPI ke image ramping yang berjalan konsisten lintas mesin
+
+## 📊 Portfolio #2
+
+#### `portfolio_dl_serving` — Portfolio #2: Deployed Model-as-a-Service API
+- **Wajib:** model DL hasil fine-tuning di Kaggle, API FastAPI async dengan validasi Pydantic, Dockerfile ramping, test `pytest` untuk endpoint, pengukuran latensi, README bahasa Inggris (architecture, decisions, limitations), publikasi di GitHub
+- **Fokus penilaian:** rubrik portfolio di `system/03_rubrik_validasi.md`
 
 ---
 
-# 🌍 WORLD 4 — MACHINE LEARNING FUNDAMENTAL
+# 🌍 WORLD 5 — AI ENGINEERING, AGENTIC SYSTEMS & MINI-JARVIS
 
-Rujukan: [scikit-learn — Model selection and evaluation](https://scikit-learn.org/stable/model_selection.html) (dibaca 2026-10-29).
+## 🚀 LLM, Workflows & Context Engineering
 
-#### `mlf_konsep` — Konsep Machine Learning
-- **Wajib:** supervised vs unsupervised, fitur dan target, train/validation/test, overfitting dan underfitting, intuisi bias–variance, data leakage
-#### `mlf_preprocessing` — Data Preprocessing & Feature Engineering
-- **Wajib:** menangani missing values, scaling (`StandardScaler`, `MinMaxScaler`), encoding (`OneHotEncoder`, `OrdinalEncoder`), membuat fitur baru, pemilihan fitur dasar
+#### `llm_api_structured` — LLM API & Structured Output
+- **Wajib:** konsep LLM (token, context window, temperature), panggilan API dengan SDK resmi, structured output dengan skema Pydantic, error handling API (rate limit, retry), estimasi token dan biaya, perbandingan model cloud vs model lokal kecil
+- **Fokus ujian:** memperoleh output JSON tervalidasi dengan estimasi biaya dan penanganan gagal API yang rapi
 
-#### `sl_regresi_linear` — Linear Regression
-- **Wajib:** `LinearRegression`, koefisien dan intercept, asumsi dasar, interpretasi
-#### `sl_logistic` — Logistic Regression
-- **Wajib:** `LogisticRegression`, probabilitas kelas, `predict_proba`, threshold keputusan
-#### `sl_tree_forest` — Decision Tree & Random Forest
-- **Wajib:** `DecisionTreeClassifier/Regressor`, `max_depth`, `RandomForestClassifier/Regressor`, `n_estimators`, feature importance
-#### `sl_knn_svm` — KNN & SVM
-- **Wajib:** `KNeighborsClassifier` (`n_neighbors`, pentingnya scaling), `SVC` (`kernel`, `C`) secara intuitif
+#### `workflows_context_caching` — Workflows, Context Engineering & Prompt Caching
+- **Wajib:** prompt chaining, routing, parallelization, evaluator-optimizer, workflow vs agent (kapan memakai agent), context engineering (system prompt terstruktur, memilih konteks), compaction dan ringkasan sesi panjang, prompt caching
+- **Fokus ujian:** memilih pola workflow paling sederhana yang efektif dan mengelola anggaran konteks agar hemat biaya
 
-#### `ul_kmeans` — K-Means
-- **Wajib:** `KMeans`, memilih jumlah cluster (elbow, silhouette), interpretasi cluster
-#### `ul_pca` — PCA
-- **Wajib:** `PCA`, `explained_variance_ratio_`, reduksi dimensi untuk visualisasi
+## 📚 Dokumen, RAG & Memori
 
-#### `ev_klasifikasi` — Evaluasi Klasifikasi
-- **Wajib:** accuracy, precision, recall, F1-score, `confusion_matrix`, `classification_report`, kapan accuracy menyesatkan (data tidak seimbang)
-#### `ev_regresi` — Evaluasi Regresi
-- **Wajib:** MAE, MSE, RMSE, R²
-#### `ev_cross_validation` — Cross-validation
-- **Wajib:** `cross_val_score`, `KFold`, `StratifiedKFold`, membandingkan model secara adil
+#### `doc_extraction_structured` — Ekstraksi Dokumen Terstruktur
+- **Wajib:** parsing PDF dan tabel (Docling atau parser setara), OCR/vision model untuk foto dokumen, chunking berbasis struktur dokumen, ekstraksi field ke JSON tervalidasi Pydantic, validasi aturan bisnis (total, tanggal), antrean review manusia untuk kasus gagal
+- **Fokus ujian:** mengubah dokumen kotor (PDF/invoice/tabel) menjadi data terstruktur tervalidasi dengan jalur exception manusia
 
-#### `sk_api_pipeline` — Scikit-learn API & Pipeline
-- **Wajib:** pola `fit`/`predict`/`transform`, `Pipeline`, `ColumnTransformer`, mencegah leakage dengan pipeline
-#### `sk_model_selection` — Model Selection
-- **Wajib:** `train_test_split` (`stratify`, `random_state`), `GridSearchCV`, `RandomizedSearchCV`, memilih metrik `scoring`
+#### `hybrid_rag_sqlite` — Hybrid RAG di SQLite
+- **Wajib:** kapan context stuffing cukup vs RAG, embedding, BM25 dengan SQLite FTS5, vector search dengan `sqlite-vec`, Reciprocal Rank Fusion, reranking, contextual retrieval, evaluasi retrieval (recall@k, MRR)
+- **Fokus ujian:** membandingkan baseline vector-only vs hybrid search + reranking dengan metrik retrieval terukur
 
-#### `se_struktur_modular` — Struktur Proyek & Kode Modular
-- **Wajib:** struktur folder proyek ML (`data/`, `notebooks/`, `src/`, `tests/`, `models/`), fungsi yang bisa dipakai ulang, file konfigurasi, `requirements.txt`
-#### `se_testing_logging` — Testing, Logging & Reproducibility
-- **Wajib:** tes dasar (`unittest`/`pytest`), `logging`, environment variables, alur Git (branch, commit kecil), reproducibility (seed, versi paket)
+#### `agent_memory_tiers` — Memori Agen Bertingkat
+- **Wajib:** working memory, episodic memory, semantic memory, procedural memory, skema SQLite untuk memori, distilasi fakta dari percakapan, pengambilan memori relevan saat sesi baru
+- **Fokus ujian:** merancang memori persisten di SQLite yang tetap ringkas dan akurat lintas sesi
 
-#### `portfolio_2` — Portfolio #2: Prediction / Classification Model
-- **Wajib:** problem → data → preprocessing → feature engineering → training → evaluation → interpretasi; notebook, source code rapi, model, README
+## 🔌 Tools, MCP & Otomasi
 
----
+#### `tool_ergonomics_mcp` — Tool Ergonomics & MCP
+- **Wajib:** desain tool (nama, deskripsi, parameter), output ringkas dan paginasi, pesan error yang bisa ditindaklanjuti model, loop tool calling dengan SDK mentah, MCP server/client, transport `stdio` dan Streamable HTTP, scope izin tool
+- **Fokus ujian:** membangun satu loop tool calling bersih dan satu server MCP modern yang ramah token dan jelas error-nya
 
-# 🌍 WORLD 5 — DEEP LEARNING & NEURAL NETWORK
+#### `workflow_automation_freelance` — Integrasi Workflow & Otomasi
+- **Wajib:** webhook masuk dan keluar, n8n (trigger, node kode, self-hosted), FastAPI sebagai backend kustom, job terjadwal, idempotensi dan retry, approval manusia sebelum aksi, scoping kebutuhan klien dan estimasi ROI
+- **Fokus ujian:** menghubungkan otomasi workflow ke backend Python kustom yang tahan retry dan siap ditawarkan sebagai jasa teknis
 
-Rujukan: [PyTorch — Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html) (dibaca 2026-10-29). Kurikulum memakai **PyTorch** sebagai framework utama; bila Seno memilih TensorFlow/Keras, quest `fw_*` disesuaikan dengan persetujuannya.
+## 🧪 Evals, Observability & Security
 
-#### `nn_perceptron_mlp` — Perceptron & MLP
-- **Wajib:** perceptron, layer, neuron, bobot dan bias, MLP, fungsi aktivasi (sigmoid, ReLU, softmax)
-#### `nn_forward_backprop` — Forward Propagation, Loss & Backpropagation
-- **Wajib:** forward pass, fungsi loss (MSE, cross-entropy), backpropagation secara intuitif, implementasi jaringan kecil dengan NumPy
+#### `evals_error_analysis` — Error Analysis & Evals
+- **Wajib:** membaca trace nyata (30–100 contoh), open coding dan axial coding, taksonomi kegagalan, tes biner pass/fail, golden dataset, LLM-as-a-judge yang diselaraskan dengan label manusia, regression test di CI
+- **Fokus ujian:** membangun eval harness berbasis kegagalan nyata dan memverifikasi kesepakatan evaluator otomatis terhadap label manusia
 
-#### `dl_cnn` — CNN
-- **Wajib:** konvolusi, filter, pooling, arsitektur CNN sederhana untuk gambar
-#### `dl_rnn_lstm` — RNN/LSTM (konseptual)
-- **Wajib:** data berurutan, ide RNN, masalah vanishing gradient, LSTM secara konsep
-#### `dl_transformer_attention` — Transformer & Attention
-- **Wajib:** self-attention, query/key/value secara intuitif, arsitektur Transformer tingkat tinggi
-#### `dl_transfer_learning` — Transfer Learning
-- **Wajib:** model pretrained, feature extraction vs fine-tuning, kapan transfer learning tepat
+#### `observability_security_agent` — Observability & Keamanan Agen
+- **Wajib:** logging dan tracing (OpenTelemetry GenAI atau Langfuse), metrik latensi dan biaya per tugas, prompt injection langsung dan tidak langsung, Lethal Trifecta, least privilege, human-in-the-loop untuk aksi berisiko, sandbox eksekusi
+- **Fokus ujian:** menelusuri kegagalan agen lewat trace dan memutus risiko keamanan di level arsitektur, bukan sekadar prompt
 
-#### `fw_tensor_autograd` — Tensor & Autograd
-- **Wajib:** tensor PyTorch, operasi dan device (CPU/GPU), `requires_grad`, `backward()`, `torch.no_grad()`
-#### `fw_training_loop` — Dataset, Model & Training Loop
-- **Wajib:** `Dataset`, `DataLoader`, transforms, `nn.Module`, loss function, optimizer, training loop, evaluasi, `torch.save`/`load`
+## 👑 Capstone Mini-Jarvis v1
 
-#### `portfolio_3` — Portfolio #3: Image / Text Classifier
-- **Wajib:** workflow deep learning lengkap dengan model pretrained/transfer learning, evaluasi, README
+#### `capstone_mini_jarvis` — Capstone: Mini-Jarvis v1
+- **Wajib:** backend FastAPI async, memori SQLite bertingkat, RAG hybrid atas dokumen pribadi, tools via MCP, eval harness dengan failure cases, tracing biaya dan latensi, keamanan arsitektural dan approval manusia, antarmuka web ringan, Dockerfile, README bahasa Inggris dan diagram arsitektur, demo
+- **Fokus penilaian:** rubrik portfolio di `system/03_rubrik_validasi.md`
+
+## 🎙️ Voice Jarvis *(opsional)*
+
+Bonus opsional setelah Capstone Mini-Jarvis v1 selesai agar versi inti berbasis teks, RAG, MCP, dan memori bisa dirilis lebih cepat.
+
+#### `voice_jarvis` — Voice Jarvis (Cloud STT-LLM-TTS)
+- **Wajib:** speech-to-text cloud, text-to-speech streaming, pipeline STT-LLM-TTS vs speech-to-speech (Realtime API), voice activity detection dan turn detection, anggaran latensi, interupsi (barge-in)
+- **Fokus ujian:** membandingkan trade-off latensi, biaya, dan kontrol tool calling antara pipeline modular dan Realtime API
 
 ---
 
-# 🌍 WORLD 6 — GENERATIVE AI & AI-ENHANCED DATA WORKFLOW
+## Catatan celah riset dan perkembangan ekosistem
 
-#### `gf_llm_token_embedding` — LLM, Tokenization, Embedding & Context Window
-- **Wajib:** apa itu LLM, token dan tokenisasi, embedding, context window dan batasnya
-#### `gf_attention_generation` — Attention & Autoregressive Generation
-- **Wajib:** attention secara intuitif, generasi token demi token, temperature, training vs inference
-#### `gf_prompting_rag_ft` — Prompting vs RAG vs Fine-tuning
-- **Wajib:** kapan memakai prompting vs RAG vs fine-tuning, multimodal AI secara konsep
+Area berikut sengaja belum dijadikan item wajib di v3 dan hanya dipantau untuk evaluasi berkala (sesuai "Aturan Audit Roadmap" di `system/02_roadmap.md`):
 
-#### `pc_prompting` — Prompting
-- **Wajib:** zero-shot, few-shot, instruksi system vs user, structured output, output JSON, iterasi prompt
-#### `pc_context` — Context Engineering
-- **Wajib:** memilih konteks, kualitas konteks, conversation state, memory secara konsep, retrieval context, hasil tool sebagai konteks
-
-#### `api_dasar` — LLM API Dasar
-- **Wajib:** request/response, autentikasi dengan API key di environment variable, error handling dan retry, streaming secara konsep, token usage, kesadaran biaya
-#### `api_structured_coding` — Structured Responses & AI Coding Workflow
-- **Wajib:** respons terstruktur (JSON schema), validasi output, AI coding workflow: Python, SQL, debugging, refactoring, dokumentasi, bantuan riset
-
-#### `rag_konsep` — Konsep RAG
-- **Wajib:** embedding, chunking, retrieval, vector search, context injection
-#### `rag_pipeline` — RAG Pipeline
-- **Wajib:** pipeline RAG dengan FAISS atau Chroma + satu framework orkestrasi, RAG-based Q&A untuk dokumen kuliah/data/report
-
-#### `wa_workflow` — AI Workflow Deterministik
-- **Wajib:** pola Input → LLM → Tool → LLM → Output, kapan workflow lebih tepat daripada agent
-#### `wa_agent` — AI Agent Dasar
-- **Wajib:** tool/function calling, pemilihan tool, multi-step task, state agent dasar, membuat agent sederhana
-
-#### `auto_konsep_n8n` — AI Automation dengan n8n/Make
-- **Wajib:** workflow automation, pola Trigger → AI → Action, membuat workflow di n8n atau Make
-#### `auto_integrasi` — Integrasi API & Human Approval
-- **Wajib:** integrasi API, workflow pemrosesan data, langkah human approval sederhana
-
-#### `ai_evaluation` — AI Evaluation
-- **Wajib:** test cases, golden examples, expected output, accuracy/relevance, failure analysis, regression testing sederhana
-
-#### `guardrails_hitl` — Guardrails & Human-in-the-loop
-- **Wajib:** kesadaran izin, batas data, pembatasan tool, human approval, fallback, prompt injection, validasi sebelum aksi
-
-#### `observability` — Observability
-- **Wajib:** logging, error, latency, token/biaya, mencatat tool call, konsep tracing dasar
-
-#### `mcp` — MCP
-- **Wajib:** arsitektur host/client/server, primitive (tools, resources, prompts), transport (stdio, HTTP), prototype server sederhana
-- Rujukan: [The Complete Guide to Model Context Protocol](https://machinelearningmastery.com/the-complete-guide-to-model-context-protocol/) (dibaca 2026-10-29); untuk implementasi gunakan dokumentasi resmi MCP
-
-#### `dep_streamlit` — Deployment dengan Streamlit
-- **Wajib:** aplikasi Streamlit (input, tabel, grafik), state sederhana, deploy ke Streamlit Community Cloud
-#### `dep_api_hosting` — API Dasar & Hosting
-- **Wajib:** API dasar (misalnya FastAPI), environment variables dan secrets, hosting/deployment dasar
-
-#### `capstone` — Capstone: AI-Enhanced Data Workflow
-- **Wajib:** aplikasi/workflow yang berjalan, README profesional, diagram arsitektur, contoh evaluasi, failure cases, demo, repo GitHub
-
----
-
-## Celah yang ditemukan saat riset (belum masuk kurikulum)
-
-Daftar ini **bukan** bagian kurikulum wajib. Masuk hanya bila Seno menyetujui.
-
-| Usulan | Posisi | Alasan |
-|---|---|---|
-| SQL window functions (`ROW_NUMBER`, `RANK`, `SUM() OVER`) dan CTE (`WITH`) | SQL, setelah `sql_join_subquery` | Sering muncul di pekerjaan dan tes teknis Data Analyst |
-| Pandas time series (`to_datetime`, `resample`, `rolling`) | Retrieval Pandas atau sebelum Portfolio #1 | Banyak dataset bisnis berbasis waktu |
-
-Uji hipotesis dasar (t-test, p-value, confidence interval) yang sebelumnya tercatat di sini sudah masuk sebagai `stat_terapan_inferensi` (2026-10-30).
-
-## Sumber yang dibaca saat menyusun (2026-10-29)
-
-- [seaborn API reference](https://seaborn.pydata.org/api)
-- [scikit-learn — Model selection and evaluation](https://scikit-learn.org/stable/model_selection.html)
-- [PyTorch — Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html)
-- [pandas User Guide (daftar isi)](https://pandas.pydata.org/docs/_sources/user_guide/index.rst.txt)
-- [The Complete Guide to Model Context Protocol](https://machinelearningmastery.com/the-complete-guide-to-model-context-protocol/)
-
-Modul lain disusun dari isi Roadmap v2 dan rujukan yang direkomendasikan di `system/06_kebijakan_referensi.md`; sumbernya belum dibaca ulang untuk dokumen ini.
+- Tabular Foundation Models (misalnya TabPFN) sebagai baseline cepat di dataset kecil-menengah.
+- Durable execution engine (misalnya LangGraph atau Temporal) untuk workflow multi-agen berdurasi panjang.
+- Graph memory / GraphRAG untuk basis pengetahuan berskala besar ketika memori bertingkat SQLite sudah tidak mencukupi.
+- Kubernetes dan orkestrasi multi-container tingkat lanjut (di luar cakupan target junior/mid Applied ML & AI Engineer).

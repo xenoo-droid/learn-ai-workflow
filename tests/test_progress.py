@@ -399,5 +399,66 @@ class TestKurikulum(unittest.TestCase):
         self.assertEqual(sorted(set(kur_ids) - set(state_ids)), [], "id di kurikulum yang tidak ada di state")
 
 
+class TestOpsionalDanV3(Base):
+    def test_validasi_opsional_yang_sudah_dilewati_diizinkan(self):
+        data, header = self.repo.load()
+        w2 = next(w for w in data["worlds"] if w["id"] == 2)
+        w2["modul"].insert(0, {"id": "opsi_uji", "nama": "Opsi Uji", "status": "belum", "opsional": True})
+        self.repo.save(data, header)
+        kur_path = self.tmp / "system" / "09_kurikulum.md"
+        kur_path.write_text(
+            kur_path.read_text(encoding="utf-8") + "\n#### `opsi_uji` — Opsi Uji\n- **Wajib:** alpha, beta\n",
+            encoding="utf-8",
+        )
+        self.apply(id="uji-opsi-1", modul="opsi_uji", cakupan=["alpha", "beta"])
+        self.assertEqual(self.item("opsi_uji")["status"], "validated")
+        self.assertEqual(self.item("matplotlib_review")["status"], "aktif")
+        errors, _ = P.check(self.repo)
+        self.assertEqual(errors, [])
+
+    def test_validasi_opsional_di_depan_quest_aktif_ditolak(self):
+        kur_path = self.tmp / "system" / "09_kurikulum.md"
+        kur_path.write_text(
+            kur_path.read_text(encoding="utf-8") + "\n#### `web_scraping` — Web Scraping\n- **Wajib:** alpha, beta\n",
+            encoding="utf-8",
+        )
+        with self.assertRaises(P.StateError):
+            self.apply(id="uji-ws-1", modul="web_scraping", cakupan=["alpha", "beta"])
+
+    def test_validasi_opsional_setelah_semua_wajib_selesai(self):
+        minimal = {
+            "versi_skema": 1,
+            "diperbarui": D(2026, 12, 19),
+            "pemain": "Seno",
+            "target": "Data Scientist to Applied ML & AI Engineer",
+            "posisi_saat_ini": None,
+            "quest_berikutnya": None,
+            "worlds": [
+                {
+                    "id": 1,
+                    "nama": "WORLD UJI",
+                    "modul": [
+                        {"id": "wajib_1", "nama": "Wajib 1", "status": "validated_legacy"},
+                        {"id": "opsi_akhir", "nama": "Opsi Akhir", "status": "belum", "opsional": True},
+                    ],
+                }
+            ],
+        }
+        self.repo.save(minimal, "")
+        (self.tmp / "state" / "dashboard.md").write_text(P.dashboard_file(minimal), encoding="utf-8")
+        kur_path = self.tmp / "system" / "09_kurikulum.md"
+        kur_path.write_text("#### `opsi_akhir` — Opsi Akhir\n- **Wajib:** alpha, beta\n", encoding="utf-8")
+        self.apply(id="uji-opsi-akhir", modul="opsi_akhir", cakupan=["alpha", "beta"])
+        self.assertEqual(self.item("opsi_akhir")["status"], "validated")
+        errors, _ = P.check(self.repo)
+        self.assertEqual(errors, [])
+
+    def test_header_dashboard_v3(self):
+        data, _ = self.repo.load()
+        out = P.render_dashboard(data)
+        self.assertIn("LEARN A.I WORKFLOW", out)
+        self.assertIn("DATA SCIENTIST TO APPLIED ML & AI ENGINEER", out)
+
+
 if __name__ == "__main__":
     unittest.main()

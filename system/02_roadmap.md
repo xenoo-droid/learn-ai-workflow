@@ -1,1068 +1,141 @@
-# 🌳 Learn A.I Workflow for Data Science — Roadmap v2
+# 🌳 Learn A.I Workflow — Roadmap v3
 
-> **Target utama:** menjadi **Data Scientist / Data Analyst yang AI-native** — kuat di Data Science/Data Analytics dan sangat familiar dengan AI sebagai force multiplier untuk pekerjaan nyata.
+> **Target utama:** transisi mulus **Data Scientist to Applied ML & AI Engineer** — linear dengan S1 Sains Data, tajam di kompetisi ML dan pasar kerja, bernilai di pasar freelance, serta bermuara ke proyek **Mini-Jarvis**.
+
+> Arsip versi sebelumnya tersedia di `archive/roadmap-v2/` dan `archive/roadmap-v1.md`.
 
 ---
 
-# 🎯 TARGET PROFESIONAL
+# 🎯 ARSITEKTUR TRANSISI 5 WORLD (URUTAN KETAT)
 
 ```text
-             🎯 DATA PROFESSIONAL
-                    │
-          ┌─────────┴─────────┐
-          ↓                   ↓
-   📊 Data Science       📈 Data Analytics
-          │                   │
-          └─────────┬─────────┘
-                    ↓
-             🤖 AI POWER USER
-                    │
-          ┌─────────┼─────────┐
-          ↓         ↓         ↓
-       GenAI      AI Tools   Automation
-          │         │         │
-          └─────────┴─────────┘
-                    ↓
-        🚀 AI-ENHANCED DATA PROFESSIONAL
-```
-
-### Prinsip utama
-
-> **AI sebagai force multiplier, bukan pengganti fondasi Data.**
-
-Prioritas:
-
-1. 📊 Data Science
-2. 📈 Data Analytics
-3. 🤖 AI Literacy
-4. ⚙️ Practical AI Automation
-5. 💻 Software Engineering secukupnya
-6. 🧠 AI Engineering hanya pada level foundation/application
-
----
-
-# 🌍 FASE 1 — PYTHON FOUNDATION
-
-## 🎯 Tujuan
-
-Memiliki fondasi Python yang cukup kuat untuk bekerja dengan data, membuat program, dan memahami code yang dihasilkan AI.
-
-### Materi inti
-
-- Python syntax & fundamentals
-- Variables & data types
-- Operators
-- Conditional
-- Loop
-- Function
-- Data structures
-  - List
-  - Tuple
-  - Dictionary
-  - Set
-- String manipulation
-- Comprehension
-- Function arguments
-- Module & import
-- Error handling
-- File I/O
-- Virtual environment & pip
-- OOP dasar
-
-### 💻 Software Engineering — exposure ringan
-
-- Clean code dasar
-- Modular code
-- Struktur file sederhana
-- Git & GitHub
-- `.gitignore`
-- README dasar
-
-> Tidak perlu mempelajari software architecture secara mendalam pada fase ini.
-
-### 🏗️ Project
-
-**Python Mini Project**
-
-Contoh:
-- CLI data tracker
-- Expense/income tracker
-- Simple data management tool
-
----
-
-# 🌍 FASE 2 — DATA SCIENCE & DATA ANALYTICS
-
-## 🎯 Tujuan
-
-Mampu mengambil, membersihkan, mengeksplorasi, menganalisis, dan memvisualisasikan data.
-
----
-
-## 📦 NumPy
-
-- Array
-- Shape & dimension
-- Indexing & slicing
-- Reshape
-- Broadcasting
-- Vectorization
-- Universal functions
-- Statistical operations
-- Searching
-- Sorting
-- Array manipulation
-- Aggregation
-- Linear algebra dasar
-- Random
-- File I/O
-- Performance dasar
-- NumPy Capstone
-
-**Status:** mengikuti validasi progres aktual, bukan asumsi.
-
----
-
-## 🐼 Pandas
-
-### Fundamentals
-- Series
-- DataFrame
-- Creating Data
-- Index
-- Columns
-- Shape
-- head()
-- tail()
-- info()
-- describe()
-
-### Data Selection
-- Single column
-- Multiple column
-- iloc()
-- loc()
-
-### Filtering
-- Comparison operators
-- Single condition
-- Multiple conditions
-- isin()
-- between()
-- query()
-
-### Manipulasi Data
-- Column manipulation
-- Row manipulation
-- Missing values
-- Sorting
-
-### Statistics
-- mean()
-- sum()
-- count()
-- min()
-- max()
-- median()
-- mode()
-- std()
-- value_counts()
-
-### Grouping & Combining
-- groupby()
-- agg()
-- Multiple aggregation
-- merge()
-- concat()
-- join()
-
-### Import / Export
-- CSV
-- Excel
-- JSON
-
-### 👑 Pandas Capstone
-
-Analisis dataset publik secara end-to-end.
-
----
-
-## 📊 Visualization
-
-### Matplotlib
-
-- Line plot
-- Bar plot
-- Histogram
-- Scatter plot
-- Subplots
-- Styling & labels
-- Figure & Axes
-- Boxplot
-- Errorbar
-- Axis limits & scale
-- Legend & tick formatting
-- savefig()
-
-### Seaborn
-
-- Statistical visualization
-- Distribution plots
-- Categorical plots
-- Relationship plots
-- Heatmap
-- Pairplot
-
-### Jupyter / Google Colab
-
-- Notebook workflow
-- Markdown
-- Reproducibility
-- Kernel/runtime basics
-
-### 🌐 Web Scraping
-
-**Optional**
-
-- requests
-- BeautifulSoup
-- Mengambil dataset sederhana dari web
-
----
-
-## 🗄️ SQL & Database Fundamentals
-
-**Ditambahkan karena relevan langsung dengan Data Analyst/Data Scientist.**
-
-- SELECT
-- WHERE
-- ORDER BY
-- GROUP BY
-- Aggregation
-- JOIN
-- Subquery dasar
-- Relational database concepts
-- SQLite
-- PostgreSQL fundamentals
-
-> Tidak diarahkan menjadi Database Engineer.
-
----
-
-## 📐 Statistika Terapan untuk Analisis
-
-**Ditambahkan 2026-10-30 dengan persetujuan Seno**, supaya Portfolio #1 tidak berhenti di grafik dan rata-rata.
-
-- Ringkasan yang tepat untuk data skewed (mean vs median)
-- Persentil, IQR, dan outlier
-- Proporsi, rasio, dan pertumbuhan (MoM/YoY)
-- Segmentasi dan tabulasi silang
-- Populasi vs sampel, confidence interval
-- Uji hipotesis dasar dan p-value
-- A/B test sederhana
-- Signifikan secara statistik vs penting secara praktis
-
-> Fokusnya pemakaian dengan Pandas/NumPy/SciPy untuk menjawab pertanyaan data. Teori dan rumusnya diperdalam di Fase 3.
-
----
-
-## 🤖 AI untuk Pekerjaan Data — Level Familiar
-
-Mulai mengenal AI sebagai alat kerja:
-
-- AI-assisted Python
-- AI-assisted SQL
-- Debugging dengan AI
-- Membantu EDA
-- Membantu data cleaning
-- Membantu visualisasi
-- Membantu dokumentasi
-- Membantu draft insight
-
-**Human validation tetap wajib.**
-
----
-
-## 🗣️ Data Storytelling & Komunikasi Insight
-
-**Ditambahkan 2026-10-30 dengan persetujuan Seno.** Analisis baru bernilai bila bisa dipahami dan ditindaklanjuti orang lain.
-
-- Pertanyaan bisnis dan audiens
-- Struktur laporan: ringkasan → temuan → rekomendasi → keterbatasan
-- Judul grafik berbentuk insight
-- Memilih grafik sesuai pesan
-- Decluttering, warna untuk penekanan, anotasi
-- Mengenali grafik yang menyesatkan
-- Menyusun beberapa grafik menjadi satu alur cerita
-
----
-
-## 🏗️ Portfolio Project #1
-
-**Data Analysis Report**
-
-```text
-Dataset
- ↓
-Cleaning
- ↓
-EDA
- ↓
-Visualization
- ↓
-Insight
- ↓
-Report / Dashboard
-```
-
-**Deliverable:**
-- Notebook
-- README
-- Laporan/dashboard sederhana
-- Insight utama
-
----
-
-# 🌍 FASE 3 — MATHEMATICS & STATISTICS FOR DATA/AI
-
-## 🎯 Tujuan
-
-Memahami logika statistik dan matematika yang benar-benar diperlukan untuk Data Science dan AI tanpa berubah menjadi spesialis matematika.
-
-### Linear Algebra
-
-- Vector
-- Matrix
-- Dot product
-- Matrix operations
-- Transpose
-- Intuisi eigenvalue/eigenvector
-
-### Calculus
-
-- Derivative
-- Gradient
-- Intuisi optimization
-
-### Statistics
-
-- Mean
-- Variance
-- Standard deviation
-- Distribution
-- Sampling
-- Correlation
-- Covariance
-
-### Probability
-
-- Probability basics
-- Conditional probability
-- Bayes theorem
-
-### Optimization
-
-- Gradient descent
-- Loss minimization
-
-### 🧠 AI Literacy
-
-Mulai memahami:
-
-- Bagaimana model belajar
-- Data → model → prediction
-- Training vs inference
-- Mengapa evaluation penting
-
-### 🏗️ Portfolio
-
-Tidak perlu project besar.
-
-**Notebook eksplorasi matematika/statistika** cukup.
-
-Contoh:
-- Gradient descent sederhana
-- Visualisasi distribusi
-- Bayes theorem
-- Simulasi statistik
-
----
-
-# 🌍 FASE 4 — MACHINE LEARNING FUNDAMENTAL
-
-## 🎯 Tujuan
-
-Mampu membangun, mengevaluasi, dan menjelaskan model ML klasik untuk masalah Data Science.
-
-### Machine Learning Fundamentals
-
-- Supervised vs unsupervised learning
-- Train/validation/test
-- Overfitting & underfitting
-- Bias/variance intuition
-- Feature engineering
-- Data preprocessing
-
-### Supervised Learning
-
-- Linear Regression
-- Logistic Regression
-- Decision Tree
-- Random Forest
-- KNN
-- SVM
-
-### Unsupervised Learning
-
-- K-Means
-- PCA
-
-### Evaluation
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Confusion matrix
-- Cross-validation
-- Regression metrics
-
-### Scikit-learn
-
-- Pipeline dasar
-- Model selection
-- Preprocessing
-- Training
-- Evaluation
-
----
-
-## 💻 Software Engineering — Formal Introduction
-
-Mulai lebih serius, tetapi tetap sesuai kebutuhan Data:
-
-- Project structure
-- Modular Python
-- Reusable functions
-- Basic testing
-- Configuration
-- Requirements/dependencies
-- Environment variables dasar
-- Logging dasar
-- Git workflow
-- Reproducibility
-
-Contoh:
-
-```text
-ml-project/
-├── data/
-├── notebooks/
-├── src/
-├── tests/
-├── models/
-├── README.md
-├── requirements.txt
-└── .gitignore
-```
-
-> Fase 4 adalah titik formal Software Engineering, tetapi bukan jalur Software Engineer penuh.
-
-### 🏗️ Portfolio Project #2
-
-**Prediction / Classification Model**
-
-```text
-Problem
- ↓
-Data
- ↓
-Preprocessing
- ↓
-Feature Engineering
- ↓
-Training
- ↓
-Evaluation
- ↓
-Interpretation
-```
-
-Deliverable:
-- Notebook
-- Source code yang rapi
-- Model
-- Evaluation
-- README
-
----
-
-# 🌍 FASE 5 — DEEP LEARNING & NEURAL NETWORK
-
-## 🎯 Tujuan
-
-Memahami neural network dan konsep modern AI secukupnya untuk menjadi Data Professional yang memahami teknologi di balik GenAI.
-
-### Neural Network
-
-- Perceptron
-- MLP
-- Forward propagation
-- Backpropagation
-- Loss function
-- Activation function
-
-### Deep Learning
-
-- CNN
-- RNN/LSTM secara konseptual
-- Transformer & Attention
-- Transfer learning
-
-### Framework
-
-Pilih salah satu sebagai utama:
-
-- PyTorch
-- TensorFlow/Keras
-
-> Tidak perlu mendalami training foundation model dari nol.
-
-### 🧠 Kedalaman yang DIKURANGI
-
-Tidak menjadi fokus:
-
-- Distributed training
-- CUDA optimization tingkat lanjut
-- Training LLM from scratch
-- Advanced research architecture
-
-### 🏗️ Portfolio Project #3
-
-**Image/Text Classifier**
-
-Tujuan utama:
-
-- memahami workflow deep learning,
-- training,
-- evaluation,
-- dan penggunaan model pretrained/transfer learning.
-
----
-
-# 🌍 FASE 6 — GENERATIVE AI & AI-ENHANCED DATA WORKFLOW
-
-## 🎯 Tujuan
-
-Menjadi sangat familiar dengan AI generatif dan mampu memanfaatkannya untuk pekerjaan Data Science/Data Analytics.
-
-> Ini bukan fase untuk menjadi AI Infrastructure Engineer.
-
----
-
-## 6A — Generative AI Fundamentals
-
-- Apa itu LLM
-- Tokenization
-- Embedding
-- Context window
-- Attention
-- Autoregressive generation
-- Training vs inference
-- Prompting vs RAG vs fine-tuning
-- Multimodal AI secara konsep
-
----
-
-## 6B — Prompt & Context Engineering
-
-### Prompting
-
-- Zero-shot
-- Few-shot
-- System/user instructions
-- Structured output
-- JSON output
-- Prompt iteration
-
-### Context
-
-- Context selection
-- Context quality
-- Conversation state
-- Memory secara konsep
-- Retrieval context
-- Tool results
-
-> Fokusnya bukan membuat prompt yang “keren”, tetapi menghasilkan output yang berguna dan dapat divalidasi.
-
----
-
-## 6C — LLM API
-
-- API request/response
-- Authentication
-- Error handling
-- Streaming secara konsep
-- Token usage
-- Cost awareness
-- Structured responses
-
-### AI Coding Workflow
-
-- AI-assisted Python
-- AI-assisted SQL
-- Debugging
-- Refactoring
-- Documentation
-- Research assistance
-
----
-
-## 6D — RAG
-
-### Konsep
-
-- Embedding
-- Chunking
-- Retrieval
-- Vector search
-- Context injection
-- RAG pipeline
-
-### Tools
-
-Pilih seperlunya:
-
-- FAISS / Chroma
-- Satu framework orchestration yang relevan
-
-Tidak perlu mengejar banyak framework sekaligus.
-
-### Project
-
-**RAG-based Q&A System**
-
-Contoh:
-> Chatbot untuk dokumen kuliah/data/report.
-
----
-
-## 6E — AI Workflow vs AI Agent
-
-### Workflow
-
-Pahami kapan workflow deterministik lebih tepat:
-
-```text
-Input
- ↓
-LLM
- ↓
-Tool
- ↓
-LLM
- ↓
-Output
-```
-
-### Agent
-
-Pahami:
-
-```text
-Goal
- ↓
-LLM
- ↓
-Decide
- ↓
-Tool
- ↓
-Observe
- ↓
-Decide
- ↓
-Finish
-```
-
-### Agent Skills — Foundation
-
-- Tool calling
-- Function calling
-- Tool selection
-- Multi-step task
-- Basic agent state
-
-**Target:** mampu membuat agent sederhana, bukan production-grade agent infrastructure.
-
----
-
-## 6F — AI Automation
-
-Ini salah satu skill bernilai tinggi untuk target karier.
-
-- Workflow automation
-- Trigger → AI → Action
-- n8n / Make
-- API integration
-- Data processing workflow
-- Human approval sederhana
-
-Contoh:
-
-```text
-Data masuk
- ↓
-Python / SQL
- ↓
-AI analysis
- ↓
-Human validation
- ↓
-Report
-```
-
-atau:
-
-```text
-File masuk
- ↓
-Automation
- ↓
-AI membaca
- ↓
-Insight
- ↓
-Report / Notification
-```
-
----
-
-## 6G — AI Evaluation
-
-Wajib memahami konsep:
-
-- Test cases
-- Golden examples
-- Expected output
-- Accuracy/relevance
-- Failure analysis
-- Regression testing sederhana
-
-Prinsip:
-
-> **AI output tidak dianggap benar hanya karena terlihat meyakinkan.**
-
----
-
-## 6H — Guardrails & Human-in-the-loop
-
-Level praktis:
-
-- Permission awareness
-- Data boundaries
-- Tool restrictions
-- Human approval
-- Fallback
-- Prompt injection awareness
-- Validation sebelum action
-
-Tidak perlu mendalami AI safety engineering secara akademis.
-
----
-
-## 6I — Observability
-
-Cukup memahami dan menerapkan dasar:
-
-- Logging
-- Errors
-- Latency
-- Token/cost awareness
-- Tool calls
-- Basic tracing concept
-
-Tujuannya agar dapat menjawab:
-
-> “Kalau workflow AI gagal, gagal di mana?”
-
----
-
-## 6J — MCP
-
-**Familiarity + prototype level.**
-
-- Apa itu MCP
-- Server/client concept
-- Tools/resources concept
-- Menghubungkan AI dengan external tools/data
-- Prototype sederhana
-
-Tidak perlu mendalami implementasi protocol tingkat rendah.
-
----
-
-## 6K — Deployment
-
-Level practical:
-
-- Streamlit
-- API dasar
-- Environment variables
-- Basic hosting/deployment
-
-Tidak mengejar:
-
-- Kubernetes
-- Distributed infrastructure
-- Advanced DevOps
-
----
-
-# 👑 FASE 6 CAPSTONE
-
-## AI-Enhanced Data Workflow
-
-Capstone tidak lagi sekadar:
-
-> “Aku membuat AI Agent.”
-
-Tetapi harus menunjukkan bagaimana AI **meningkatkan pekerjaan Data**.
-
-Contoh:
-
-```text
-Raw Data
+World 1  Python Foundation                          (SELESAI - legacy)
    ↓
-Cleaning / SQL / Python
+World 2  Data & Evaluation Toolkit                  (EDA, Evaluasi, Polars, SQLite + FTS5)
+   │     └── Opsional: SQL Analitik Magang DA/DS
    ↓
-EDA
+World 3  Applied Data Science & Machine Learning    (Leakage-proof CV, GBDT, Kalibrasi + SWE L1)
    ↓
-AI-assisted analysis
+World 4  Deep Learning & Async Model Serving        (PyTorch, Async FastAPI, Docker + SWE L2)
    ↓
-Validation
-   ↓
-Insight
-   ↓
-Automated Report
+World 5  AI Engineering, Agentic Systems            (Workflows, Hybrid RAG, Memori, MCP,
+         & Mini-Jarvis                               Otomasi Freelance, Evals, Security)
+         └── Opsional: Voice Jarvis (Cloud STT-LLM-TTS)
 ```
 
-Level lanjutan:
-
-```text
-Dataset / User Request
-        ↓
-AI Workflow
-        ↓
-Tool Calling
-        ↓
-Data Analysis
-        ↓
-AI Interpretation
-        ↓
-Evaluation
-        ↓
-Human Approval
-        ↓
-Report / Dashboard
-```
-
-### Deliverable
-
-- Working application/workflow
-- README profesional
-- Architecture diagram
-- Evaluation examples
-- Failure cases
-- Demo
-- GitHub repository
+Prinsip utama:
+- **Urutan ketat**, tidak membuka World berikutnya sebelum World saat ini selesai.
+- **Dosis rekayasa perangkat lunak bertahap**: tidak belajar SWE di ruang hampa, tetapi naik satu tingkat di setiap World saat memang dibutuhkan oleh proyek nyata.
+- **One Effort, Multiple Outputs**: setiap portofolio sejak World 3 menyertakan kode modular, pengujian otomatis, dan `README.md` berbahasa Inggris agar siap menjadi bukti di pasar kerja lokal, remote global, maupun freelance.
 
 ---
 
-# 🏗️ PORTFOLIO ROADMAP
+# 🌍 WORLD 1 — PYTHON FOUNDATION *(SELESAI — legacy)*
 
-```text
-Fase 1–2
-📊 Data Analysis Report
-        ↓
-Fase 3
-📈 Mathematics / Statistics Notebook
-        ↓
-Fase 4
-🤖 ML Prediction / Classification
-        ↓
-Fase 5
-🧠 Deep Learning Classifier
-        ↓
-Fase 6
-📚 RAG Application
-        ↓
-⚙️ AI-Enhanced Data Workflow
-        ↓
-👑 CAPSTONE
-```
-
-Portfolio harus semakin mendekati target karier:
-
-```text
-📊 Data Analysis
-       ↓
-🤖 ML
-       ↓
-🧠 Neural Network
-       ↓
-💬 LLM Application
-       ↓
-📚 RAG
-       ↓
-⚙️ AI Workflow
-       ↓
-👑 AI-Enhanced Data Professional
-```
+Fondasi sintaks Python, struktur data, fungsi, modul, error handling, File I/O, virtual environment, OOP dasar, dan Python Mini Project. Seluruh modul sudah berstatus `validated_legacy` dan tetap masuk cakupan retrieval review.
 
 ---
 
-# 💻 SOFTWARE ENGINEERING LAYER
+# 🌍 WORLD 2 — DATA & EVALUATION TOOLKIT
 
-Software Engineering bukan fase tersendiri.
+## Tujuan
+Menutup fondasi analisis data dan visualisasi evaluasi model secara praktis tanpa menduplikasi mata kuliah visualisasi dan statistika bisnis di kampus.
 
-Ia menjadi skill transversal:
+- **NumPy** *(legacy)* & **Pandas** *(legacy)*
+- **Matplotlib** *(selesai)*
+- **Seaborn** (4 quest inti): Distribution Plots *(validated)*, Categorical Plots, Relational Plots, Matrix Plots (heatmap korelasi dan confusion matrix), lalu Seaborn Review (termasuk `ecdfplot`).
+- **Jupyter Reproducibility**: notebook bersih, seed, *Restart & Run All*, manajemen kernel/environment.
+- **Polars Dasar**: engine DataFrame modern berkecepatan tinggi dengan lazy API (`scan_csv`, `collect`, `explain`), bernilai baik saat memakai RAM 8 GB maupun setelah upgrade RAM ke 24 GB.
+- **SQLite Dasar**: query inti (`SELECT`, `WHERE`, `GROUP BY`, `JOIN`, subquery), akses dari Python (`sqlite3`), dan pencarian teks penuh FTS5 sebagai bekal hybrid search nanti.
+- **Dosis SWE:** disiplin reproduksibilitas notebook, environment terisolasi, dan penyimpanan data terstruktur lokal.
 
-```text
-Fase 1
-🟢 Exposure
-├── Git
-├── GitHub
-├── clean code
-└── modular code
-
-Fase 2
-🟢 Practical
-├── repository structure
-├── environment
-└── reproducibility
-
-Fase 3
-🟡 Basic
-├── testing
-└── clean/reproducible notebook
-
-Fase 4
-🟠 Formal
-├── project structure
-├── tests
-├── configuration
-├── logging
-└── reusable modules
-
-Fase 5
-🟠 Applied
-└── maintainable ML/DL project
-
-Fase 6
-🟠 Practical AI
-├── API
-├── services
-├── environment variables
-└── basic deployment
-```
-
-### Tidak menjadi target utama
-
-```text
-❌ Microservices
-❌ Kubernetes
-❌ Distributed systems
-❌ Advanced CI/CD
-❌ Complex design patterns
-❌ Advanced DevOps
-❌ High-scale backend architecture
-```
+### Modul Opsional World 2
+- **SQL Analitik Magang DA/DS (`sql_analitik_magang`)**: CTE, window functions (`ROW_NUMBER`, `RANK`, `DENSE_RANK`, `LAG`, `LEAD`), kohort, funnel drop-off, penanganan edge case, dan studi kasus metrik bisnis (GMV, AOV, churn, NPL). Tidak memblokir World 3 dan dapat divalidasi kapan saja menjelang melamar magang.
 
 ---
 
-# 📚 REVIEW QUEUE
+# 🌍 WORLD 3 — APPLIED DATA SCIENCE & MACHINE LEARNING
 
-Review tetap terpisah dari roadmap utama dan tidak memblokir quest aktif.
+## Tujuan
+Mencapai kesiapan **Data Scientist** yang siap kompetisi nasional (MLC, Satria Data) sekaligus menutup kesenjangan pertama dari notebook ke repositori Python modular.
 
-Sejak 2026-10-22, antrean review tidak lagi ditulis tangan di sini. Antrean resminya dihitung dari `state/state.yaml` (jadwal H+7/H+30 dan modul legacy) dengan `python tools/progress.py due`, sesuai `system/03_rubrik_validasi.md` bagian 5 dan 7. Review Queue lama (Error Handling, File I/O, Virtual Environment & pip) sudah selesai dan modulnya kini berstatus Validated (legacy).
-
----
-
-# 🏗️ PORTFOLIO LOCK
-
-Portfolio #1 (World 2) tetap:
-
-```text
-📊 Data Analysis Report
-└── 🔒 LOCKED
-```
-
-Unlock requirement:
-
-```text
-Semua modul non-opsional World 2 (Fase 2) selesai
-        ↓
-Portfolio #1 UNLOCKED
-```
-
-Aturan yang sama berlaku untuk portfolio di World lain; `tools/progress.py` menolak portfolio yang dibuka sebelum prasyaratnya selesai.
+- **ML Pipeline & Cross-validation**: split bebas leakage (`StratifiedKFold`, `GroupKFold`, `TimeSeriesSplit`), baseline model, `Pipeline`, `ColumnTransformer`, `TargetEncoder` di dalam fold, tuning, dan penanganan imbalance.
+- **Gradient Boosting & Evaluasi**: XGBoost, LightGBM, CatBoost, feature importance, out-of-fold (OOF) prediction, stacking/blending, seed averaging, kalibrasi probabilitas, optimasi threshold untuk metrik bisnis, dan error analysis per segmen.
+- **Dosis SWE Level 1 (Notebook → Script):** struktur `src/` dan `pyproject.toml`, `uv`, konfigurasi `.env`, `logging`, type hints, Pydantic v2 dasar, CLI `argparse`, Git branch/PR, `pytest`, dan `ruff`.
+- **Portfolio #1 (`portfolio_ml_modular`):** repositori ML modular yang dapat dijalankan ulang lewat satu perintah, lengkap dengan `pytest` dan `README.md` bahasa Inggris.
 
 ---
 
-# 🧭 ATURAN PRIORITAS ROADMAP
+# 🌍 WORLD 4 — DEEP LEARNING & ASYNC MODEL SERVING
 
-Setiap kali mentor mengevaluasi roadmap:
+## Tujuan
+Menjadi jembatan resmi dari **Data Scientist** ke **Applied ML Engineer**: membawa model keluar dari notebook menjadi layanan API async di dalam container.
 
-1. **Relevansi karier**
-2. **Fondasi Data**
-3. **AI literacy**
-4. **Practical leverage**
-5. **Automation**
-6. **Software Engineering secukupnya**
-7. **Gamifikasi**
-
-Prinsip:
-
-> **Pelajari sedalam yang memberikan leverage terhadap karier Data Science/Data Analyst — jangan belajar teknologi hanya karena terlihat keren.**
+- **PyTorch Terapan**: tensor, autograd, `nn.Module`, `Dataset`/`DataLoader`, debugging training loop, AMP (mixed precision), transfer learning (vision atau teks), checkpoint/resume, experiment tracking ringan (MLflow/W&B), serta profil latensi dan biaya inferensi. Training berat dijalankan di Kaggle GPU.
+- **Dosis SWE Level 2 (Script → Service):** `asyncio`, `httpx.AsyncClient`, timeout, retry exponential backoff, rate limiting (`Semaphore`), FastAPI async dengan validasi Pydantic v2, lifespan loading, streaming SSE, `TestClient`, dan `Dockerfile` multi-stage ramping.
+- **Portfolio #2 (`portfolio_dl_serving`):** Model-as-a-Service API berbasis FastAPI dan Docker dari model hasil fine-tuning di Kaggle, lengkap dengan pengukuran latensi, `pytest`, dan `README.md` bahasa Inggris.
 
 ---
 
-# 🔎 ATURAN AUDIT ROADMAP
+# 🌍 WORLD 5 — AI ENGINEERING, AGENTIC SYSTEMS & MINI-JARVIS
 
-Sebelum materi baru ditambahkan:
+## Tujuan
+Membangun kompetensi **AI Engineer** dengan fondasi DS dan Applied ML yang kuat: sistem LLM yang andal, terukur, aman secara arsitektural, bernilai di pasar freelance, dan bermuara pada **Mini-Jarvis v1**.
 
-```text
-Roadmap saat ini
-      ↓
-Riset kebutuhan skill/tools
-      ↓
-Bandingkan dengan roadmap
-      ↓
-Identifikasi gap
-      ↓
-Nilai relevansi
-      ↓
-Rekomendasi mentor
-      ↓
-Persetujuan pengguna
-      ↓
-Baru menjadi bagian roadmap
-```
+- **LLM, Workflows & Context Engineering**: SDK resmi, structured output Pydantic, pola workflow deterministik (chaining, routing, parallelization, evaluator-optimizer) sebelum agen otonom, context engineering, compaction sesi panjang, dan prompt caching.
+- **Dokumen, RAG & Memori**: ekstraksi dokumen kotor (PDF, tabel, invoice) dengan validasi bisnis dan antrean review manusia; Hybrid RAG lokal di satu file SQLite (FTS5 + `sqlite-vec` + RRF + reranking + contextual retrieval); serta memori agen bertingkat (working, episodic, semantic, procedural).
+- **Tools, MCP & Otomasi**: tool ergonomics, loop tool calling dengan SDK mentah, server/client MCP modern (`stdio` dan Streamable HTTP), serta **Integrasi Workflow & Otomasi (wajib)** berupa webhook, n8n self-hosted, backend FastAPI kustom, job terjadwal, idempotensi, dan framing ROI klien.
+- **Evals, Observability & Security**: error analysis manual (30–100 trace, open/axial coding) sebelum automated evals, tes biner pass/fail, LLM-as-a-judge terkalibrasi, tracing biaya dan latensi (OpenTelemetry GenAI atau Langfuse), serta pertahanan arsitektural terhadap *Lethal Trifecta*, prompt injection, dan aksi berisiko lewat least privilege serta approval manusia.
+- **Dosis SWE Level 3 (Service → System):** menyatukan FastAPI async, SQLite bertingkat, hybrid RAG, MCP, eval harness, tracing, Docker, dan UI web ringan dalam satu sistem utuh.
+- **Capstone (`capstone_mini_jarvis`):** Mini-Jarvis v1 dengan `README.md` bahasa Inggris, diagram arsitektur, failure cases, eval harness, dan demo.
 
-Roadmap tidak boleh diperbesar hanya karena teknologi baru sedang populer.
+### Modul Opsional World 5
+- **Voice Jarvis (`voice_jarvis`)**: cloud STT, streaming TTS, perbandingan pipeline modular vs speech-to-speech (Realtime API), VAD/turn detection, anggaran latensi, dan barge-in. Diletakkan setelah Capstone agar Mini-Jarvis v1 berbasis teks segera ter-deploy.
 
 ---
 
-# 🧠 TARGET AKHIR
+# 📐 REFERENSI ON-DEMAND (MATEMATIKA & STATISTIKA)
 
-> **Become a strong Data Professional who uses AI as a force multiplier.**
+Materi Matematika dan Statistika (Aljabar Linier, Kalkulus, Peluang, Statistika Deskriptif dan Inferensial) tidak lagi menjadi World pengunci terpisah karena sudah dan sedang ditempuh lewat kurikulum S1 Sains Data (Semester 1–4). Konsepnya dibuka kembali secara *on-demand* saat muncul di modul ML, DL, atau evaluasi.
 
-Bukan:
+---
 
-> AI Engineer yang kebetulan bisa Data Science.
+# 🎓 SINKRONISASI KULIAH S1 SAINS DATA (TELKOM UNIVERSITY SURABAYA)
 
-Tetapi:
+| Semester | Mata kuliah utama | Peran terhadap Roadmap v3 & karier |
+|---|---|---|
+| **Sem 4** | Analisa Data, Metode Visualisasi Data, Pembelajaran Mesin, Perancangan Aplikasi Sains Data, Sistem Operasi | Menanggung jaring pengaman DA/DS (statistika inferensial, visualisasi naratif); menguatkan fondasi ML World 3, software engineering, dan pemahaman proses/memori untuk Docker. |
+| **Sem 5** | PBO (Java), Infrastruktur & Teknologi Big Data, Analisis Deret Waktu | Menguatkan arsitektur OOP/MVC, ekosistem Hadoop/Spark, dan pemodelan runtun waktu. |
+| **Sem 6** | Penambangan Teks, Cloud Computing (Azure AZ-900 / DP-100), Rekayasa & Organisasi Sistem Big Data (NoSQL / vector DB), Proyek Sains Data (Capstone) | Sinergi langsung dengan World 5: IR/RAG, vector database, cloud deployment, dan peluang Capstone/jurnal cadangan Cumlaude. |
+| **Sem 7–8** | Kerja Praktik & slot Mata Kuliah Pilihan / MBKM | Ruang utama magang industri penuh dan Tugas Akhir. |
 
-> **Data Scientist / Data Analyst yang sangat familiar dengan AI, mampu menggunakannya secara kritis, dan dapat mengubah AI menjadi leverage nyata dalam pekerjaan Data.**
+---
+
+# 💻 CATATAN PERANGKAT
+
+- Laptop saat ini: Intel Core i5-13420H, grafis terintegrasi Intel UHD (tanpa GPU diskrit), RAM 8 GB, dengan rencana upgrade RAM ke 24 GB.
+- Training berat (PyTorch, fine-tuning, eksperimen besar) dijalankan di **Kaggle GPU/CPU**, bukan lokal.
+- Stack lokal dipilih ringan dan tetap bertenaga setelah upgrade RAM: `uv`, SQLite (FTS5 + `sqlite-vec`), Polars, dan satu container Docker ramping bila diperlukan.
+
+---
+
+# 🚫 JEBAKAN YANG DIHINDARI
+
+- Tidak memulai orkestrasi agen dari framework berat (misalnya LangChain lama) sebelum paham loop tool calling memakai SDK mentah atau Pydantic AI.
+- Tidak memaksakan model lokal Ollama 7B–8B di CPU untuk belajar tool calling; gunakan frontier/cloud API murah sebagai baseline agar bug kode tidak tertukar dengan keterbatasan model kecil.
+- Tidak menjalankan cluster vector DB atau multi-container Docker berat di laptop RAM 8 GB.
+- Tidak memakai tutorial MCP transport SSE lawas; gunakan spesifikasi modern (`stdio` dan Streamable HTTP).
+- Tidak melakukan fine-tuning LLM secara prematur sebelum prompt/context engineering, retrieval, dan eval dataset membuktikan celah kemampuan atau biaya.
+
+---
+
+# 🧭 ATURAN PRIORITAS & AUDIT ROADMAP
+
+Urutan prioritas saat mengevaluasi materi baru:
+1. Relevansi nyata terhadap pasar kerja (Applied ML / AI Engineer) dan jaring pengaman DS.
+2. Keandalan produksi, evaluasi, dan kemampuan verifikasi.
+3. Leverage ekonomi (remote global, freelance teknis, atau produk B2B).
+4. Sinergi dengan kuliah S1 Sains Data dan kompetisi nasional.
+5. Keseimbangan energi dan kejelasan sistem belajar.
+
+Setiap usulan materi baru wajib melewati audit gap → nilai relevansi → rekomendasi mentor → persetujuan eksplisit Seno → catatan di `docs/changelog.md`.

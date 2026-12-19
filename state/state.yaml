@@ -1,5 +1,5 @@
 # ============================================================================
-# state.yaml : SUMBER KEBENARAN PROGRES (Learn A.I Workflow for Data Science)
+# state.yaml : SUMBER KEBENARAN PROGRES (Learn A.I Workflow)
 # ============================================================================
 # Aturan:
 #  - File ini hanya diubah lewat tools/progress.py (atau oleh Seno secara sadar).
@@ -29,9 +29,9 @@
 # ============================================================================
 
 versi_skema: 1
-diperbarui: 2026-10-30
+diperbarui: 2026-12-19
 pemain: Seno
-target: AI-Enhanced Data Professional (Data Scientist / Data Analyst yang AI-native)
+target: Data Scientist to Applied ML & AI Engineer
 posisi_saat_ini: {world: 2, modul: seaborn, quest: seaborn_categorical}
 quest_berikutnya: seaborn_relational
 kemenangan_terbaru: seaborn_distribusi
@@ -48,7 +48,7 @@ worlds:
   - {id: oop_dasar, nama: OOP Dasar, status: validated_legacy, catatan: Dikonfirmasi selesai oleh Seno pada 2026-10-22; tidak tercantum di state lama}
   - {id: python_mini_project, nama: Python Mini Project, status: validated_legacy, catatan: Dikonfirmasi selesai oleh Seno pada 2026-10-22; tidak tercantum di state lama}
 - id: 2
-  nama: DATA SCIENCE & DATA ANALYTICS
+  nama: DATA & EVALUATION TOOLKIT
   modul:
   - {id: numpy, nama: NumPy, status: validated_legacy}
   - {id: pandas, nama: Pandas, status: validated_legacy}
@@ -89,172 +89,75 @@ worlds:
       review_berikutnya: 2026-11-05
       evidence: [2026-10-29-seaborn-distribution-plots]
       catatan: Koreksi cakupan 2026-10-29; entri asli ditulis untuk modul seaborn, tetapi ujiannya hanya distribution plots
-    - {id: seaborn_categorical, nama: Categorical Plots, status: aktif}
-    - {id: seaborn_relational, nama: Relational Plots, status: belum}
-    - {id: seaborn_regression, nama: Regression Plots, status: belum}
-    - {id: seaborn_matrix, nama: Matrix Plots (Heatmap & Clustermap), status: belum}
-    - {id: seaborn_grids, nama: Multi-plot Grids, status: belum}
-    - {id: seaborn_aesthetics, nama: Figure Aesthetics & Color Palettes, status: belum}
-    - {id: seaborn_review, nama: Seaborn Review, tipe: review, status: belum}
-  - id: jupyter_colab
-    nama: Jupyter / Google Colab
+    - {id: seaborn_categorical, nama: 'Categorical Plots', status: aktif}
+    - {id: seaborn_relational, nama: 'Relational Plots', status: belum}
+    - {id: seaborn_matrix, nama: 'Matrix Plots (Heatmap Korelasi & Confusion Matrix)', status: belum}
+    - {id: seaborn_review, nama: 'Seaborn Review', tipe: review, status: belum}
+  - {id: jupyter_reproducibility, nama: 'Jupyter Reproducibility', status: belum}
+  - {id: polars_dasar, nama: 'Polars Dasar', status: belum}
+  - id: sqlite_dasar
+    nama: 'SQLite Dasar'
     quest:
-    - {id: jupyter_notebook_markdown, nama: Notebook Workflow & Markdown, status: belum}
-    - {id: jupyter_reproducibility, nama: Reproducibility & Kernel/Runtime, status: belum}
-  - {id: web_scraping, nama: Web Scraping, status: belum, opsional: true}
-  - id: sql_database
-    nama: SQL & Database Fundamentals
-    quest:
-    - {id: sql_select_where, nama: 'SELECT, WHERE, ORDER BY', status: belum}
-    - {id: sql_groupby_agg, nama: GROUP BY & Aggregation, status: belum}
-    - {id: sql_join_subquery, nama: JOIN & Subquery Dasar, status: belum}
-    - {id: sql_relational_sqlite, nama: Relational Database & SQLite, status: belum}
-    - {id: sql_postgresql, nama: PostgreSQL Fundamentals, status: belum}
-  - id: statistika_terapan
-    nama: Statistika Terapan untuk Analisis
-    quest:
-    - {id: stat_terapan_deskriptif, nama: Ringkasan & Perbandingan Kelompok, status: belum}
-    - {id: stat_terapan_inferensi, nama: 'Sampel, Confidence Interval & Uji Hipotesis Dasar', status: belum}
-  - id: ai_untuk_data
-    nama: AI untuk Pekerjaan Data
-    quest:
-    - {id: ai_python_sql, nama: AI-assisted Python & SQL, status: belum}
-    - {id: ai_debugging, nama: Debugging dengan AI, status: belum}
-    - {id: ai_eda_cleaning, nama: AI untuk EDA & Data Cleaning, status: belum}
-    - {id: ai_viz_docs_insight, nama: 'AI untuk Visualisasi, Dokumentasi & Insight', status: belum}
-  - id: data_storytelling
-    nama: Data Storytelling & Komunikasi Insight
-    quest:
-    - {id: story_struktur_insight, nama: Struktur Insight & Laporan, status: belum}
-    - {id: story_visual_penjelas, nama: Grafik yang Menjelaskan, status: belum}
-  - {id: portfolio_1, nama: 'Portfolio #1: Data Analysis Report', tipe: portfolio, status: belum}
+    - {id: sql_query_dasar, nama: 'SELECT, WHERE, GROUP BY & JOIN', status: belum}
+    - {id: sqlite_python_fts, nama: 'SQLite dari Python & FTS5', status: belum}
+  - {id: sql_analitik_magang, nama: 'SQL Analitik Magang DA/DS', status: belum, opsional: true}
 - id: 3
-  nama: MATHEMATICS & STATISTICS FOR DATA/AI
+  nama: 'APPLIED DATA SCIENCE & MACHINE LEARNING'
   modul:
-  - id: linear_algebra
-    nama: Linear Algebra
+  - id: ml_pipeline_cv
+    nama: 'ML Pipeline & Cross-validation'
     quest:
-    - {id: la_vektor_matriks, nama: 'Vektor, Matriks & Operasinya', status: belum}
-    - {id: la_dot_product, nama: Dot Product, status: belum}
-    - {id: la_eigen, nama: 'Intuisi Eigenvalue & Eigenvector', status: belum}
-  - id: calculus
-    nama: Calculus
+    - {id: ml_leakage_cv, nama: 'Leakage-proof Split & Cross-validation', status: belum}
+    - {id: ml_sklearn_pipeline, nama: 'Scikit-learn Pipeline & Preprocessing', status: belum}
+  - id: ml_boosting_eval
+    nama: 'Gradient Boosting & Evaluasi'
     quest:
-    - {id: calc_derivative, nama: Derivative, status: belum}
-    - {id: calc_gradient, nama: 'Gradient & Intuisi Optimization', status: belum}
-  - id: statistics
-    nama: Statistics
+    - {id: ml_gbdt_stacking, nama: 'XGBoost, LightGBM, CatBoost & OOF Stacking', status: belum}
+    - {id: ml_eval_calibration, nama: 'Metrik, Kalibrasi, Threshold & Error Analysis', status: belum}
+  - id: swe_level_1
+    nama: 'Software Engineering Level 1'
     quest:
-    - {id: stat_deskriptif, nama: Statistik Deskriptif, status: belum}
-    - {id: stat_distribusi_sampling, nama: 'Distribusi & Sampling', status: belum}
-    - {id: stat_korelasi_kovarians, nama: 'Korelasi & Kovarians', status: belum}
-  - id: probability
-    nama: Probability
-    quest:
-    - {id: prob_dasar, nama: Probability Basics, status: belum}
-    - {id: prob_bersyarat_bayes, nama: 'Conditional Probability & Bayes', status: belum}
-  - {id: optimization, nama: Optimization (Gradient Descent), status: belum}
-  - {id: ai_literacy, nama: AI Literacy, status: belum}
-  - {id: portfolio_math, nama: 'Portfolio: Notebook Eksplorasi Matematika/Statistika', tipe: portfolio, status: belum}
+    - {id: swe_modular_uv_pydantic, nama: 'Struktur Proyek, uv & Pydantic', status: belum}
+    - {id: swe_git_pytest, nama: 'Git Workflow & pytest', status: belum}
+  - {id: portfolio_ml_modular, nama: 'Portfolio #1: Modular ML Repository', tipe: portfolio, status: belum}
 - id: 4
-  nama: MACHINE LEARNING FUNDAMENTAL
+  nama: 'DEEP LEARNING & ASYNC MODEL SERVING'
   modul:
-  - id: ml_fundamentals
-    nama: Machine Learning Fundamentals
+  - id: dl_pytorch_applied
+    nama: 'PyTorch Terapan'
     quest:
-    - {id: mlf_konsep, nama: Konsep Machine Learning, status: belum}
-    - {id: mlf_preprocessing, nama: 'Data Preprocessing & Feature Engineering', status: belum}
-  - id: supervised_learning
-    nama: Supervised Learning
+    - {id: dl_nn_autograd, nama: 'Tensor, Autograd & Training Loop', status: belum}
+    - {id: dl_transfer_tracking, nama: 'Transfer Learning, Experiment Tracking & Profil Inferensi', status: belum}
+  - id: swe_level_2
+    nama: 'Software Engineering Level 2'
     quest:
-    - {id: sl_regresi_linear, nama: Linear Regression, status: belum}
-    - {id: sl_logistic, nama: Logistic Regression, status: belum}
-    - {id: sl_tree_forest, nama: 'Decision Tree & Random Forest', status: belum}
-    - {id: sl_knn_svm, nama: 'KNN & SVM', status: belum}
-  - id: unsupervised_learning
-    nama: Unsupervised Learning
-    quest:
-    - {id: ul_kmeans, nama: K-Means, status: belum}
-    - {id: ul_pca, nama: PCA, status: belum}
-  - id: ml_evaluation
-    nama: Evaluation
-    quest:
-    - {id: ev_klasifikasi, nama: Evaluasi Klasifikasi, status: belum}
-    - {id: ev_regresi, nama: Evaluasi Regresi, status: belum}
-    - {id: ev_cross_validation, nama: Cross-validation, status: belum}
-  - id: scikit_learn
-    nama: Scikit-learn
-    quest:
-    - {id: sk_api_pipeline, nama: 'Scikit-learn API & Pipeline', status: belum}
-    - {id: sk_model_selection, nama: Model Selection, status: belum}
-  - id: se_formal
-    nama: 'Software Engineering: Formal Introduction'
-    quest:
-    - {id: se_struktur_modular, nama: 'Struktur Proyek & Kode Modular', status: belum}
-    - {id: se_testing_logging, nama: 'Testing, Logging & Reproducibility', status: belum}
-  - {id: portfolio_2, nama: 'Portfolio #2: Prediction / Classification Model', tipe: portfolio, status: belum}
+    - {id: python_async_httpx, nama: 'Async Python & httpx', status: belum}
+    - {id: fastapi_serving, nama: 'FastAPI Model Serving', status: belum}
+    - {id: docker_dasar, nama: 'Docker Dasar', status: belum}
+  - {id: portfolio_dl_serving, nama: 'Portfolio #2: Deployed Model-as-a-Service API', tipe: portfolio, status: belum}
 - id: 5
-  nama: DEEP LEARNING & NEURAL NETWORK
+  nama: 'AI ENGINEERING, AGENTIC SYSTEMS & MINI-JARVIS'
   modul:
-  - id: neural_network
-    nama: Neural Network
+  - id: llm_workflows_context
+    nama: 'LLM, Workflows & Context Engineering'
     quest:
-    - {id: nn_perceptron_mlp, nama: 'Perceptron & MLP', status: belum}
-    - {id: nn_forward_backprop, nama: 'Forward Propagation, Loss & Backpropagation', status: belum}
-  - id: deep_learning
-    nama: 'Deep Learning (CNN, RNN/LSTM, Transformer, Transfer Learning)'
+    - {id: llm_api_structured, nama: 'LLM API & Structured Output', status: belum}
+    - {id: workflows_context_caching, nama: 'Workflows, Context Engineering & Prompt Caching', status: belum}
+  - id: doc_rag_memory
+    nama: 'Dokumen, RAG & Memori'
     quest:
-    - {id: dl_cnn, nama: CNN, status: belum}
-    - {id: dl_rnn_lstm, nama: 'RNN/LSTM (konseptual)', status: belum}
-    - {id: dl_transformer_attention, nama: 'Transformer & Attention', status: belum}
-    - {id: dl_transfer_learning, nama: Transfer Learning, status: belum}
-  - id: dl_framework
-    nama: Framework Utama (PyTorch atau TensorFlow/Keras)
+    - {id: doc_extraction_structured, nama: 'Ekstraksi Dokumen Terstruktur', status: belum}
+    - {id: hybrid_rag_sqlite, nama: 'Hybrid RAG di SQLite', status: belum}
+    - {id: agent_memory_tiers, nama: 'Memori Agen Bertingkat', status: belum}
+  - id: tools_mcp_automation
+    nama: 'Tools, MCP & Otomasi'
     quest:
-    - {id: fw_tensor_autograd, nama: 'Tensor & Autograd', status: belum}
-    - {id: fw_training_loop, nama: 'Dataset, Model & Training Loop', status: belum}
-  - {id: portfolio_3, nama: 'Portfolio #3: Image / Text Classifier', tipe: portfolio, status: belum}
-- id: 6
-  nama: GENERATIVE AI & AI-ENHANCED DATA WORKFLOW
-  modul:
-  - id: genai_fundamentals
-    nama: 6A Generative AI Fundamentals
+    - {id: tool_ergonomics_mcp, nama: 'Tool Ergonomics & MCP', status: belum}
+    - {id: workflow_automation_freelance, nama: 'Integrasi Workflow & Otomasi', status: belum}
+  - id: evals_obs_security
+    nama: 'Evals, Observability & Security'
     quest:
-    - {id: gf_llm_token_embedding, nama: 'LLM, Tokenization, Embedding & Context Window', status: belum}
-    - {id: gf_attention_generation, nama: 'Attention & Autoregressive Generation', status: belum}
-    - {id: gf_prompting_rag_ft, nama: Prompting vs RAG vs Fine-tuning, status: belum}
-  - id: prompt_context
-    nama: 6B Prompt & Context Engineering
-    quest:
-    - {id: pc_prompting, nama: Prompting, status: belum}
-    - {id: pc_context, nama: Context Engineering, status: belum}
-  - id: llm_api
-    nama: 6C LLM API
-    quest:
-    - {id: api_dasar, nama: LLM API Dasar, status: belum}
-    - {id: api_structured_coding, nama: 'Structured Responses & AI Coding Workflow', status: belum}
-  - id: rag
-    nama: 6D RAG
-    quest:
-    - {id: rag_konsep, nama: Konsep RAG, status: belum}
-    - {id: rag_pipeline, nama: RAG Pipeline, status: belum}
-  - id: workflow_vs_agent
-    nama: 6E AI Workflow vs AI Agent
-    quest:
-    - {id: wa_workflow, nama: AI Workflow Deterministik, status: belum}
-    - {id: wa_agent, nama: AI Agent Dasar, status: belum}
-  - id: ai_automation
-    nama: 6F AI Automation
-    quest:
-    - {id: auto_konsep_n8n, nama: AI Automation dengan n8n/Make, status: belum}
-    - {id: auto_integrasi, nama: 'Integrasi API & Human Approval', status: belum}
-  - {id: ai_evaluation, nama: 6G AI Evaluation, status: belum}
-  - {id: guardrails_hitl, nama: 6H Guardrails & Human-in-the-loop, status: belum}
-  - {id: observability, nama: 6I Observability, status: belum}
-  - {id: mcp, nama: 6J MCP, status: belum}
-  - id: deployment
-    nama: 6K Deployment
-    quest:
-    - {id: dep_streamlit, nama: Deployment dengan Streamlit, status: belum}
-    - {id: dep_api_hosting, nama: 'API Dasar & Hosting', status: belum}
-  - {id: capstone, nama: 'Capstone: AI-Enhanced Data Workflow', tipe: capstone, status: belum}
+    - {id: evals_error_analysis, nama: 'Error Analysis & Evals', status: belum}
+    - {id: observability_security_agent, nama: 'Observability & Keamanan Agen', status: belum}
+  - {id: capstone_mini_jarvis, nama: 'Capstone: Mini-Jarvis v1', tipe: capstone, status: belum}
+  - {id: voice_jarvis, nama: 'Voice Jarvis (Cloud STT-LLM-TTS)', status: belum, opsional: true}

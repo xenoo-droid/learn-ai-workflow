@@ -41,7 +41,7 @@ Skill ini mengatur pengecekan progres dan pencatatan perubahan status sesuai `sy
 3. Periksa semua hasil simulasi:
    - Lolos validasi rubrik dan `cakupan`.
    - Hitungan ulang `skor_persen` cocok (toleransi 1 poin).
-   - Notebook bukti lolos `tools/cek_notebook.py` (*Restart & Run All*).
+   - Notebook bukti lolos `tools/cek_notebook.py` (*Restart & Run All*), atau untuk bukti `.py` mulai World 3, jalankan `python -m pytest <path>` dan pastikan lulus.
 4. Tampilkan hasil simulasi, ringkasan perubahan status, dan usulan pesan commit kepada Seno. Nyatakan **SIAP** atau **BELUM SIAP**.
 
 ### 4. `commit progres`

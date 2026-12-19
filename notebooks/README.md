@@ -1,6 +1,6 @@
 # 📓 Notebooks
 
-Notebook belajar dan latihan selama perjalanan Learn AI Workflow, disusun per World lalu per modul sesuai Roadmap v2 (`system/02_roadmap.md`).
+Notebook belajar dan latihan selama perjalanan Learn AI Workflow, disusun per World lalu per modul sesuai Roadmap v3 (`system/02_roadmap.md`). Mulai World 3, bukti proyek juga dapat berupa modul `.py` + `pytest` di `src/` atau `projects/`.
 
 ## Struktur
 

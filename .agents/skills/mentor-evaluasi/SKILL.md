@@ -29,7 +29,7 @@ Skill ini mengatur sesi `latihan` (ujian validasi) dan `review` (retrieval revie
 4. Untuk challenge pada konteks baru, pilih dataset yang belum pernah dipakai untuk quest itu dari `assets/data/README.md` (jangan membocorkan tabel masalah data tersembunyi kepada Seno sebelum ujian selesai). Ingatkan Seno menyalin file dataset ke folder notebook agar lolos *Restart & Run All*.
 5. Saat menilai jawaban dan notebook Seno:
    - Baca notebook bukti secara langsung di repo.
-   - Uji notebook dengan `python tools\cek_notebook.py <path_notebook>`.
+   - Uji bukti sesuai tipenya: notebook `.ipynb` dengan `python tools\cek_notebook.py <path_notebook>`; proyek/skrip `.py` mulai World 3 dengan `python -m pytest <path>` (serta cek `README.md` bahasa Inggris untuk `portfolio`/`capstone`).
    - Minta Seno menjelaskan alasan di balik minimal **2 keputusan** (untuk kolom `pemahaman`).
    - Hitung skor gabungan: `0.5 * rata_rata_soal + 0.5 * skor_challenge`.
 6. Setelah penilaian selesai, aktifkan alur `mentor-progres` (`save` → `prepare commit` → minta persetujuan Seno → `commit progres`).

@@ -1,7 +1,7 @@
 ---
 dokumen: rubrik_validasi
-versi: 1.2
-tanggal: 2026-12-08
+versi: 1.3
+tanggal: 2026-12-19
 peran: Menjawab "kapan sebuah modul boleh naik status?" Dibaca oleh mentor AI dan oleh tools/progress.py.
 otoritas: Di bawah constitution.md, di atas protokol_mentor.md
 ---
@@ -40,7 +40,9 @@ Semua syarat harus terpenuhi:
 
 1. **Akurasi ≥ 80%** pada skor gabungan (soal 50%, challenge 50%). Challenge tidak punya gerbang terpisah: bila challenge kurang berhasil, dampaknya cukup tercermin di skor gabungan.
 2. **Pemahaman:** Seno menjelaskan alasan dari **dua keputusan** yang ia ambil (bukan hanya sintaks).
-3. **Bukti tersimpan:** notebook atau file yang bisa dibuka kembali, dirujuk di Evidence Entry. Notebook bukti harus **bisa dijalankan ulang dari awal sampai akhir** (*Restart & Run All*) tanpa error, dengan file datanya tersimpan di samping notebook. Sel yang memang sengaja menampilkan error diberi tag `raises-exception`. `tools/simpan.py` dan workflow GitHub `notebook` menjalankannya ulang untuk memastikan.
+3. **Bukti tersimpan:** file bukti yang bisa dibuka dan diverifikasi kembali, dirujuk di Evidence Entry. Dua bentuk bukti yang sah:
+   - **Notebook `.ipynb`** (utama di World 1–2 dan eksperimen ML/DL): wajib **bisa dijalankan ulang dari awal sampai akhir** (*Restart & Run All*) tanpa error, dengan file datanya tersimpan di samping notebook. Sel yang memang sengaja menampilkan error diberi tag `raises-exception`. `tools/simpan.py` dan workflow GitHub `notebook` menjalankannya ulang untuk memastikan.
+   - **Proyek atau skrip Python `.py`** (mulai World 3–5): tersimpan di dalam repo (`src/` atau `projects/`), dapat dijalankan ulang, dan melampirkan hasil kelulusan `pytest` (dijalankan mentor saat `prepare commit`). Untuk modul bertipe `portfolio` dan `capstone` mulai World 3, wajib menyertakan `README.md` berbahasa Inggris.
 4. **Cakupan lengkap:** kolom `cakupan` memuat **semua** item *Wajib* quest itu di `system/09_kurikulum.md`. Untuk modul review, `cakupan` berisi id quest yang dipakai di challenge (minimal sesuai angka "≥N" di kurikulumnya; bila tidak disebut, minimal 2).
 5. **Rekaman ujian:** kolom `ujian` mencatat setiap soal (level, pertanyaan, skor) dan challenge (level, deskripsi, skor). Script menghitung ulang skor gabungan dari rekaman ini; `skor_persen` yang berbeda lebih dari 1 poin ditolak.
 
@@ -83,6 +85,13 @@ Jika retrieval gagal: status **tidak turun** dan pencapaian tidak dihapus. Modul
   - Bukti lama ditemukan dan ditambahkan → naik menjadi **Validated**.
   - Lulus retrieval review (bagian 5) → naik langsung menjadi **Retained**, karena retrieval itu sendiri adalah bukti baru.
 - Modul legacy otomatis masuk antrean review.
+
+## 7a. Aturan modul opsional (`opsional: true`)
+
+- Modul opsional tidak pernah memblokir quest wajib berikutnya maupun membuka/mengunci World.
+- Modul opsional **tidak** boleh divalidasi selama posisinya masih berada di depan quest aktif.
+- Setelah quest aktif melewati posisi modul opsional (atau setelah seluruh modul wajib selesai), modul opsional boleh divalidasi kapan saja tanpa menggeser quest aktif.
+- Validasi modul opsional tetap tunduk pada seluruh syarat rubrik yang sama: `cakupan`, rekaman `ujian`, `pemahaman`, mode AI tercatat, bukti tersimpan, dan ambang ≥ 80%.
 
 ## 8. Evidence Entry (bukti wajib)
 
